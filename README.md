@@ -35,8 +35,6 @@ fork 只是建立當下的快照，老師之後新增或修正的題目不會自
 1. 到**你的 fork** 的 GitHub 頁面，按 **Sync fork** → **Update branch**
 2. 回到本機：`git switch main && git pull`
 
-（也可以用指令同步，之後的 Git 關卡會教。）
-
 ## 開發流程（建議）
 
 ```
