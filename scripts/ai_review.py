@@ -18,6 +18,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -102,8 +103,12 @@ def review(env, changed: list[str], solutions: Path, root: Path, *, llm=call_llm
         try:
             text = llm(build_messages(meta.get("title", pid), readme, f.read_text(encoding="utf-8", errors="replace")),
                        base=env.get("LLM_BASE_URL") or DEFAULT_BASE, key=key, model=env.get("LLM_MODEL") or "llama-3.3-70b-versatile")
-        except Exception:
-            print(f"{pid}: 呼叫模型失敗，略過。")      # 不印例外內容（可能含金鑰以外的細節也一律不印）
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:300].replace("\n", " ")   # 供應商的錯誤訊息（不含金鑰）；方便判斷是模型名稱、額度還是權限
+            print(f"{pid}: 呼叫模型失敗 HTTP {e.code} {detail}，略過。")
+            continue
+        except Exception as e:
+            print(f"{pid}: 呼叫模型失敗（{type(e).__name__}），略過。")
             continue
         text = strip_long_code(text)[:MAX_COMMENT_CHARS]
         if text:
