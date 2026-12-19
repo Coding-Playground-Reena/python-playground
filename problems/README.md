@@ -161,3 +161,24 @@
 | [書店銷售統計（CSV）](p-file-csv-book-sales/README.md) | Practice 78 |
 | [客戶 JSON：載入與查詢](p-json-customers-query/README.md) | Practice 79 |
 | [客戶 JSON：統計並寫出 JSON](p-json-customers-stats/README.md) | Practice 80 |
+
+## 14. 綜合作業
+
+| 題目 | 對應課程 |
+|---|---|
+| [魔法水晶球（只用字串）](p-asg-crystal-ball-text/README.md) | Assignment 01 |
+| [魔法水晶球（十年後）](p-asg-crystal-ball/README.md) | Assignment 01（follow-up） |
+| [行程速度（基本）](p-asg-trip-speed-basic/README.md) | Assignment 02（無比較版） |
+| [行程速度與速限](p-asg-trip-speed/README.md) | Assignment 02 |
+| [登入系統（基本）](p-asg-login-basic/README.md) | Assignment 03 |
+| [登入系統（顯示原因）](p-asg-login/README.md) | Assignment 03（follow-up） |
+| [比賽報名](p-asg-contest-register/README.md) | Assignment 04 |
+| [安全機關門](p-asg-access-code/README.md) | Assignment 05 |
+| [發票兌獎計算機](p-asg-invoice/README.md) | Assignment 06 |
+| [發票兌獎計算機（先存進 list）](p-asg-invoice-list/README.md) | Assignment 06（follow-up） |
+| [接龍問題](p-asg-word-chain/README.md) | Assignment 07 |
+| [後退還是左轉](p-asg-brothers/README.md) | Assignment 08 |
+| [漢堡店問卷調查](p-asg-burger-poll/README.md) | Assignment 09 |
+| [漢堡店問卷調查（函式版）](p-asg-burger-poll-func/README.md) | Assignment 09（follow-up） |
+| [漢堡店問卷調查（推薦與冷門）](p-asg-burger-poll-plus/README.md) | Assignment 09 |
+| [拼圖大師](p-asg-puzzle/README.md) | Assignment 10 |

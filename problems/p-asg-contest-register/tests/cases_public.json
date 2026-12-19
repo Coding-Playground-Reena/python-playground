@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "not-student",
+      "stdin": "False\n3\nTrue\n",
+      "stdout": "Register failed. You are not a student."
+    },
+    {
+      "name": "bad-grade",
+      "stdin": "True\n5\nTrue\n",
+      "stdout": "Register failed. Invalid grade."
+    },
+    {
+      "name": "no-recommend",
+      "stdin": "True\n1\nFalse\n",
+      "stdout": "Register failed. You need the recommendation."
+    }
+  ]
+}

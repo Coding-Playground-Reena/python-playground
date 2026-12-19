@@ -1,0 +1,12 @@
+{
+  "id": "p-asg-crystal-ball-text",
+  "title": "魔法水晶球（只用字串）",
+  "topic": "輸入輸出、變數",
+  "chapter": "assignments",
+  "order": 1,
+  "source": {
+    "course": "python-programming",
+    "practice": "Assignment 01"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

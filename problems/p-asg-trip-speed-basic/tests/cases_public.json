@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "150\n2\n80\n",
+      "stdout": "Distance traveled: 150.0 km\nTime spent: 2.0 hours\nAverage speed: 75.0 km/h"
+    }
+  ]
+}

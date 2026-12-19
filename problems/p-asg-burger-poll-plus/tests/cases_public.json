@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "compare": "exact",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "Eren ClassicCheese\nMikasa BaconCheese\nEren BaconCheese\nMikasa MushroomSwiss\nArmin BBQRanch\nArmin MushroomSwiss\nJean Western\nMikasa ClassicCheese\nConnie Western\nSasha JalapenoPopper\nArmin ClassicCheese\nSasha ClassicCheese\nConnie BaconCheese\nSasha BaconCheese\nSasha MushroomSwiss\nEren BBQRanch\nSasha Western\nHistoria TeriyakiPineapple\nSasha BBQRanch\nend\n",
+      "stdout": "Burger:\n['BBQRanch', 'BaconCheese', 'ClassicCheese', 'JalapenoPopper', 'MushroomSwiss', 'TeriyakiPineapple', 'Western']\nPopular:\nBaconCheese 4\n['Connie', 'Eren', 'Mikasa', 'Sasha']\nClassicCheese 4\n['Armin', 'Eren', 'Mikasa', 'Sasha']\nRecommend:\n['BBQRanch', 'MushroomSwiss']\nUnpopular:\nJalapenoPopper 1\n['Sasha']\nTeriyakiPineapple 1\n['Historia']"
+    },
+    {
+      "name": "single-burger",
+      "stdin": "Gabi Bacon\nFalco Bacon\nColt Bacon\nend\n",
+      "stdout": "Burger:\n['Bacon']\nPopular:\nBacon 3\n['Colt', 'Falco', 'Gabi']\nRecommend:\nNone\nUnpopular:\nNone"
+    }
+  ]
+}

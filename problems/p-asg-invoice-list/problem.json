@@ -1,0 +1,12 @@
+{
+  "id": "p-asg-invoice-list",
+  "title": "發票兌獎計算機（先存進 list）",
+  "topic": "字串、list、迴圈",
+  "chapter": "assignments",
+  "order": 10,
+  "source": {
+    "course": "python-programming",
+    "practice": "Assignment 06（follow-up）"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "p-asg-word-chain",
+  "title": "接龍問題",
+  "topic": "字串、list、迴圈",
+  "chapter": "assignments",
+  "order": 11,
+  "source": {
+    "course": "python-programming",
+    "practice": "Assignment 07"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

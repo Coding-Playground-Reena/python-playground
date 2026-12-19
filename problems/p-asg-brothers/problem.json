@@ -1,0 +1,12 @@
+{
+  "id": "p-asg-brothers",
+  "title": "後退還是左轉",
+  "topic": "迴圈、字串、list、tuple",
+  "chapter": "assignments",
+  "order": 12,
+  "source": {
+    "course": "python-programming",
+    "practice": "Assignment 08"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}
