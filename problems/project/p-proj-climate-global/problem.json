@@ -1,0 +1,16 @@
+{
+  "id": "p-proj-climate-global",
+  "title": "氣候分析 1：全球年平均與趨勢",
+  "topic": "pandas、numpy、讀設定檔、寫報表",
+  "chapter": "climate",
+  "order": 1,
+  "source": {
+    "course": "python-project",
+    "practice": "Assignment 01"
+  },
+  "starter_sha256": "7f87b0e3247638085332c975ecd16b108709313062631f6aeca7f80bde59f6e5",
+  "support": [
+    "config.json",
+    "data/GlobalTemperatures.csv"
+  ]
+}

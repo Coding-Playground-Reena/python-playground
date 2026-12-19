@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 30,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "check_files": {
+        "out/country_yearly_France.csv": "Year,Country,CountryMeanTemp\n2000,France,14.045000000000002\n2001,France,12.864727272727272\n2002,France,12.105333333333332\n",
+        "out/country_yearly_Germany.csv": "Year,Country,CountryMeanTemp\n2000,Germany,8.946250000000001\n2001,Germany,8.50090909090909\n2002,Germany,10.2072\n"
+      },
+      "file_compare": {
+        "out/country_yearly_France.csv": "csv_num",
+        "out/country_yearly_Germany.csv": "csv_num"
+      }
+    }
+  ],
+  "support": [
+    "config.json",
+    "data/GlobalLandTemperaturesByCountry.csv"
+  ]
+}

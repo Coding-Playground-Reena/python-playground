@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 30,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "check_files": {
+        "out/city_yearly_temperature.csv": "City,Country,Year,CityMeanTemp\nParis,France,2000,12.3858\nParis,France,2001,11.63275\nParis,France,2002,12.439454545454545\nBerlin,Germany,2000,8.798666666666668\nBerlin,Germany,2001,8.910583333333333\nBerlin,Germany,2002,9.6914\n"
+      },
+      "file_compare": {
+        "out/city_yearly_temperature.csv": "csv_num"
+      }
+    }
+  ],
+  "support": [
+    "config.json",
+    "data/GlobalLandTemperaturesByCity.csv",
+    "data/GlobalLandTemperaturesByMajorCity.csv"
+  ]
+}

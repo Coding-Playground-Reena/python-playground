@@ -1,0 +1,17 @@
+{
+  "id": "p-proj-climate-city",
+  "title": "氣候分析 3：城市年平均（合併兩個檔案）",
+  "topic": "pandas、concat、篩選",
+  "chapter": "climate",
+  "order": 3,
+  "source": {
+    "course": "python-project",
+    "practice": "Assignment 01"
+  },
+  "starter_sha256": "7f87b0e3247638085332c975ecd16b108709313062631f6aeca7f80bde59f6e5",
+  "support": [
+    "config.json",
+    "data/GlobalLandTemperaturesByCity.csv",
+    "data/GlobalLandTemperaturesByMajorCity.csv"
+  ]
+}

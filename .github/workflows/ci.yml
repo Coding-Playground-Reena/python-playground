@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 安裝專案開發題用的套件（pandas、numpy）
+        run: pip install pandas numpy
       - name: 公開測資（只跑你改過的題目）
         run: python -m judge.status
 
