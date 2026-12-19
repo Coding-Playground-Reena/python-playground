@@ -2,28 +2,23 @@ class Circle:
     PI = 3.14
 
     def __init__(self, radius=0.0):
-        # TODO
-        pass
+        self.radius = radius
 
     def area(self):
-        # TODO
-        pass
+        return Circle.PI * self.radius * self.radius
 
     def describe(self):
-        # TODO
-        pass
+        return f"radius={self.radius} area={self.area()}"
 
 
 class Coin(Circle):
     def __init__(self, radius=0.0, value=0):
-        # TODO: 用 super().__init__(radius)
-        pass
+        super().__init__(radius)
+        self.value = value
 
     def describe(self):
-        # TODO: 用 super().describe()
-        pass
+        return f"value={self.value} " + super().describe()
 
 
 def total_value(coins):
-    # TODO
-    pass
+    return sum(c.value for c in coins)
