@@ -180,3 +180,15 @@ def test_fetch_solutions_only_allowed_regular_files(tmp_path):
     assert not (tmp_path / "judge").exists() and not (tmp_path / "problems/p-link").exists()
     assert calls.count("problems/p-ok/solution.py") == 1 and "judge/core.py" not in calls
     assert len(skipped) == 3
+
+
+def test_quest_report_body_and_skips(tmp_path, capsys):
+    import report_quest
+    env = {"GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "9", "ISSUE_NUMBER": "4", "ISSUE_AUTHOR": "stu", "OUT_DIR": str(tmp_path)}
+    body = json.loads(report_quest.build_body({"quest": "q00", "sha": "abcdef1"}, env))
+    assert body == {"schema": 1, "kind": "quest", "repo": "o/r", "issue": 4, "author": "stu",
+                    "run_url": "https://github.com/o/r/actions/runs/9", "quest": "q00", "head_sha": "abcdef1"}
+    (tmp_path / "result.json").write_text(json.dumps({"ok": False, "quest": "q00"}))
+    assert report_quest.main(env) == 0 and "沒有通過" in capsys.readouterr().out
+    (tmp_path / "result.json").write_text(json.dumps({"ok": True, "quest": "q00"}))
+    assert report_quest.main(env) == 0 and "沒設定" in capsys.readouterr().out

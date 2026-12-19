@@ -35,6 +35,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OUT_DIR: ${{ runner.temp }}
         run: python scripts/quest_submit.py
+      - name: 回報 Course-Site（只有通過時；失敗不影響回覆，編輯 Issue 會重新檢查再送）
+        if: always()
+        continue-on-error: true
+        env:
+          OUT_DIR: ${{ runner.temp }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          REPORT_URL: ${{ secrets.REPORT_URL }}
+          REPORT_SECRET: ${{ secrets.REPORT_SECRET }}
+        run: python scripts/report_quest.py
       - name: 回覆結果
         env:
           GH_TOKEN: ${{ github.token }}
