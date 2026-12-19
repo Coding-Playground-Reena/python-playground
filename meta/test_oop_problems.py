@@ -1,11 +1,10 @@
 """物件導向題（problem.json 的 kind＝oop）的結構檢查：檔案齊全、起始檔沒被動過、起始檔載入得了且過不了公開測試（空白拿不到分）。"""
-import hashlib
 import json
 from pathlib import Path
 
 import pytest
 
-from judge.core import problem_dirs, read_problem
+from judge.core import file_hash, problem_dirs, read_problem
 from judge.oop.core import run_tests
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +28,7 @@ def test_files_and_metadata(pdir):
 @pytest.mark.parametrize("pdir", DIRS, ids=lambda p: p.name)
 def test_starter_is_untouched_and_red(pdir):
     meta = read_problem(pdir)
-    assert hashlib.sha256((pdir / "solution.py").read_bytes()).hexdigest() == meta["starter_sha256"], "solution.py 和 starter_sha256 不一致（改了起始檔要重新 build）"
+    assert file_hash(pdir / "solution.py") == meta["starter_sha256"], "solution.py 和 starter_sha256 不一致（改了起始檔要重新 build）"
     r = run_tests(pdir / "solution.py", [("public", pdir / "tests" / "public_tests.py")])
     assert r.compiled, r.compile_error
     assert r.cases and not all(c.passed for c in r.cases), "起始檔通過了所有公開測試（空白就拿分）"
