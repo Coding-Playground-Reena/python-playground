@@ -1,0 +1,17 @@
+{
+  "id": "p-proj-covid-metrics",
+  "title": "Covid 分析 1：每日指標",
+  "topic": "pandas、groupby、rolling、log",
+  "chapter": "covid",
+  "order": 1,
+  "source": {
+    "course": "python-project",
+    "practice": "Assignment 02"
+  },
+  "starter_sha256": "7f87b0e3247638085332c975ecd16b108709313062631f6aeca7f80bde59f6e5",
+  "support": [
+    "config.json",
+    "data/full_grouped.csv",
+    "data/worldometer_data.csv"
+  ]
+}

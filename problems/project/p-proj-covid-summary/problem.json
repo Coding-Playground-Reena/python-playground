@@ -1,0 +1,16 @@
+{
+  "id": "p-proj-covid-summary",
+  "title": "Covid 分析 2：各國摘要",
+  "topic": "pandas、分位數、idxmax",
+  "chapter": "covid",
+  "order": 2,
+  "source": {
+    "course": "python-project",
+    "practice": "Assignment 02"
+  },
+  "starter_sha256": "7f87b0e3247638085332c975ecd16b108709313062631f6aeca7f80bde59f6e5",
+  "support": [
+    "config.json",
+    "data/country_daily_metrics.csv"
+  ]
+}
