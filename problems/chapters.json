@@ -68,5 +68,35 @@
     "id": "assignments",
     "title": "綜合作業",
     "order": 14
+  },
+  {
+    "id": "classes",
+    "title": "類別與物件",
+    "order": 101,
+    "track": "oop-python"
+  },
+  {
+    "id": "encapsulation",
+    "title": "封裝與傳遞物件",
+    "order": 102,
+    "track": "oop-python"
+  },
+  {
+    "id": "classvars",
+    "title": "類別變數與多個類別合作",
+    "order": 103,
+    "track": "oop-python"
+  },
+  {
+    "id": "inheritance",
+    "title": "繼承與覆寫",
+    "order": 104,
+    "track": "oop-python"
+  },
+  {
+    "id": "polymorphism",
+    "title": "抽象類別與多型",
+    "order": 105,
+    "track": "oop-python"
   }
 ]

@@ -1,0 +1,14 @@
+{
+  "id": "p-pyoop-shapes",
+  "title": "圖形面積（抽象類別）",
+  "topic": "抽象類別、多型",
+  "chapter": "polymorphism",
+  "order": 501,
+  "kind": "oop",
+  "track": "oop-python",
+  "source": {
+    "course": "python-oop",
+    "practice": "Sample 112"
+  },
+  "starter_sha256": "7753d1d60efa8aa8c5a8b4ea547cffde72d5273154ccf7d4c69d0593904a0d95"
+}

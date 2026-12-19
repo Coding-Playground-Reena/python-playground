@@ -41,7 +41,10 @@ jobs:
         env:
           ARTIFACT_KEY: ${{ secrets.ARTIFACT_KEY }}
         run: |
-          tar czf hidden.tgz -C grader/python $(cd grader/python && find . -name cases_hidden.json | sed 's|^\./||')
+          mkdir stage
+          (cd grader/python && find . -name cases_hidden.json -exec cp --parents {} ../../stage/ \;)
+          (cd grader/pyoop && find . -name hidden_tests.py -exec cp --parents {} ../../stage/ \;)
+          tar czf hidden.tgz -C stage .
           openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:ARTIFACT_KEY -in hidden.tgz -out hidden.enc
       - uses: actions/upload-artifact@v4
         with:

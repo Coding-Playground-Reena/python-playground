@@ -1,0 +1,14 @@
+{
+  "id": "p-pyoop-maple-team",
+  "title": "組隊拳擊機排行",
+  "topic": "繼承、抽象類別、多型、排序",
+  "chapter": "polymorphism",
+  "order": 502,
+  "kind": "oop",
+  "track": "oop-python",
+  "source": {
+    "course": "python-oop",
+    "practice": "Assignment 04"
+  },
+  "starter_sha256": "aa8c512b3e122a54594625d504569960c40f051c261fcd2d5d964f2598eeb62a"
+}

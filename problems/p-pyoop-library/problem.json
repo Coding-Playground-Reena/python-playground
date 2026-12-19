@@ -1,0 +1,14 @@
+{
+  "id": "p-pyoop-library",
+  "title": "圖書館系統",
+  "topic": "類別變數、多個類別合作",
+  "chapter": "classvars",
+  "order": 301,
+  "kind": "oop",
+  "track": "oop-python",
+  "source": {
+    "course": "python-oop",
+    "practice": "Assignment 03"
+  },
+  "starter_sha256": "fe06a8dbf15e289147b9dfb3090178b027ce1aaa9ebb2e96aa7d32ac68037e5c"
+}
