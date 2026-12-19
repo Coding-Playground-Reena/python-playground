@@ -1,0 +1,66 @@
+name: teammate-pr
+
+# 學生在『自己的 fork』開 PR，並在 PR 說明勾選「請隊友 alice 來搗亂」→ alice 在這個 PR 的目標 branch 上也改同一處，製造一次真的衝突。
+# 完全不需要 secret，只用 fork 內建的 GITHUB_TOKEN（同 repo 的 PR 才有寫入權限）。
+# 絕對不要在 upstream 跑（會改到大家 fork 的來源）：if 檢查 repo 不是老師的、而且 PR 的 head 與 base 是同一個 repo。
+# 一個 PR 只觸發一次（成功後貼 teammate-done 標籤；這個標籤也是「解決衝突」成就的依據）。
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  alice:
+    if: >-
+      github.repository != 'Coding-Playground-Reena/python-playground' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.body, '[x] 請隊友') &&
+      !contains(github.event.pull_request.labels.*.name, 'teammate-done')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: teammate-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: alice 動手
+        id: alice
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch origin "$HEAD_SHA"
+          if python scripts/teammate.py pr-conflict "$HEAD_SHA" > target.txt; then
+            echo "done=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "done=0" >> "$GITHUB_OUTPUT"
+          fi
+      - name: 推上目標 branch
+        if: steps.alice.outputs.done == '1'
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: git push origin "HEAD:refs/heads/$BASE_REF"
+      - name: 回覆
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          DONE: ${{ steps.alice.outputs.done }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          if [ "$DONE" = "1" ]; then
+            gh label create teammate-done --color 8250df --force
+            gh pr edit "$PR" --add-label teammate-done
+            gh pr comment "$PR" --body "👩‍💻 **alice** 剛剛也改了 \`$BASE_REF\` 上同一題的檔案，這個 PR 現在有衝突了。
+          把 \`$BASE_REF\` 併進你的 branch（\`git fetch origin && git merge origin/$BASE_REF\`）、解掉衝突、commit 並 push，再 merge 這個 PR。"
+          else
+            gh pr comment "$PR" --body "alice 找不到可以製造衝突的地方（PR 需要修改某一題的 \`solution.py\`）。改好之後編輯一下 PR 說明就會重新觸發。"
+          fi

@@ -145,6 +145,7 @@ def test_post_signs_and_retries_on_5xx():
         srv.shutdown()
     assert status == 200 and len(got) == 2
     ts, sig, body = got[1]
+    assert len(ts) == 13, "timestamp 要是毫秒（13 位數）"
     assert sig == report.sign("s" * 32, ts, body)
 
 
@@ -154,3 +155,70 @@ def test_report_skips_without_config(tmp_path, monkeypatch, capsys):
     monkeypatch.delenv("REPORT_URL", raising=False)
     monkeypatch.delenv("REPORT_SECRET", raising=False)
     assert report.main([str(f)]) == 0
+
+
+# ── 取回 PR 的 solution.py（不 checkout fork）─────────────────────────────
+def test_fetch_solutions_only_allowed_regular_files(tmp_path):
+    import base64, urllib.error
+    import fetch_solutions as fs
+    calls = []
+
+    def get(repo, path, sha, token):
+        calls.append(path)
+        if path.endswith("p-gone/solution.py"):
+            raise urllib.error.HTTPError("u", 404, "nf", {}, None)
+        if path.endswith("p-link/solution.py"):
+            return {"type": "symlink"}
+        if path.endswith("p-big/solution.py"):
+            return {"type": "file", "encoding": "base64", "size": 10**6, "content": ""}
+        return {"type": "file", "encoding": "base64", "size": 8, "content": base64.b64encode(b"print(1)\n").decode()}
+
+    changed = ["problems/p-ok/solution.py", "problems/p-gone/solution.py", "problems/p-link/solution.py", "problems/p-big/solution.py",
+               "judge/core.py", "problems/p-ok/tests/cases_public.json", "problems/p-ok/solution.py"]
+    skipped = fs.fetch("someone/fork", "abc", changed, tmp_path, get=get)
+    assert (tmp_path / "problems/p-ok/solution.py").read_text() == "print(1)\n"
+    assert not (tmp_path / "judge").exists() and not (tmp_path / "problems/p-link").exists()
+    assert calls.count("problems/p-ok/solution.py") == 1 and "judge/core.py" not in calls
+    assert len(skipped) == 3
+
+
+def test_quest_report_body_and_skips(tmp_path, capsys):
+    import report_quest
+    env = {"GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "9", "ISSUE_NUMBER": "4", "ISSUE_AUTHOR": "stu", "OUT_DIR": str(tmp_path)}
+    body = json.loads(report_quest.build_body({"quest": "q00", "sha": "abcdef1"}, env))
+    assert body == {"schema": 1, "kind": "quest", "repo": "o/r", "issue": 4, "author": "stu",
+                    "run_url": "https://github.com/o/r/actions/runs/9", "quest": "q00", "head_sha": "abcdef1"}
+    (tmp_path / "result.json").write_text(json.dumps({"ok": False, "quest": "q00"}))
+    assert report_quest.main(env) == 0 and "沒有通過" in capsys.readouterr().out
+    (tmp_path / "result.json").write_text(json.dumps({"ok": True, "quest": "q00"}))
+    assert report_quest.main(env) == 0 and "沒設定" in capsys.readouterr().out
+
+
+def test_detect_achievements_lenient():
+    from judge.achievements import detect
+    merged = [{"merged_at": "2026-12-01T00:00:00Z", "base": {"repo": {"full_name": "Stu/python-playground"}}},
+              {"merged_at": None, "base": {"repo": {"full_name": "stu/python-playground"}}}]
+    got = detect(head_ref="feat/p-a", commit_messages=["feat: a", 'Revert "feat: a"\n\nThis reverts commit abc.'], fork_full_name="stu/python-playground", fork_merged_prs=merged)
+    assert got == ["q00", "q04", "q06"]
+    tm = [{"merged_at": "t", "labels": [{"name": "teammate-done"}], "base": {"repo": {"full_name": "stu/python-playground"}}}]
+    assert detect(head_ref="f", commit_messages=["x"], fork_full_name="stu/python-playground", fork_merged_prs=tm) == ["q00", "q06", "q01"]
+    assert detect(head_ref="main", commit_messages=["x"], fork_full_name="s/p", fork_merged_prs=[]) == []
+    # merge 的是對老師 repo 開的 PR（base 不是 fork 自己）不算
+    assert detect(head_ref="f", commit_messages=["x"], fork_full_name="s/p", fork_merged_prs=[{"merged_at": "t", "base": {"repo": {"full_name": "o/p"}}}]) == ["q00"]
+
+
+def test_detect_script_survives_api_failures():
+    import detect_achievements as d
+    env = {"GITHUB_REPOSITORY": "o/p", "PR_NUMBER": "3", "PR_HEAD_REPO": "stu/p", "PR_HEAD_REF": "feat/x"}
+    def boom(*a, **k): raise RuntimeError("x")
+    assert d.run(env, get=boom) == []
+    assert d.run({**env, "PR_HEAD_REPO": "bad repo; rm"}, get=boom) == []
+    def fake(path, paginate=False):
+        return [{"commit": {"message": "feat"}}] if "commits" in path else []
+    assert d.run(env, get=fake) == ["q00"]
+
+
+def test_report_includes_achievements():
+    body = json.loads(report.build_body({"problems": [{"id": "p-a"}]}, ENV, ["q00"]))
+    assert body["achievements"] == ["q00"]
+    assert "achievements" not in json.loads(report.build_body({"problems": [{"id": "p-a"}]}, ENV))

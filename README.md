@@ -6,12 +6,11 @@
 
 1. 按右上角 **Fork**（取消勾選「Copy the `main` branch only」）。你的 fork 是公開的，請不要放個資。
 2. 到你 fork 的 **Actions** 分頁，按 **I understand my workflows, go ahead and enable them**。
-3. clone 你的 fork，並把這個 repo 加成 `upstream`：
+3. clone 你的 fork：
 
    ```bash
    git clone git@github.com:<你的帳號>/python-playground.git
    cd python-playground
-   git remote add upstream git@github.com:Coding-Playground-Reena/python-playground.git
    ```
 
 ## 做一題
@@ -28,6 +27,13 @@ git push -u origin feat/p-io-coffee-order  # 推上去，Actions 會跑公開測
 - 題目都在 `problems/<題目id>/`，只改該資料夾裡的 `solution.py`，不要動 `tests/` 和 `judge/`。
 - `python -m judge.status` 不加題目 id 會列出全部題目；沒碰過的題目顯示 ⬜，不會算失敗。
 - **公開測資全過 ≠ 完成**：正式評分還有隱藏測資，想想邊界值和不同的輸入。
+
+## 老師更新了題目怎麼辦？
+
+fork 只是建立當下的快照，老師之後新增或修正的題目不會自動出現在你的 fork。要拿到新內容：
+
+1. 到**你的 fork** 的 GitHub 頁面，按 **Sync fork** → **Update branch**
+2. 回到本機：`git switch main && git pull`
 
 ## 開發流程（建議）
 
