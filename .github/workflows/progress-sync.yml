@@ -1,0 +1,33 @@
+name: progress-sync
+
+# 在『你自己的 fork』裡，PR 被 merge 後自動通知老師的系統「去看一下我的進度」，Portal 的 Git 成就就會即時亮起來。
+# 不需要任何 secret：用 GitHub 自己發的身分證明（OIDC）證明「這是哪個 repo」。通知本身不帶任何資料，
+# 老師的系統會自己去查你 fork 的公開資料決定成就——所以改這份 workflow 也騙不到成就。
+# 沒有這份 workflow（或沒啟用 Actions）也沒關係：下次送評分時成就一樣會更新。
+# 絕不在老師的 repo 跑（if 保護）。
+
+on:
+  pull_request:
+    types: [closed]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  ping:
+    if: >-
+      github.repository != 'Coding-Playground-Reena/python-playground' &&
+      (github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      SITE: ${{ vars.PLAYGROUND_SITE || 'https://course-site-vert.vercel.app' }}
+    steps:
+      - name: 通知
+        run: |
+          TOKEN=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=course-site-playground" | jq -r .value)
+          echo "::add-mask::$TOKEN"
+          curl -sS -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/playground-ping"
+          echo

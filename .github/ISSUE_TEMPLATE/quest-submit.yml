@@ -9,6 +9,8 @@ body:
       options:
         - q00
         - q01
+        - q03
+        - q05
     validations:
       required: true
   - type: input

@@ -111,7 +111,69 @@ def check_q00(repo: Path, head: str = "HEAD", main_ref: str | None = None) -> di
     return {"ok": all(c["ok"] for c in checks), "checks": checks}
 
 
-QUESTS = {"q00": check_q00, "q01": check_q01}
+def _patch_id(repo: Path, sha: str) -> str:
+    p = subprocess.run(f"git -C '{repo}' show {sha} | git patch-id --stable", shell=True, capture_output=True, text=True, encoding="utf-8")
+    return (p.stdout.split() or [""])[0]
+
+
+def _ahead(repo: Path, ref: str, main: str) -> list[tuple[str, str]]:
+    """main..ref 的非 merge commit：[(sha, subject)]，由舊到新。"""
+    code, out = git(repo, "log", "--no-merges", "--reverse", "--format=%H%x09%s", f"{main}..{ref}")
+    return [tuple(l.split("\t", 1)) for l in out.split("\n") if "\t" in l] if code == 0 else []
+
+
+def check_q03(repo: Path, head: str = "HEAD", main_ref: str | None = None) -> dict:
+    """選修：cherry-pick。只挑 q03-source 裡『add bread』那個 commit。用 patch-id 比對，不依賴 commit 訊息。"""
+    checks: list[dict] = []
+
+    def add(name: str, ok: bool, hint: str = ""):
+        checks.append({"name": name, "ok": ok, "hint": "" if ok else hint})
+        return ok
+
+    main = _resolve_main(repo, main_ref)
+    if not add("找得到 fork 的 main", main is not None, "fork 裡沒有 main branch。"):
+        return {"ok": False, "checks": checks}
+    src_commits = _ahead(repo, "refs/heads/q03-source", main)
+    if not add("fork 有 q03-source，而且有 3 個 commit", len(src_commits) == 3,
+               "找不到 q03-source（或 commit 數不對）。先執行 `python quests/q03-cherry-pick/setup.py`，並 `git push origin q03-source`。"):
+        return {"ok": False, "checks": checks}
+    ids = {subj.split("add ", 1)[-1]: _patch_id(repo, sha) for sha, subj in src_commits}
+    mine = [_patch_id(repo, sha) for sha, _ in _ahead(repo, head, main)]
+    add("挑到了 add bread", ids.get("bread") in mine and bool(ids.get("bread")),
+        "你的 branch 上沒有 `add bread` 的內容。用 `git cherry-pick <雜湊>`，雜湊從 `git log q03-source --oneline` 找。")
+    add("沒有把 add apples 搬過來", ids.get("apples") not in mine, "apples 也被搬過來了：cherry-pick 只挑一個，不要整條 merge。")
+    add("沒有把 add coffee 搬過來", ids.get("coffee") not in mine, "coffee 也被搬過來了：cherry-pick 只挑一個，不要整條 merge。")
+    _, merges = git(repo, "rev-list", "--merges", f"{main}..{head}")
+    add("不是用 merge 搬的", not merges.split(), "歷史裡有 merge commit。這關請用 cherry-pick。")
+    return {"ok": all(c["ok"] for c in checks), "checks": checks}
+
+
+def check_q05(repo: Path, head: str = "HEAD", main_ref: str | None = None) -> dict:
+    """選修：squash。q05-start 的 4 個 commit 壓成作答 branch 上的 1 個，最終內容相同。"""
+    checks: list[dict] = []
+
+    def add(name: str, ok: bool, hint: str = ""):
+        checks.append({"name": name, "ok": ok, "hint": "" if ok else hint})
+        return ok
+
+    main = _resolve_main(repo, main_ref)
+    if not add("找得到 fork 的 main", main is not None, "fork 裡沒有 main branch。"):
+        return {"ok": False, "checks": checks}
+    src = _ahead(repo, "refs/heads/q05-start", main)
+    if not add("fork 有 q05-start，而且有 4 個 commit", len(src) == 4,
+               "找不到 q05-start（或 commit 數不對）。先執行 `python quests/q05-squash/setup.py`，並 `git push origin q05-start`。"):
+        return {"ok": False, "checks": checks}
+    mine = _ahead(repo, head, main)
+    _, merges = git(repo, "rev-list", "--merges", f"{main}..{head}")
+    add("你的 branch 剛好多 1 個 commit", len(mine) == 1 and not merges.split(),
+        f"你的 branch 比 main 多了 {len(mine)} 個 commit（要剛好 1 個，而且不是 merge commit）。`git merge --squash q05-start` 再 commit。")
+    target = "quests/q05-squash/todo.txt"
+    add("todo.txt 的內容跟 q05-start 一樣", show(repo, head, target) is not None and show(repo, head, target) == show(repo, "refs/heads/q05-start", target),
+        "todo.txt 的最終內容要跟 q05-start 最後一個 commit 一樣（4 件事都在）。")
+    return {"ok": all(c["ok"] for c in checks), "checks": checks}
+
+
+QUESTS = {"q00": check_q00, "q01": check_q01, "q03": check_q03, "q05": check_q05}
 
 
 def main(argv=None) -> int:
