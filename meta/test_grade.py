@@ -145,6 +145,7 @@ def test_post_signs_and_retries_on_5xx():
         srv.shutdown()
     assert status == 200 and len(got) == 2
     ts, sig, body = got[1]
+    assert len(ts) == 13, "timestamp 要是毫秒（13 位數）"
     assert sig == report.sign("s" * 32, ts, body)
 
 

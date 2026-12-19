@@ -2,7 +2,7 @@
 
     python scripts/report.py result.json
 
-簽章：HMAC-SHA256(REPORT_SECRET, f"{timestamp}.{body}")，header x-playground-timestamp／x-playground-signature。
+簽章：HMAC-SHA256(REPORT_SECRET, f"{timestamp}.{body}")，timestamp 是毫秒，header x-playground-timestamp／x-playground-signature。
 body 裡的 repo／pr／head_sha／run_url／author 都由 workflow 的事件資料填入（不是 PR 作者能控制的內容）。
 Course-Site 端只收 run_url 在 Coding-Playground-Reena 底下的紀錄。
 """
@@ -40,7 +40,7 @@ def sign(secret: str, timestamp: str, body: str) -> str:
 
 def post(url: str, secret: str, body: str, *, retries: int = 3, now=time.time) -> int:
     for attempt in range(retries):
-        ts = str(int(now()))
+        ts = str(int(now() * 1000))                   # 毫秒（Course-Site 的簽章驗證用毫秒，與 /api/mirror 同一份）
         req = urllib.request.Request(url, data=body.encode(), method="POST", headers={
             "content-type": "application/json", "x-playground-timestamp": ts,
             "x-playground-signature": sign(secret, ts, body)})
