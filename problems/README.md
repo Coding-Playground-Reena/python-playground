@@ -232,3 +232,9 @@
 |---|---|
 | [Covid 分析 1：每日指標](project/p-proj-covid-metrics/README.md) | Assignment 02 |
 | [Covid 分析 2：各國摘要](project/p-proj-covid-summary/README.md) | Assignment 02 |
+
+## 206. Flask API（Python 專案開發）
+
+| 題目 | 對應課程 |
+|---|---|
+| [電影清單 API（Flask）](project/p-proj-movie-api/README.md) | Assignment 08 |
