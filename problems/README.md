@@ -225,3 +225,10 @@
 | [氣候分析 2：各國年平均](project/p-proj-climate-country/README.md) | Assignment 01 |
 | [氣候分析 3：城市年平均（合併兩個檔案）](project/p-proj-climate-city/README.md) | Assignment 01 |
 | [氣候分析 4：城市與國家差異、高溫統計、相關係數](project/p-proj-climate-analysis/README.md) | Assignment 01 |
+
+## 116. Covid-19 資料分析（Python 專案開發）
+
+| 題目 | 對應課程 |
+|---|---|
+| [Covid 分析 1：每日指標](project/p-proj-covid-metrics/README.md) | Assignment 02 |
+| [Covid 分析 2：各國摘要](project/p-proj-covid-summary/README.md) | Assignment 02 |

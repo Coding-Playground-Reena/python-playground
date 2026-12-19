@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 30,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "check_files": {
+        "out/country_summary.csv": "location,rt_peak,rt_peak_date,deaths_per_million_p90,cfr_lag_median,cfr_lag_iqr,weekend_effect_ratio\nFrance,1.4622953485796717,2020-03-13,0.02188592901906914,0.019370460048426148,0.008882919809119053,0.5418372569089048\nGermany,1.127503899117442,2020-03-10,0.027281054473592154,0.012931034482758622,0.007020588859945772,0.5331212574850299\n"
+      },
+      "file_compare": {
+        "out/country_summary.csv": "csv_num"
+      }
+    }
+  ],
+  "support": [
+    "config.json",
+    "data/country_daily_metrics.csv"
+  ]
+}
