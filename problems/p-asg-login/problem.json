@@ -1,0 +1,12 @@
+{
+  "id": "p-asg-login",
+  "title": "登入系統（顯示原因）",
+  "topic": "條件判斷",
+  "chapter": "assignments",
+  "order": 6,
+  "source": {
+    "course": "python-programming",
+    "practice": "Assignment 03（follow-up）"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

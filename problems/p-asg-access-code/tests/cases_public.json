@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "third-try",
+      "stdin": "20\n33\n42\n",
+      "stdout": "Incorrect code. Try again.\nIncorrect code. Try again.\nAccess granted. Welcome, agent."
+    },
+    {
+      "name": "locked",
+      "stdin": "1\n2\n3\n",
+      "stdout": "Incorrect code. Try again.\nIncorrect code. Try again.\nAccess denied. Security lockdown initiated."
+    }
+  ]
+}

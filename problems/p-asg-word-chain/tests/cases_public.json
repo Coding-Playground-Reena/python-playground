@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "fail-1",
+      "stdin": "5\ntest\ntemplate\nelement\nterrible\nestimate\n",
+      "stdout": "Fail!"
+    },
+    {
+      "name": "success",
+      "stdin": "3\nalphabet\ntest\ntewsa\n",
+      "stdout": "Success!"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 list 存放資料",
+      "require": [
+        "List"
+      ],
+      "hint": "請先把資料放進 list（例如 `items = []`）。"
+    }
+  ]
+}
