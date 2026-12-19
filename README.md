@@ -35,6 +35,11 @@ fork 只是建立當下的快照，老師之後新增或修正的題目不會自
 1. 到**你的 fork** 的 GitHub 頁面，按 **Sync fork** → **Update branch**
 2. 回到本機：`git switch main && git pull`
 
+## Git 成就
+
+做題目、在自己的 fork 開 PR 並 merge 的過程中，Portal 的「練習」分頁會自動解鎖 Git 成就（不用額外提交）。
+在你自己 fork 的 PR 說明勾選「請隊友 alice 來搗亂」，可以練習解衝突。fork 裡的 `progress-sync` 會在 PR merge 後自動通知老師的系統；沒有它也沒關係，下次送評分時會一併更新。
+
 ## 開發流程（建議）
 
 ```
