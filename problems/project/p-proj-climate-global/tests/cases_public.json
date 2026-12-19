@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 30,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "check_files": {
+        "out/global_yearly_temperature.csv": "Year,GlobalMeanTemp\n2000,14.025777777777778\n2001,13.949727272727273\n2002,15.300600000000003\n",
+        "out/global_yearly_temperature.csv.meta.json": "{\"slope_degC_per_year\": 0.6374111111108417}"
+      },
+      "file_compare": {
+        "out/global_yearly_temperature.csv": "csv_num",
+        "out/global_yearly_temperature.csv.meta.json": "json"
+      }
+    }
+  ],
+  "support": [
+    "config.json",
+    "data/GlobalTemperatures.csv"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "paths": {
+    "data_dir": "data",
+    "out_dir": "out"
+  },
+  "time": {
+    "year_start": 2000,
+    "year_end": 2004
+  },
+  "scope": {
+    "countries": [
+      "France",
+      "Germany"
+    ],
+    "cities": [
+      [
+        "Paris",
+        "France"
+      ],
+      [
+        "Berlin",
+        "Germany"
+      ]
+    ],
+    "merge_city_tables": true
+  },
+  "reports": {
+    "extreme_city": {
+      "enabled": true,
+      "threshold": 30.0
+    },
+    "correlation_matrix": {
+      "enabled": true,
+      "include": [
+        "Global",
+        "Countries",
+        "Cities"
+      ]
+    }
+  }
+}

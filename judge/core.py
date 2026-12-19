@@ -39,7 +39,7 @@ _QUOTES = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"'})
 
 
 # ── 正規化 ────────────────────────────────────────────────────────────────
-TRACK_DIRS = ("basic", "oop")      # problems/<track>/<題目id>/
+TRACK_DIRS = ("basic", "oop", "project")      # problems/<資料夾>/<題目id>/：Python 程式設計／物件導向／專案開發
 
 def norm_line(s: str) -> str:
     """彎引號→直引號；冒號前後空白統一（"Type:Latte" 與 "Type: Latte" 視為相同）；連續空白合併。"""
@@ -119,6 +119,22 @@ def file_matches(actual: str, expected: str, kind: str = "text") -> bool:
     """text：忽略行尾空白與結尾空行；csv：解析成列再比（儲存格要完全相同）；json：解析後比（數字允許浮點誤差）。"""
     if kind == "text":
         return _norm_text(actual) == _norm_text(expected)
+    if kind == "csv_num":      # 同 csv，但儲存格若都是數字就允許極小的浮點誤差（資料分析題：平均、斜率、相關係數）
+        import csv, io as _io, math
+        rd = lambda t: [r for r in csv.reader(_io.StringIO(t)) if r]
+        a, b = rd(actual), rd(expected)
+        if len(a) != len(b) or any(len(x) != len(y) for x, y in zip(a, b)):
+            return False
+        for x, y in zip(a, b):
+            for u, v in zip(x, y):
+                if u == v:
+                    continue
+                try:
+                    if not math.isclose(float(u), float(v), rel_tol=1e-6, abs_tol=1e-9):
+                        return False
+                except ValueError:
+                    return False
+        return True
     try:
         if kind == "csv":
             import csv, io as _io

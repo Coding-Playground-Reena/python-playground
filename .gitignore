@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 .venv/
 .DS_Store
+# 專案開發題在本機執行時產生的輸出
+problems/project/*/out/

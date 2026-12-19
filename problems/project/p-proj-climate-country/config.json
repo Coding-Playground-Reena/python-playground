@@ -1,0 +1,27 @@
+{
+  "paths": {
+    "data_dir": "data",
+    "out_dir": "out"
+  },
+  "time": {
+    "year_start": 2000,
+    "year_end": 2002
+  },
+  "scope": {
+    "countries": [
+      "France",
+      "Germany"
+    ],
+    "cities": [
+      [
+        "Paris",
+        "France"
+      ],
+      [
+        "Berlin",
+        "Germany"
+      ]
+    ],
+    "merge_city_tables": true
+  }
+}

@@ -70,6 +70,12 @@
     "order": 14
   },
   {
+    "id": "climate",
+    "title": "氣候資料分析",
+    "order": 115,
+    "track": "project-python"
+  },
+  {
     "id": "classes",
     "title": "類別與物件",
     "order": 101,

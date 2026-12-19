@@ -26,7 +26,7 @@ def build(root: Path = ROOT) -> str:
         items = sorted((p for p in probs if p["chapter"] == ch["id"]), key=lambda p: p["order"])
         if not items:
             continue
-        label = "（Python 物件導向）" if ch.get("track") == "oop-python" else ""
+        label = {"oop-python": "（Python 物件導向）", "project-python": "（Python 專案開發）"}.get(ch.get("track"), "")
         lines += [f"## {ch['order']}. {ch['title']}{label}", "", "| 題目 | 對應課程 |", "|---|---|"]
         for p in items:
             lines.append(f"| [{p['title']}]({p['_dir']}/{p['id']}/README.md) | {p['source']['practice']} |")
