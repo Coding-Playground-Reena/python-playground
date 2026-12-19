@@ -61,14 +61,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: 學生的 PR（只取 problems/，不執行裡面任何東西以外的檔案）
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.event.pull_request.head.sha }}
-          path: pr
-          sparse-checkout: problems
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -78,6 +70,10 @@ jobs:
         run: |
           gh api --paginate "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --jq '.[].filename' > changed.txt
           wc -l changed.txt
+      - name: 取回學生的 solution.py（用 API，不 checkout fork 的程式碼）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_solutions.py --repo "${{ github.event.pull_request.head.repo.full_name }}" --sha "${{ github.event.pull_request.head.sha }}" --changed changed.txt --out pr
       - uses: actions/download-artifact@v4
         with:
           name: hidden-cases

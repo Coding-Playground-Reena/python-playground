@@ -154,3 +154,28 @@ def test_report_skips_without_config(tmp_path, monkeypatch, capsys):
     monkeypatch.delenv("REPORT_URL", raising=False)
     monkeypatch.delenv("REPORT_SECRET", raising=False)
     assert report.main([str(f)]) == 0
+
+
+# ── 取回 PR 的 solution.py（不 checkout fork）─────────────────────────────
+def test_fetch_solutions_only_allowed_regular_files(tmp_path):
+    import base64, urllib.error
+    import fetch_solutions as fs
+    calls = []
+
+    def get(repo, path, sha, token):
+        calls.append(path)
+        if path.endswith("p-gone/solution.py"):
+            raise urllib.error.HTTPError("u", 404, "nf", {}, None)
+        if path.endswith("p-link/solution.py"):
+            return {"type": "symlink"}
+        if path.endswith("p-big/solution.py"):
+            return {"type": "file", "encoding": "base64", "size": 10**6, "content": ""}
+        return {"type": "file", "encoding": "base64", "size": 8, "content": base64.b64encode(b"print(1)\n").decode()}
+
+    changed = ["problems/p-ok/solution.py", "problems/p-gone/solution.py", "problems/p-link/solution.py", "problems/p-big/solution.py",
+               "judge/core.py", "problems/p-ok/tests/cases_public.json", "problems/p-ok/solution.py"]
+    skipped = fs.fetch("someone/fork", "abc", changed, tmp_path, get=get)
+    assert (tmp_path / "problems/p-ok/solution.py").read_text() == "print(1)\n"
+    assert not (tmp_path / "judge").exists() and not (tmp_path / "problems/p-link").exists()
+    assert calls.count("problems/p-ok/solution.py") == 1 and "judge/core.py" not in calls
+    assert len(skipped) == 3
