@@ -39,6 +39,8 @@ _QUOTES = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"'})
 
 
 # ── 正規化 ────────────────────────────────────────────────────────────────
+TRACK_DIRS = ("basic", "oop")      # problems/<track>/<題目id>/
+
 def norm_line(s: str) -> str:
     """彎引號→直引號；冒號前後空白統一（"Type:Latte" 與 "Type: Latte" 視為相同）；連續空白合併。"""
     s = s.translate(_QUOTES)
@@ -408,7 +410,17 @@ def evaluate(solution: Path, data: dict, clean_env: bool = False) -> list[CaseRe
 
 
 def problem_dirs(root: Path) -> list[Path]:
-    return sorted(p for p in (Path(root) / "problems").iterdir() if (p / "problem.json").is_file())
+    """problems/basic/（Python 程式設計）與 problems/oop/（Python 物件導向）底下的所有題目資料夾。"""
+    return sorted((p for t in TRACK_DIRS if (Path(root) / "problems" / t).is_dir()
+                   for p in (Path(root) / "problems" / t).iterdir() if (p / "problem.json").is_file()), key=lambda p: p.name)
+
+
+def find_problem(root: Path, pid: str) -> Path | None:
+    for t in TRACK_DIRS:
+        p = Path(root) / "problems" / t / pid
+        if (p / "problem.json").is_file():
+            return p
+    return None
 
 
 def read_problem(pdir: Path) -> dict:

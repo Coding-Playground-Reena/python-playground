@@ -11,10 +11,10 @@ ENV = {"GITHUB_REPOSITORY": "o/r", "PR_NUMBER": "7", "PR_HEAD_SHA": "abcdef12345
 
 
 def sols(tmp_path, pid="p-io-coffee-order", code="name = input()\nprint(name)\n"):
-    d = tmp_path / "pr" / "problems" / pid
+    d = tmp_path / "pr" / "problems" / "basic" / pid
     d.mkdir(parents=True)
     (d / "solution.py").write_text(code, encoding="utf-8")
-    return tmp_path / "pr", [f"problems/{pid}/solution.py"]
+    return tmp_path / "pr", [f"problems/basic/{pid}/solution.py"]
 
 
 def test_prompt_has_only_public_material_and_wraps_code():

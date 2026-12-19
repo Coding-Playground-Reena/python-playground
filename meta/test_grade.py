@@ -25,36 +25,36 @@ REF = {"p-vars-personal-info": None}
 
 
 def _student(tmp_path, pid, code):
-    d = tmp_path / "student" / "problems" / pid
+    d = tmp_path / "student" / "problems" / "basic" / pid
     d.mkdir(parents=True)
     (d / "solution.py").write_text(code, encoding="utf-8")
     return tmp_path / "student"
 
 
 def test_classify_allows_only_solution_files():
-    known = {"p-a", "p-b-c"}
+    known = {"p-a": "basic", "p-b-c": "basic"}
     ids, rej = grade.classify(
-        ["problems/p-a/solution.py", "problems/p-a/solution.py", "judge/core.py", "problems/p-a/tests/cases_public.json",
-         "problems/p-zzz/solution.py", "problems/p-b-c/solution.py", ".github/workflows/grade.yml", "problems/p-a/../../x/solution.py",
-         "problems/p-b-c/orders.csv"], known)
+        ["problems/basic/p-a/solution.py", "problems/basic/p-a/solution.py", "judge/core.py", "problems/basic/p-a/tests/cases_public.json",
+         "problems/basic/p-zzz/solution.py", "problems/basic/p-b-c/solution.py", ".github/workflows/grade.yml", "problems/basic/p-a/../../x/solution.py",
+         "problems/basic/p-b-c/orders.csv"], known)
     assert ids == ["p-a", "p-b-c"]
-    assert "judge/core.py" in rej and ".github/workflows/grade.yml" in rej and "problems/p-zzz/solution.py" in rej
+    assert "judge/core.py" in rej and ".github/workflows/grade.yml" in rej and "problems/basic/p-zzz/solution.py" in rej
     assert len(rej) == 6
 
 
 def test_rejects_symlink_and_big_file(tmp_path):
     s = _student(tmp_path, "p-a", "print(1)\n")
-    f = s / "problems" / "p-a" / "solution.py"
+    f = s / "problems" / "basic" / "p-a" / "solution.py"
     f.write_text("x = '" + "a" * (grade.MAX_SOLUTION_BYTES + 10) + "'\n")
-    assert grade.read_student_solution(s, "p-a")[0] is None
+    assert grade.read_student_solution(s, "basic", "p-a")[0] is None
     f.unlink()
     target = tmp_path / "secret.py"
     target.write_text("print(1)")
     f.symlink_to(target)
-    sol, why = grade.read_student_solution(s, "p-a")
+    sol, why = grade.read_student_solution(s, "basic", "p-a")
     assert sol is None and "symlink" in why
     f.unlink()
-    assert grade.read_student_solution(s, "p-a")[0] is None
+    assert grade.read_student_solution(s, "basic", "p-a")[0] is None
 
 
 @needs_grader
@@ -63,13 +63,13 @@ def test_reference_passes_and_student_cannot_change_tests(tmp_path):
     ref = (GRADER / pid / "reference.py").read_text(encoding="utf-8")
     s = _student(tmp_path, pid, ref)
     # 學生同時改了測資與 judge：不能影響評分
-    tests = s / "problems" / pid / "tests"
+    tests = s / "problems" / "basic" / pid / "tests"
     tests.mkdir()
     (tests / "cases_public.json").write_text('{"schema":1,"cases":[]}')
-    res = grade.run(ROOT, s, GRADER, [f"problems/{pid}/solution.py", f"problems/{pid}/tests/cases_public.json", "judge/core.py"])
+    res = grade.run(ROOT, s, GRADER, [f"problems/basic/{pid}/solution.py", f"problems/basic/{pid}/tests/cases_public.json", "judge/core.py"])
     p = res["problems"][0]
     assert p["status"] == "pass" and p["public"]["total"] >= 1 and p["hidden"]["total"] >= 1 and p["reveal"] == []
-    assert res["rejected_paths"] == [f"problems/{pid}/tests/cases_public.json", "judge/core.py"]
+    assert res["rejected_paths"] == [f"problems/basic/{pid}/tests/cases_public.json", "judge/core.py"]
 
 
 @needs_grader
@@ -80,7 +80,7 @@ def test_failing_hidden_gives_reveal_but_log_hides_content(tmp_path, capsys):
             'print("Final price (cart1):", calculate_total([100, 200, 150]))\n'
             'print("Final price (cart2):", calculate_total([300, 250, 100]))\n'
             'print("Final price (cart3):", calculate_total([500, 600, 200]))\n')
-    res = grade.run(ROOT, _student(tmp_path, pid, code), GRADER, [f"problems/{pid}/solution.py"])
+    res = grade.run(ROOT, _student(tmp_path, pid, code), GRADER, [f"problems/basic/{pid}/solution.py"])
     p = res["problems"][0]
     assert p["status"] == "fail" and p["public"]["passed"] == p["public"]["total"]
     assert p["hidden"]["passed"] < p["hidden"]["total"]
@@ -95,9 +95,9 @@ def test_failing_hidden_gives_reveal_but_log_hides_content(tmp_path, capsys):
 @needs_grader
 def test_infinite_loop_and_crash_are_failures_not_hangs(tmp_path):
     pid = "p-func-add-task"
-    res = grade.run(ROOT, _student(tmp_path, pid, "while True:\n    pass\n"), GRADER, [f"problems/{pid}/solution.py"])
+    res = grade.run(ROOT, _student(tmp_path, pid, "while True:\n    pass\n"), GRADER, [f"problems/basic/{pid}/solution.py"])
     assert res["problems"][0]["status"] == "fail"
-    res = grade.run(ROOT, _student(tmp_path / "b", pid, "raise SystemExit(3)\n"), GRADER, [f"problems/{pid}/solution.py"])
+    res = grade.run(ROOT, _student(tmp_path / "b", pid, "raise SystemExit(3)\n"), GRADER, [f"problems/basic/{pid}/solution.py"])
     assert res["problems"][0]["status"] == "fail"
 
 
@@ -173,12 +173,12 @@ def test_fetch_solutions_only_allowed_regular_files(tmp_path):
             return {"type": "file", "encoding": "base64", "size": 10**6, "content": ""}
         return {"type": "file", "encoding": "base64", "size": 8, "content": base64.b64encode(b"print(1)\n").decode()}
 
-    changed = ["problems/p-ok/solution.py", "problems/p-gone/solution.py", "problems/p-link/solution.py", "problems/p-big/solution.py",
-               "judge/core.py", "problems/p-ok/tests/cases_public.json", "problems/p-ok/solution.py"]
+    changed = ["problems/basic/p-ok/solution.py", "problems/basic/p-gone/solution.py", "problems/basic/p-link/solution.py", "problems/basic/p-big/solution.py",
+               "judge/core.py", "problems/basic/p-ok/tests/cases_public.json", "problems/basic/p-ok/solution.py"]
     skipped = fs.fetch("someone/fork", "abc", changed, tmp_path, get=get)
-    assert (tmp_path / "problems/p-ok/solution.py").read_text() == "print(1)\n"
-    assert not (tmp_path / "judge").exists() and not (tmp_path / "problems/p-link").exists()
-    assert calls.count("problems/p-ok/solution.py") == 1 and "judge/core.py" not in calls
+    assert (tmp_path / "problems/basic/p-ok/solution.py").read_text() == "print(1)\n"
+    assert not (tmp_path / "judge").exists() and not (tmp_path / "problems/basic/p-link").exists()
+    assert calls.count("problems/basic/p-ok/solution.py") == 1 and "judge/core.py" not in calls
     assert len(skipped) == 3
 
 
@@ -222,3 +222,10 @@ def test_report_includes_achievements():
     body = json.loads(report.build_body({"problems": [{"id": "p-a"}]}, ENV, ["q00"]))
     assert body["achievements"] == ["q00"]
     assert "achievements" not in json.loads(report.build_body({"problems": [{"id": "p-a"}]}, ENV))
+
+
+def test_classify_requires_the_problem_to_live_in_that_track_folder():
+    known = {"p-a": "basic", "p-oo": "oop"}
+    ids, rej = grade.classify(["problems/basic/p-a/solution.py", "problems/oop/p-oo/solution.py",
+                               "problems/oop/p-a/solution.py", "problems/basic/p-oo/solution.py", "problems/p-a/solution.py"], known)
+    assert ids == ["p-a", "p-oo"] and len(rej) == 3

@@ -23,6 +23,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from judge.core import find_problem  # noqa: E402
 from judge.grade import ALLOWED  # noqa: E402
 
 MARKER = "<!-- playground-ai-review"
@@ -98,8 +99,11 @@ def review(env, changed: list[str], solutions: Path, root: Path, *, llm=call_llm
         if not m or not f.is_file() or len(sections) >= MAX_PROBLEMS:
             continue
         pid = m.group(1)
-        meta = json.loads((root / "problems" / pid / "problem.json").read_text(encoding="utf-8"))
-        readme = (root / "problems" / pid / "README.md").read_text(encoding="utf-8")
+        pdir = find_problem(root, pid)
+        if pdir is None:
+            continue
+        meta = json.loads((pdir / "problem.json").read_text(encoding="utf-8"))
+        readme = (pdir / "README.md").read_text(encoding="utf-8")
         try:
             text = llm(build_messages(meta.get("title", pid), readme, f.read_text(encoding="utf-8", errors="replace")),
                        base=env.get("LLM_BASE_URL") or DEFAULT_BASE, key=key, model=env.get("LLM_MODEL") or "llama-3.3-70b-versatile")
