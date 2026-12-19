@@ -1,0 +1,38 @@
+[
+ {
+  "id": "q00",
+  "title": "第一次 Push",
+  "desc": "在自己的 branch 上 commit 並送去評分",
+  "kind": "auto"
+ },
+ {
+  "id": "q06",
+  "title": "自己 fork 裡的 PR 流程",
+  "desc": "在自己的 fork 開 PR 並 merge（feat → dev → main）",
+  "kind": "auto"
+ },
+ {
+  "id": "q04",
+  "title": "Revert",
+  "desc": "用 git revert 撤銷一個 commit",
+  "kind": "auto"
+ },
+ {
+  "id": "q01",
+  "title": "解決衝突",
+  "desc": "解開一次 merge conflict（可請隊友模擬器製造）",
+  "kind": "auto"
+ },
+ {
+  "id": "q03",
+  "title": "Cherry-pick（進階）",
+  "desc": "挑選別的 branch 的 commit，選修挑戰",
+  "kind": "challenge"
+ },
+ {
+  "id": "q05",
+  "title": "Squash（進階）",
+  "desc": "把多個 commit 壓成一個，選修挑戰",
+  "kind": "challenge"
+ }
+]

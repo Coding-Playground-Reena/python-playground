@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 
 
-def build_body(result: dict, env: dict) -> str:
+def build_body(result: dict, env: dict, achievements: list | None = None) -> str:
     server = env.get("GITHUB_SERVER_URL", "https://github.com")
     run_url = f"{server}/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GITHUB_RUN_ID']}"
     body = {
@@ -31,6 +31,8 @@ def build_body(result: dict, env: dict) -> str:
         "run_url": run_url,
         "problems": result["problems"],
     }
+    if achievements:
+        body["achievements"] = achievements
     return json.dumps(body, ensure_ascii=False, separators=(",", ":"))
 
 
@@ -59,6 +61,8 @@ def post(url: str, secret: str, body: str, *, retries: int = 3, now=time.time) -
 def main(argv=None) -> int:
     path = Path((argv or sys.argv[1:])[0])
     result = json.loads(path.read_text(encoding="utf-8"))
+    ach_file = Path(os.environ.get("ACHIEVEMENTS_FILE", "achievements.json"))
+    achievements = json.loads(ach_file.read_text(encoding="utf-8")) if ach_file.exists() else []
     if not result.get("problems"):
         print("沒有可回報的題目，略過。")
         return 0
@@ -66,7 +70,7 @@ def main(argv=None) -> int:
     if not url or not secret:
         print("REPORT_URL／REPORT_SECRET 沒設定，略過回報（Course-Site 尚未接上）。")
         return 0
-    status = post(url, secret, build_body(result, os.environ))
+    status = post(url, secret, build_body(result, os.environ, achievements))
     print(f"回報結果 HTTP {status}")
     return 0 if 200 <= status < 300 else 1
 
