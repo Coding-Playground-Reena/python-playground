@@ -1,0 +1,14 @@
+{
+  "id": "p-pyoop-box",
+  "title": "盒子（傳遞物件）",
+  "topic": "物件當參數、可變物件",
+  "chapter": "encapsulation",
+  "order": 202,
+  "kind": "oop",
+  "track": "oop-python",
+  "source": {
+    "course": "python-oop",
+    "practice": "Sample 107"
+  },
+  "starter_sha256": "a54d1fc2c8788dc77d37712e8f446b66dda0c39747a3eb4ec7852335816ffa12"
+}

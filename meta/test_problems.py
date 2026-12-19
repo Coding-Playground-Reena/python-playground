@@ -7,7 +7,7 @@ import pytest
 from judge.core import evaluate, is_attempted, load_cases, problem_dirs, read_problem
 
 ROOT = Path(__file__).resolve().parents[1]
-DIRS = problem_dirs(ROOT)
+DIRS = [p for p in problem_dirs(ROOT) if read_problem(p).get("kind") != "oop"]      # 物件導向題（kind=oop）見 test_oop_problems.py
 
 
 def test_there_are_problems():

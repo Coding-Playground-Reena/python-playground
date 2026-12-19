@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 from .core import evaluate, is_attempted, load_cases, problem_dirs, read_problem
+from .oop.core import run_tests as run_oop_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,13 +28,23 @@ def run(root: Path, only: list[str], include_all: bool) -> tuple[list[dict], boo
         if not attempted:
             rows.append({"id": meta["id"], "title": meta["title"], "state": "todo", "passed": 0, "total": 0, "details": []})
             continue
-        results = evaluate(pdir / "solution.py", load_cases(pdir / "tests" / "cases_public.json"))
-        passed = sum(r.passed for r in results)
-        ok = passed == len(results)
+        if meta.get("kind") == "oop":
+            r = run_oop_tests(pdir / "solution.py", [("public", pdir / "tests" / "public_tests.py")])
+            if not r.compiled:
+                details, passed, total = [f"載入失敗（語法或 import 錯誤）：{r.compile_error[:300]}"], 0, 1
+            else:
+                total = len(r.cases)
+                passed = sum(c.passed for c in r.cases)
+                details = [f"✗ {c.name}：" + (f"預期 {c.expected!r}，實際 {c.actual!r}" if c.reason == "wrong" else f"{c.reason} {c.error}".strip()) for c in r.cases if not c.passed]
+            ok = passed == total
+        else:
+            results = evaluate(pdir / "solution.py", load_cases(pdir / "tests" / "cases_public.json"))
+            passed, total = sum(r.passed for r in results), len(results)
+            ok = passed == total
+            details = [r.explain() for r in results if not r.passed]
         failed |= not ok
         rows.append({"id": meta["id"], "title": meta["title"], "state": "pass" if ok else "fail",
-                     "passed": passed, "total": len(results),
-                     "details": [r.explain() for r in results if not r.passed]})
+                     "passed": passed, "total": total, "details": details})
     return rows, failed
 
 

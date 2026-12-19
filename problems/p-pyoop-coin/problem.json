@@ -1,0 +1,14 @@
+{
+  "id": "p-pyoop-coin",
+  "title": "硬幣（繼承圓形）",
+  "topic": "繼承、super()",
+  "chapter": "inheritance",
+  "order": 401,
+  "kind": "oop",
+  "track": "oop-python",
+  "source": {
+    "course": "python-oop",
+    "practice": "Sample 110"
+  },
+  "starter_sha256": "cd378ccdeab4cb537de71861853588a50548fc2256d57992958da762a4863030"
+}
