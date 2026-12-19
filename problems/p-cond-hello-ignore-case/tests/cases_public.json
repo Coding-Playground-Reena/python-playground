@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "lower",
+      "stdin": "hello\n",
+      "stdout": "You said hello!"
+    },
+    {
+      "name": "capital",
+      "stdin": "Hello\n",
+      "stdout": "You said hello!"
+    },
+    {
+      "name": "other",
+      "stdin": "test\n",
+      "stdout": "Wrong word."
+    }
+  ]
+}

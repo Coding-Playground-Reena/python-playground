@@ -1,0 +1,12 @@
+{
+  "id": "p-2d-order-status",
+  "title": "飲料店點餐狀態",
+  "topic": "List 修改",
+  "chapter": "2d",
+  "order": 3,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 51"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

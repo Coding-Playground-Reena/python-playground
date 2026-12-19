@@ -1,0 +1,12 @@
+{
+  "id": "p-loop-average-score",
+  "title": "平均分數",
+  "topic": "迴圈（continue / break）",
+  "chapter": "loops",
+  "order": 17,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 33"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

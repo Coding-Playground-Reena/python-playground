@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "match",
+      "stdin": "hello\n",
+      "stdout": "You said hello!"
+    },
+    {
+      "name": "case-sensitive",
+      "stdin": "Hello\n",
+      "stdout": "Wrong word."
+    }
+  ]
+}

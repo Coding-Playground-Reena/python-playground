@@ -1,0 +1,12 @@
+{
+  "id": "p-func-global-login",
+  "title": "登入狀態（全域變數）",
+  "topic": "函式（global）",
+  "chapter": "functions",
+  "order": 5,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 65"
+  },
+  "starter_sha256": "7340eb37515e24bd3b8078402c95570730cb2419908235a45e1964037ea4d3dd"
+}

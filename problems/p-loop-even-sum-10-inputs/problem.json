@@ -1,0 +1,12 @@
+{
+  "id": "p-loop-even-sum-10-inputs",
+  "title": "十次輸入的偶數總和",
+  "topic": "迴圈（for / continue）",
+  "chapter": "loops",
+  "order": 18,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 32"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

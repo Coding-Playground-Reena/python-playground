@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "Alice\n21\n172.5\ntrue\n",
+      "stdout": "== Student Alice’s Report ==\nAge: 21\nHeight: 172.5 cm\nStudent Identity: true"
+    }
+  ],
+  "contains": [
+    "Welcome to the personal information system."
+  ]
+}

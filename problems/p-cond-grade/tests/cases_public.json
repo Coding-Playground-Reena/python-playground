@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "30\n",
+      "stdout": "Level E"
+    }
+  ]
+}

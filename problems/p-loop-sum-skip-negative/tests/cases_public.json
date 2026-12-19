@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "10\n5\n-3\n8\n0\n",
+      "stdout": "Negative numbers are not allowed. Try again.\nTotal sum is: 23"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 continue",
+      "require": [
+        "Continue"
+      ],
+      "hint": "題目要求遇到負數時用 continue 跳過。"
+    }
+  ]
+}

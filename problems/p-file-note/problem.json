@@ -1,0 +1,12 @@
+{
+  "id": "p-file-note",
+  "title": "記事本",
+  "topic": "檔案（文字）",
+  "chapter": "files",
+  "order": 3,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 75-1"
+  },
+  "starter_sha256": "299fe4fac67f184bbb00ac18521ca61a43250ed5b0931e21e07e56973f72ad05"
+}

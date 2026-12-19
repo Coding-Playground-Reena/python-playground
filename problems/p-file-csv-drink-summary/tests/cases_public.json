@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "check_files": {
+        "summary.csv": "Drink,Total\nCoffee,7\nTea,6\nJuice,2\n"
+      },
+      "file_compare": "csv"
+    }
+  ],
+  "support": [
+    "orders.csv"
+  ],
+  "source_rules": [
+    {
+      "name": "使用 open() 或 csv 模組",
+      "require_names_any": [
+        "open",
+        "csv"
+      ],
+      "hint": "請讀寫 CSV 檔。"
+    }
+  ]
+}

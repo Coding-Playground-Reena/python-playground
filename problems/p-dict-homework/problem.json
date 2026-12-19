@@ -1,0 +1,12 @@
+{
+  "id": "p-dict-homework",
+  "title": "作業完成登記系統",
+  "topic": "字典（選單）",
+  "chapter": "dict",
+  "order": 4,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 56"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

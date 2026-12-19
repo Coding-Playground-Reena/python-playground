@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "1\n3\nDavid\nMA101, PH101\n2\nDavid\n4\nCS101\n5\n",
+      "stdout": "Course List:\nCS101 - Programming\nMA101 - Calculus\nPH101 - Physics\nDavid's courses:\nMA101 - Calculus\nPH101 - Physics\nStudents enrolled in CS101 - Programming:\n- Alice\n- Charlie\nProgram Exit"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用字典",
+      "require": [
+        "Dict"
+      ],
+      "hint": "題目要求用 dict（字典）儲存資料。"
+    },
+    {
+      "name": "使用 while 迴圈",
+      "require": [
+        "While"
+      ],
+      "hint": "題目要求用 while 迴圈反覆執行。"
+    }
+  ]
+}

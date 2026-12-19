@@ -1,0 +1,36 @@
+name: teammate-simulator
+
+# 隊友模擬器：在『你自己的 fork』裡按 Run workflow，讓假隊友 alice 在 main 推一個 commit。
+# 不需要任何 secret，只用 fork 內建的 GITHUB_TOKEN。
+# 注意：絕對不要在 upstream 跑（會直接改到大家 fork 的來源），所以有下面的 if 保護。
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: 情境
+        type: choice
+        options: [conflict]
+        default: conflict
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    if: github.repository != 'Coding-Playground-Reena/python-playground'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: alice 動手
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+        run: python scripts/teammate.py "$SCENARIO"
+      - name: 推上 main
+        run: git push origin HEAD:main

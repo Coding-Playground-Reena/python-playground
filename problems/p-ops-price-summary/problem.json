@@ -1,0 +1,12 @@
+{
+  "id": "p-ops-price-summary",
+  "title": "商品總價與平均",
+  "topic": "運算",
+  "chapter": "operators",
+  "order": 1,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 6"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

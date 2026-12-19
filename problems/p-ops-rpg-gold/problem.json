@@ -1,0 +1,12 @@
+{
+  "id": "p-ops-rpg-gold",
+  "title": "RPG 金幣",
+  "topic": "運算（賦值運算子）",
+  "chapter": "operators",
+  "order": 3,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 8"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "p-tuple-reservations",
+  "title": "餐廳訂位系統",
+  "topic": "Tuple 與 List",
+  "chapter": "2d",
+  "order": 4,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 52"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

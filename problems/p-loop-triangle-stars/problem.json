@@ -1,0 +1,12 @@
+{
+  "id": "p-loop-triangle-stars",
+  "title": "星星三角形",
+  "topic": "迴圈",
+  "chapter": "loops",
+  "order": 3,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 20-2"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

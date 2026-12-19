@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "compare": "exact",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "Updated menu: ['Tomato Soup', 'Fried Rice', 'Beef Noodles (Premium)', 'Grilled Chicken']"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 append / insert / remove 與 in 檢查",
+      "require": [
+        "Compare"
+      ],
+      "require_names": [
+        "append",
+        "insert",
+        "remove"
+      ],
+      "hint": "請用 append、insert、remove，並用 in 檢查項目是否存在。"
+    }
+  ]
+}

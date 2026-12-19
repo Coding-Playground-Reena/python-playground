@@ -1,0 +1,12 @@
+{
+  "id": "p-func-add-task",
+  "title": "待辦清單：add_task",
+  "topic": "函式（修改 list）",
+  "chapter": "functions",
+  "order": 1,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 61"
+  },
+  "starter_sha256": "eb7cb90304aa3161bdd0138a7e5316930ae4f42c5892d6776f7b7b60b8a40167"
+}

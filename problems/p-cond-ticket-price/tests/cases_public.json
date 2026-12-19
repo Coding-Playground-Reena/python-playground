@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "child",
+      "stdin": "10\nTrue\n",
+      "stdout": "Ticket: 50 dollar"
+    },
+    {
+      "name": "student",
+      "stdin": "18\nTrue\n",
+      "stdout": "Ticket: 100 dollar"
+    },
+    {
+      "name": "adult",
+      "stdin": "30\nFalse\n",
+      "stdout": "Ticket: 200 dollar"
+    }
+  ]
+}

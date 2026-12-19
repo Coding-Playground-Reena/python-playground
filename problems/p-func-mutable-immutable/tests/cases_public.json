@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "compare": "exact",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": [
+        "Bob\n{'email': 'bob@example.com', 'city': 'Kaohsiung', 'age': 30}",
+        "guest_user\n{'email': 'bob@example.com', 'city': 'Kaohsiung', 'age': 30}"
+      ]
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 def 定義函式",
+      "require": [
+        "FunctionDef"
+      ],
+      "hint": "題目要求自己定義函式。"
+    }
+  ]
+}

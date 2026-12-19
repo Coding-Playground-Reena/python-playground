@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "80\n75\n-5\n90\n105\n",
+      "stdout": "Invalid score. Skipped.\nScore above 100 entered. Stopping input.\nAverage score: 81.67"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 continue 與 break",
+      "require": [
+        "Continue",
+        "Break"
+      ],
+      "hint": "負數用 continue 跳過，超過 100 用 break 結束。"
+    }
+  ]
+}

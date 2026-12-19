@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "compare": "exact",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "Group A - Total: 430, Average: 86.0, Max: 100, Min: 75\nGroup B - Total: 420, Average: 84.0, Max: 100, Min: 70\nAre both groups exactly the same? False"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 sum / max / min / len",
+      "require_names": [
+        "sum",
+        "max",
+        "min",
+        "len"
+      ],
+      "hint": "請用內建函式 sum、max、min、len 計算。"
+    }
+  ]
+}

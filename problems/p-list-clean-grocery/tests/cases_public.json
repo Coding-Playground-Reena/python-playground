@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "compare": "exact",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "New list: ['apple', 'grape', ' milk', 'egg']\nCleaned original list: ['apple', 'banana', 'milk', 'egg', 'tofu', 'cheese']"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用切片",
+      "require": [
+        "Slice"
+      ],
+      "hint": "請用切片建立 new_list。"
+    }
+  ]
+}

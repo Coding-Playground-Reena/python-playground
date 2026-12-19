@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "compare": "exact",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "Missing responses at index: 1, 4\nOrdered lunch: 3\nDid not order lunch: 2\nNo response: 2"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 enumerate()",
+      "require_names": [
+        "enumerate"
+      ],
+      "hint": "請用 enumerate() 同時取得索引與內容。"
+    }
+  ]
+}

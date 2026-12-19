@@ -1,0 +1,128 @@
+name: grade
+
+# 官方評分：學生從 fork 對 upstream 開 PR → 在這裡用 upstream 自己的 judge＋隱藏測資評分 → 簽章回報 Course-Site。
+# 這個 PR 永遠不會被 merge（見 submission-guard.yml）。
+#
+# 為什麼分三個 job（pull_request_target 會拿到 secrets，而學生的程式要在這裡跑）：
+#   fetch-hidden  有讀取隱藏測資的唯讀 token，不碰學生的任何東西
+#   run           跑學生的程式。除了解密隱藏測資那一步，沒有任何 secret；學生程式的執行環境只有 PATH
+#   report        有回報用的密鑰，只跑 upstream 的腳本，不跑學生的程式、不 checkout 學生的程式碼
+# 隱藏測資與評分結果在 job 之間用「加密過的 artifact」傳遞（公開 repo 的 artifact 任何登入的人都能下載）。
+#
+# 已知且接受的限制：學生的程式與解密後的隱藏測資在 run job 的同一台機器上，
+# 理論上惡意程式可以嘗試讀取檔案或偽造結果。緩解：只評分 solution.py、clean_env、逾時與資源上限、
+# 螢幕輸出絕不印隱藏內容；這是練習平台不是考試，隱藏測資外洩的代價是「題目被看光」，不涉及成績或資料。
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: grade-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  fetch-hidden:
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Coding-Playground-Reena/playground-grader
+          token: ${{ secrets.GRADER_READ_TOKEN }}
+          path: grader
+          persist-credentials: false
+      - name: 打包並加密隱藏測資
+        env:
+          ARTIFACT_KEY: ${{ secrets.ARTIFACT_KEY }}
+        run: |
+          tar czf hidden.tgz -C grader/python $(cd grader/python && find . -name cases_hidden.json | sed 's|^\./||')
+          openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:ARTIFACT_KEY -in hidden.tgz -out hidden.enc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hidden-cases
+          path: hidden.enc
+          retention-days: 1
+
+  run:
+    needs: fetch-hidden
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: upstream（可信的 judge 與題目）
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 學生的 PR（只取 problems/，不執行裡面任何東西以外的檔案）
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          sparse-checkout: problems
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 這個 PR 改了哪些檔案
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --jq '.[].filename' > changed.txt
+          wc -l changed.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: hidden-cases
+      - name: 解密隱藏測資
+        env:
+          ARTIFACT_KEY: ${{ secrets.ARTIFACT_KEY }}
+        run: |
+          mkdir hidden
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass env:ARTIFACT_KEY -in hidden.enc | tar xz -C hidden
+          rm hidden.enc
+      - name: 評分（沒有任何 secret；不會印出隱藏測資）
+        run: python -m judge.grade --upstream . --student pr --hidden hidden --changed changed.txt --out result.json
+      - name: 加密結果
+        env:
+          ARTIFACT_KEY: ${{ secrets.ARTIFACT_KEY }}
+        run: openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:ARTIFACT_KEY -in result.json -out result.enc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grade-result
+          path: result.enc
+          retention-days: 1
+
+  report:
+    needs: run
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4          # 預設就是 upstream 的 base branch，不是學生的程式
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: grade-result
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 解密結果
+        env:
+          ARTIFACT_KEY: ${{ secrets.ARTIFACT_KEY }}
+        run: openssl enc -d -aes-256-cbc -pbkdf2 -pass env:ARTIFACT_KEY -in result.enc -out result.json
+      - name: 回報 Course-Site
+        env:
+          REPORT_URL: ${{ secrets.REPORT_URL }}
+          REPORT_SECRET: ${{ secrets.REPORT_SECRET }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: python scripts/report.py result.json

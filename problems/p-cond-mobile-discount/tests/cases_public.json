@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "mobile",
+      "stdin": "1000\nTrue\n",
+      "stdout": [
+        "Payment Type: Mobile Pay\nActual Price: 900 dollars",
+        "Payment Type: Mobile Pay\nActual Price: 900.0 dollars"
+      ]
+    },
+    {
+      "name": "others",
+      "stdin": "1000\nFalse\n",
+      "stdout": [
+        "Payment Type: Others\nActual Price: 1000 dollars",
+        "Payment Type: Others\nActual Price: 1000.0 dollars"
+      ]
+    }
+  ]
+}

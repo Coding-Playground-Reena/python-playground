@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "compare": "exact",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "Sorted by product name:\n[['Headphones', 150], ['Laptop', 1200], ['Smartphone', 800], ['Tablet', 400]]\nSorted by product price:\n[['Headphones', 150], ['Tablet', 400], ['Smartphone', 800], ['Laptop', 1200]]"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 lambda 排序",
+      "require": [
+        "Lambda"
+      ],
+      "require_names_any": [
+        "sorted",
+        "sort"
+      ],
+      "hint": "請用 lambda 當 sort / sorted 的 key。"
+    }
+  ]
+}

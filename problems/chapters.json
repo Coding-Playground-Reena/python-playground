@@ -1,0 +1,67 @@
+[
+  {
+    "id": "variables",
+    "title": "變數與輸出",
+    "order": 1
+  },
+  {
+    "id": "io",
+    "title": "輸入與輸出",
+    "order": 2
+  },
+  {
+    "id": "operators",
+    "title": "運算",
+    "order": 3
+  },
+  {
+    "id": "conditions",
+    "title": "條件判斷",
+    "order": 4
+  },
+  {
+    "id": "loops",
+    "title": "迴圈",
+    "order": 5
+  },
+  {
+    "id": "strings",
+    "title": "字串",
+    "order": 6
+  },
+  {
+    "id": "lists",
+    "title": "List 與 Tuple",
+    "order": 7
+  },
+  {
+    "id": "2d",
+    "title": "二維資料與選單",
+    "order": 8
+  },
+  {
+    "id": "dict",
+    "title": "字典",
+    "order": 9
+  },
+  {
+    "id": "functions",
+    "title": "函式",
+    "order": 10
+  },
+  {
+    "id": "modules",
+    "title": "模組",
+    "order": 11
+  },
+  {
+    "id": "exceptions",
+    "title": "例外處理",
+    "order": 12
+  },
+  {
+    "id": "files",
+    "title": "檔案讀寫",
+    "order": 13
+  }
+]

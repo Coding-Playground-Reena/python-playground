@@ -1,0 +1,12 @@
+{
+  "id": "p-loop-password-3-tries",
+  "title": "密碼輸入（三次機會）",
+  "topic": "迴圈（break）",
+  "chapter": "loops",
+  "order": 13,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 28"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

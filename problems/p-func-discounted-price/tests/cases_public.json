@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "compare": "exact",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "840.0\n495.0\n1260.0"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 def 定義函式",
+      "require": [
+        "FunctionDef"
+      ],
+      "hint": "題目要求自己定義函式。"
+    },
+    {
+      "name": "函式用 return 回傳結果",
+      "require": [
+        "Return"
+      ],
+      "hint": "題目要求函式回傳值（return）。"
+    }
+  ]
+}

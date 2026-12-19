@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "compare": "exact",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "Final price (cart1): 450.00\nFinal price (cart2): 617.50\nFinal price (cart3): 1170.00"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 def 定義函式",
+      "require": [
+        "FunctionDef"
+      ],
+      "hint": "題目要求自己定義函式。"
+    },
+    {
+      "name": "函式用 return 回傳結果",
+      "require": [
+        "Return"
+      ],
+      "hint": "題目要求函式回傳值（return）。"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "5\n8\n",
+      "stdout": "False\nFalse\nTrue"
+    }
+  ]
+}

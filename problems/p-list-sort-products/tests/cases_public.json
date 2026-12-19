@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "compare": "exact",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "Sorted list(1): ['AirPods', 'appleWatch', 'iMac', 'iPhone', 'macBook']\nSorted list(2): ['AirPods', 'appleWatch', 'iMac', 'iPhone', 'macBook']\nSorted list(3): ['macBook', 'iPhone', 'iMac', 'appleWatch', 'AirPods']\nSorted list(4): ['AirPods', 'appleWatch', 'iMac', 'iPhone', 'macBook']"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 sorted() 與 .sort()",
+      "require_names": [
+        "sorted",
+        "sort"
+      ],
+      "hint": "前三項用 sorted() 建立新清單，第四項用 .sort() 排序原始清單。"
+    }
+  ]
+}

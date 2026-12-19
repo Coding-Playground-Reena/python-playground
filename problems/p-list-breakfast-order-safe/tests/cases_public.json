@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "salad",
+      "stdin": "salad\n",
+      "stdout": "== Breakfast Order System ==\nOrdered item: salad\nRemoved item: toast\nDelete Error\nCurrent order list: ['juice', 'egg', 'salad']\nTotal items: 3"
+    },
+    {
+      "name": "coffee",
+      "stdin": "coffee\n",
+      "stdout": "== Breakfast Order System ==\nOrdered item: coffee\nRemoved item: toast\nCurrent order list: ['juice', 'egg']\nTotal items: 2"
+    }
+  ]
+}

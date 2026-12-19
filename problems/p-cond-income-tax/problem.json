@@ -1,0 +1,12 @@
+{
+  "id": "p-cond-income-tax",
+  "title": "所得稅計算",
+  "topic": "條件判斷",
+  "chapter": "conditions",
+  "order": 4,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 13"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

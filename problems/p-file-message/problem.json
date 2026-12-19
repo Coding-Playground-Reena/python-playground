@@ -1,0 +1,12 @@
+{
+  "id": "p-file-message",
+  "title": "留言檔",
+  "topic": "檔案（文字）",
+  "chapter": "files",
+  "order": 1,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 74"
+  },
+  "starter_sha256": "608c95210ca9b4cb9c9aee1cfc2fa6f102e208784897f0e54447036340f36c4e"
+}

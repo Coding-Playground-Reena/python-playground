@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "The area of the circle is 78.54"
+    }
+  ],
+  "support": [
+    "area.py"
+  ],
+  "source_rules": [
+    {
+      "name": "使用 import 匯入模組",
+      "require_any": [
+        "Import",
+        "ImportFrom"
+      ],
+      "hint": "題目要求從模組匯入，不要把函式自己重寫一遍。"
+    }
+  ]
+}

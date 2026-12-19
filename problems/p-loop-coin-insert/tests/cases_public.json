@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "3\n5\n10\n5\n",
+      "stdout": "Invalid coin.\nTotal amount: 20\nCoins inserted: 3"
+    }
+  ]
+}

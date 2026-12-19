@@ -1,0 +1,12 @@
+{
+  "id": "p-file-diary",
+  "title": "日記系統（寫入、追加、插入）",
+  "topic": "檔案（文字）",
+  "chapter": "files",
+  "order": 2,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 75"
+  },
+  "starter_sha256": "7cc41db933a01aad1729eaae66e423416d5010e5cf209ae7d14ad46b0d969fe4"
+}

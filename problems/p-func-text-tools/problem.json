@@ -1,0 +1,12 @@
+{
+  "id": "p-func-text-tools",
+  "title": "字串小工具（lambda 字典）",
+  "topic": "lambda 與字典",
+  "chapter": "functions",
+  "order": 7,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 68"
+  },
+  "starter_sha256": "8f1a98944ea19038d8d935244093e95224e598802fe21cfb33720e1a75cfb15e"
+}

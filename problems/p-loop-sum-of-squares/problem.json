@@ -1,0 +1,12 @@
+{
+  "id": "p-loop-sum-of-squares",
+  "title": "a 到 b 的平方和",
+  "topic": "迴圈",
+  "chapter": "loops",
+  "order": 8,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 23"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

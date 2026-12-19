@@ -1,0 +1,6 @@
+# 預設城市
+DEFAULT_CITY = "Tokyo"
+
+# 攝氏轉華氏溫度公式係數
+CELSIUS_TO_FAHRENHEIT = 9 / 5
+FAHRENHEIT_OFFSET = 32

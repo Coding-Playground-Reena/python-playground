@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "Buy milk after work\n",
+      "stdout": "Your note has been saved.\n--- Reading from file ---\nBuy milk after work",
+      "check_files": {
+        "notes.txt": "Buy milk after work"
+      }
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 open() 讀寫檔案",
+      "require_names": [
+        "open"
+      ],
+      "hint": "請用 open() 讀寫檔案。"
+    }
+  ]
+}

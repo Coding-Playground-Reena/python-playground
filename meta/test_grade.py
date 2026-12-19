@@ -1,0 +1,156 @@
+"""官方評分流程（judge.grade）與回報（scripts/report.py）的測試。隱藏測資用 grader 資料夾的真實檔案（若存在）。"""
+import hashlib
+import hmac
+import http.server
+import json
+import shutil
+import subprocess
+import sys
+import threading
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+GRADER = ROOT.parent / "playground-grader" / "python"
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from judge import grade  # noqa: E402
+import report  # noqa: E402
+
+needs_grader = pytest.mark.skipif(not GRADER.is_dir(), reason="沒有 playground-grader（公開 repo 的 CI 跳過）")
+
+REF = {"p-vars-personal-info": None}
+
+
+def _student(tmp_path, pid, code):
+    d = tmp_path / "student" / "problems" / pid
+    d.mkdir(parents=True)
+    (d / "solution.py").write_text(code, encoding="utf-8")
+    return tmp_path / "student"
+
+
+def test_classify_allows_only_solution_files():
+    known = {"p-a", "p-b-c"}
+    ids, rej = grade.classify(
+        ["problems/p-a/solution.py", "problems/p-a/solution.py", "judge/core.py", "problems/p-a/tests/cases_public.json",
+         "problems/p-zzz/solution.py", "problems/p-b-c/solution.py", ".github/workflows/grade.yml", "problems/p-a/../../x/solution.py",
+         "problems/p-b-c/orders.csv"], known)
+    assert ids == ["p-a", "p-b-c"]
+    assert "judge/core.py" in rej and ".github/workflows/grade.yml" in rej and "problems/p-zzz/solution.py" in rej
+    assert len(rej) == 6
+
+
+def test_rejects_symlink_and_big_file(tmp_path):
+    s = _student(tmp_path, "p-a", "print(1)\n")
+    f = s / "problems" / "p-a" / "solution.py"
+    f.write_text("x = '" + "a" * (grade.MAX_SOLUTION_BYTES + 10) + "'\n")
+    assert grade.read_student_solution(s, "p-a")[0] is None
+    f.unlink()
+    target = tmp_path / "secret.py"
+    target.write_text("print(1)")
+    f.symlink_to(target)
+    sol, why = grade.read_student_solution(s, "p-a")
+    assert sol is None and "symlink" in why
+    f.unlink()
+    assert grade.read_student_solution(s, "p-a")[0] is None
+
+
+@needs_grader
+def test_reference_passes_and_student_cannot_change_tests(tmp_path):
+    pid = "p-func-add-task"
+    ref = (GRADER / pid / "reference.py").read_text(encoding="utf-8")
+    s = _student(tmp_path, pid, ref)
+    # 學生同時改了測資與 judge：不能影響評分
+    tests = s / "problems" / pid / "tests"
+    tests.mkdir()
+    (tests / "cases_public.json").write_text('{"schema":1,"cases":[]}')
+    res = grade.run(ROOT, s, GRADER, [f"problems/{pid}/solution.py", f"problems/{pid}/tests/cases_public.json", "judge/core.py"])
+    p = res["problems"][0]
+    assert p["status"] == "pass" and p["public"]["total"] >= 1 and p["hidden"]["total"] >= 1 and p["reveal"] == []
+    assert res["rejected_paths"] == [f"problems/{pid}/tests/cases_public.json", "judge/core.py"]
+
+
+@needs_grader
+def test_failing_hidden_gives_reveal_but_log_hides_content(tmp_path, capsys):
+    pid = "p-func-calculate-total"
+    # 只對公開範例答對的 hardcode 寫法
+    code = ('def calculate_total(cart):\n    return {450: "450.00", 650: "617.50", 1300: "1170.00"}.get(sum(cart), "0.00")\n'
+            'print("Final price (cart1):", calculate_total([100, 200, 150]))\n'
+            'print("Final price (cart2):", calculate_total([300, 250, 100]))\n'
+            'print("Final price (cart3):", calculate_total([500, 600, 200]))\n')
+    res = grade.run(ROOT, _student(tmp_path, pid, code), GRADER, [f"problems/{pid}/solution.py"])
+    p = res["problems"][0]
+    assert p["status"] == "fail" and p["public"]["passed"] == p["public"]["total"]
+    assert p["hidden"]["passed"] < p["hidden"]["total"]
+    assert 1 <= len(p["reveal"]) <= grade.MAX_REVEAL_CASES and p["reveal"][0]["expected"]
+    grade.log_summary(res)
+    shown = capsys.readouterr().out
+    assert "hidden-" in shown                                           # 只印編號
+    for r in p["reveal"]:
+        assert r["expected"] not in shown                               # 絕不印內容
+
+
+@needs_grader
+def test_infinite_loop_and_crash_are_failures_not_hangs(tmp_path):
+    pid = "p-func-add-task"
+    res = grade.run(ROOT, _student(tmp_path, pid, "while True:\n    pass\n"), GRADER, [f"problems/{pid}/solution.py"])
+    assert res["problems"][0]["status"] == "fail"
+    res = grade.run(ROOT, _student(tmp_path / "b", pid, "raise SystemExit(3)\n"), GRADER, [f"problems/{pid}/solution.py"])
+    assert res["problems"][0]["status"] == "fail"
+
+
+def test_nothing_to_grade(tmp_path):
+    res = grade.run(ROOT, tmp_path, tmp_path, ["README.md", "judge/core.py"])
+    assert res["problems"] == [] and res["rejected_paths"] == ["README.md", "judge/core.py"]
+
+
+# ── 回報 ─────────────────────────────────────────────────────────────────
+ENV = {"GITHUB_REPOSITORY": "Coding-Playground-Reena/python-playground", "GITHUB_RUN_ID": "123", "PR_NUMBER": "7",
+       "PR_HEAD_SHA": "abc", "PR_AUTHOR": "student-gh"}
+
+
+def test_body_uses_event_data_and_signature_verifies():
+    body = report.build_body({"problems": [{"id": "p-a"}]}, ENV)
+    data = json.loads(body)
+    assert data["run_url"] == "https://github.com/Coding-Playground-Reena/python-playground/actions/runs/123"
+    assert data["author"] == "student-gh" and data["pr"] == 7
+    sig = report.sign("k" * 32, "1700000000", body)
+    assert sig == hmac.new(b"k" * 32, f"1700000000.{body}".encode(), hashlib.sha256).hexdigest()
+
+
+def test_post_signs_and_retries_on_5xx():
+    got = []
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):
+            n = int(self.headers["content-length"])
+            got.append((self.headers["x-playground-timestamp"], self.headers["x-playground-signature"], self.rfile.read(n).decode()))
+            self.send_response(503 if len(got) == 1 else 200)
+            self.end_headers()
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    import time as _t
+    orig = _t.sleep
+    _t.sleep = lambda s: None
+    try:
+        status = report.post(f"http://127.0.0.1:{srv.server_port}/", "s" * 32, '{"x":1}')
+    finally:
+        _t.sleep = orig
+        srv.shutdown()
+    assert status == 200 and len(got) == 2
+    ts, sig, body = got[1]
+    assert sig == report.sign("s" * 32, ts, body)
+
+
+def test_report_skips_without_config(tmp_path, monkeypatch, capsys):
+    f = tmp_path / "r.json"
+    f.write_text(json.dumps({"problems": [{"id": "p-a"}]}))
+    monkeypatch.delenv("REPORT_URL", raising=False)
+    monkeypatch.delenv("REPORT_SECRET", raising=False)
+    assert report.main([str(f)]) == 0

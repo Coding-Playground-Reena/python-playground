@@ -1,0 +1,12 @@
+{
+  "id": "p-func-mutable-immutable",
+  "title": "可變與不可變參數",
+  "topic": "函式（可變／不可變）",
+  "chapter": "functions",
+  "order": 2,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 62"
+  },
+  "starter_sha256": "0546b93989c01772f3deae2ab300dc283dea5388f3c4388454bba0d509144d48"
+}

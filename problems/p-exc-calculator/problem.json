@@ -1,0 +1,12 @@
+{
+  "id": "p-exc-calculator",
+  "title": "簡易計算機（例外處理）",
+  "topic": "例外處理",
+  "chapter": "exceptions",
+  "order": 1,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 72"
+  },
+  "starter_sha256": "87bafe848ca50739a7e37ad06ca4726064b6eae4906c5d6c0aa645c3bfb6307f"
+}

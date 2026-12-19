@@ -1,0 +1,12 @@
+{
+  "id": "p-vars-debug-pets",
+  "title": "Debug：寵物數量報告",
+  "topic": "變數與輸出",
+  "chapter": "variables",
+  "order": 2,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 1-1"
+  },
+  "starter_sha256": "dc372baef07f9057bb80d449e00baed3b70d49e491e02d58bd8712fb49d33be2"
+}

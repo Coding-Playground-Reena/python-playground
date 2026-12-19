@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "Alice\n20\n",
+      "stdout": "Hello Alice, you are 20 years old now. You will be 21 years old next year."
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 f-string 組出訊息",
+      "require": [
+        "JoinedStr"
+      ],
+      "hint": "題目要求使用 f-string。"
+    }
+  ]
+}

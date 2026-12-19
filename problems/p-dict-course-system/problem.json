@@ -1,0 +1,12 @@
+{
+  "id": "p-dict-course-system",
+  "title": "學生選課系統",
+  "topic": "字典與 List（選單）",
+  "chapter": "dict",
+  "order": 7,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 60"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

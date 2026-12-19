@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "100\n250\n150\n",
+      "stdout": [
+        "Total Price: 500\nAverage Price: 166.67",
+        "Total Price: 500.0\nAverage Price: 166.67"
+      ]
+    }
+  ]
+}

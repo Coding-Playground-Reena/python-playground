@@ -1,0 +1,12 @@
+{
+  "id": "p-dict-order-add",
+  "title": "點餐字典：新增商品",
+  "topic": "字典",
+  "chapter": "dict",
+  "order": 1,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 55"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

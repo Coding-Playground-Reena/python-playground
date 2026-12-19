@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": [
+        "Book Title: The great gatsby\nAuthor: F. scott fitzgerald\nPublication Date: 1925-04-10\nPrice: 15.99\nBook Title: The great gatsby\nAuthor: F. scott fitzgerald\nPublication Date: 1925-04-10\nPrice: 17.99\nBook Title: The great gatsby\nAuthor: F. scott fitzgerald\nPublication Date: 1925-04-10\nPrice: 17.99\nBook Title: To kill a mockingbird\nAuthor: Harper lee\nPublication Date: 1960-07-11\nPrice: 10.99\nBook Title: 1984\nAuthor: George Orwell\nPublication Date: 1949-06-08\nPrice: 12.99",
+        "Book Title: The Great Gatsby\nAuthor: F. Scott Fitzgerald\nPublication Date: 1925-04-10\nPrice: 15.99\nBook Title: The Great Gatsby\nAuthor: F. Scott Fitzgerald\nPublication Date: 1925-04-10\nPrice: 17.99\nBook Title: The Great Gatsby\nAuthor: F. Scott Fitzgerald\nPublication Date: 1925-04-10\nPrice: 17.99\nBook Title: To Kill A Mockingbird\nAuthor: Harper Lee\nPublication Date: 1960-07-11\nPrice: 10.99\nBook Title: 1984\nAuthor: George Orwell\nPublication Date: 1949-06-08\nPrice: 12.99",
+        "Book Title: The great gatsby\nAuthor: F. scott fitzgerald\nPublication Date: 1925-04-10\nPrice: 15.99\nBook Title: The great gatsby\nAuthor: F. scott fitzgerald\nPublication Date: 1925-04-10\nPrice: 17.99\nBook Title: The great gatsby\nAuthor: F. scott fitzgerald\nPublication Date: 1925-04-10\nPrice: 17.99\nBook Title: To kill a mockingbird\nAuthor: Harper lee\nPublication Date: 1960-07-11\nPrice: 10.99\nBook Title: 1984\nAuthor: George orwell\nPublication Date: 1949-06-08\nPrice: 12.99",
+        "Book Title: The great gatsby\nAuthor: F. scott fitzgerald\nPublication Date: 1925-04-10\nPrice: 15.99\nBook Title: The great gatsby\nAuthor: F. scott fitzgerald\nPublication Date: 1925-04-10\nPrice: 17.99\nBook Title: The great gatsby\nAuthor: F. scott fitzgerald\nPublication Date: 1925-04-10\nPrice: 15.99\nBook Title: To kill a mockingbird\nAuthor: Harper lee\nPublication Date: 1960-07-11\nPrice: 10.99\nBook Title: 1984\nAuthor: George Orwell\nPublication Date: 1949-06-08\nPrice: 12.99",
+        "Book Title: The Great Gatsby\nAuthor: F. Scott Fitzgerald\nPublication Date: 1925-04-10\nPrice: 15.99\nBook Title: The Great Gatsby\nAuthor: F. Scott Fitzgerald\nPublication Date: 1925-04-10\nPrice: 17.99\nBook Title: The Great Gatsby\nAuthor: F. Scott Fitzgerald\nPublication Date: 1925-04-10\nPrice: 15.99\nBook Title: To Kill A Mockingbird\nAuthor: Harper Lee\nPublication Date: 1960-07-11\nPrice: 10.99\nBook Title: 1984\nAuthor: George Orwell\nPublication Date: 1949-06-08\nPrice: 12.99",
+        "Book Title: The great gatsby\nAuthor: F. scott fitzgerald\nPublication Date: 1925-04-10\nPrice: 15.99\nBook Title: The great gatsby\nAuthor: F. scott fitzgerald\nPublication Date: 1925-04-10\nPrice: 17.99\nBook Title: The great gatsby\nAuthor: F. scott fitzgerald\nPublication Date: 1925-04-10\nPrice: 15.99\nBook Title: To kill a mockingbird\nAuthor: Harper lee\nPublication Date: 1960-07-11\nPrice: 10.99\nBook Title: 1984\nAuthor: George orwell\nPublication Date: 1949-06-08\nPrice: 12.99"
+      ]
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用字典",
+      "require": [
+        "Dict"
+      ],
+      "hint": "題目要求用 dict（字典）儲存資料。"
+    },
+    {
+      "name": "使用 strip() 與大小寫方法",
+      "require_names": [
+        "strip"
+      ],
+      "require_names_any": [
+        "capitalize",
+        "title"
+      ],
+      "hint": "請用 strip() 去空白，並用 capitalize() 或 title() 格式化。"
+    }
+  ]
+}

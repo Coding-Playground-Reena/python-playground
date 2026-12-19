@@ -1,0 +1,12 @@
+{
+  "id": "p-tuple-scores",
+  "title": "Tuple 成績資料",
+  "topic": "Tuple",
+  "chapter": "lists",
+  "order": 9,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 46"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

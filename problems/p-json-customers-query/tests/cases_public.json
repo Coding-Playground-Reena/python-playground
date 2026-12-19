@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "=== (1) Load JSON done ===\nLoaded customers: 4\n=== (2) Active customers (id, name) ===\n- C001 | Alice Johnson\n- C003 | Charlie Chen\n- C004 | Dana Wu\n=== (3) Total spent per customer ===\n- C001: 99.49\n- C002: 0.0\n- C003: 163.0\n- C004: 49.99"
+    },
+    {
+      "name": "missing-file",
+      "stdin": "",
+      "files": {
+        "customers.json": null
+      },
+      "stdout": "File not found."
+    },
+    {
+      "name": "bad-json",
+      "stdin": "",
+      "files": {
+        "customers.json": "{ not valid json"
+      },
+      "stdout": "Invalid JSON format."
+    }
+  ],
+  "support": [
+    "customers.json"
+  ],
+  "source_rules": [
+    {
+      "name": "使用 json 模組與 try-except",
+      "require": [
+        "Try"
+      ],
+      "require_names": [
+        "json"
+      ],
+      "hint": "請用 json 模組載入，並用 try-except 處理檔案不存在與格式錯誤。"
+    }
+  ]
+}

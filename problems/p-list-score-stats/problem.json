@@ -1,0 +1,12 @@
+{
+  "id": "p-list-score-stats",
+  "title": "兩組成績統計",
+  "topic": "List 常用函式",
+  "chapter": "lists",
+  "order": 2,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 41"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

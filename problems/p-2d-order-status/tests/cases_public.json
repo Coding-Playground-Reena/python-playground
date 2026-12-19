@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "1\n3\n5\n",
+      "stdout": "Final order status: [True, False, True, False, True]\nTotal customers who ordered: 3"
+    }
+  ]
+}

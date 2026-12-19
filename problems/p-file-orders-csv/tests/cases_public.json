@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "Latte 3\n",
+      "stdout": "Drink: Latte, Quantity: 2\nDrink: Americano, Quantity: 3\nDrink: Cappuccino, Quantity: 1\nDrink: Mocha, Quantity: 4\nDrink: Espresso, Quantity: 5\nDrink: Macchiato, Quantity: 2\nDrink: Flat White, Quantity: 3\nDrink: Cold Brew, Quantity: 2\nDrink: Affogato, Quantity: 1\nDrink: Irish Coffee, Quantity: 2\nTotal drink: 25\nFile written successful.",
+      "check_files": {
+        "orders.csv": "Name,Quantity\nLatte,5\nAmericano,3\nCappuccino,1\nMocha,4\nEspresso,5\nMacchiato,2\nFlat White,3\nCold Brew,2\nAffogato,1\nIrish Coffee,2\n"
+      },
+      "file_compare": "csv"
+    }
+  ],
+  "support": [
+    "orders.csv"
+  ],
+  "source_rules": [
+    {
+      "name": "使用函式",
+      "require": [
+        "FunctionDef"
+      ],
+      "hint": "題目要求每個功能寫成一個函式。"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "Is 'AI Guide' exists? False\nQuantity of 'Python Basics': 3\nTotal book names: ['Python Basics', 'Data Science']\nTotal books in stock: [('Python Basics', 3), ('Data Science', 5)]\nHow many books? 2"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用字典",
+      "require": [
+        "Dict"
+      ],
+      "hint": "題目要求用 dict（字典）儲存資料。"
+    },
+    {
+      "name": "使用 keys() 與 items()",
+      "require_names": [
+        "keys",
+        "items"
+      ],
+      "hint": "請用 keys() 取得書名、items() 取得書名與庫存。"
+    }
+  ]
+}

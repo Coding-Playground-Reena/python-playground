@@ -1,0 +1,15 @@
+{
+  "id": "p-file-csv-book-sales",
+  "title": "書店銷售統計（CSV）",
+  "topic": "檔案（CSV）",
+  "chapter": "files",
+  "order": 6,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 78"
+  },
+  "starter_sha256": "82fd04438615ff6f7732f33bc074a81d57c31e795f476bcd90f5184d699ffe9c",
+  "support": [
+    "books.csv"
+  ]
+}

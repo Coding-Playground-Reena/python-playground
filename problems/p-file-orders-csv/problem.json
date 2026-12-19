@@ -1,0 +1,15 @@
+{
+  "id": "p-file-orders-csv",
+  "title": "咖啡廳訂單檔",
+  "topic": "檔案（CSV）與函式",
+  "chapter": "files",
+  "order": 4,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 76"
+  },
+  "starter_sha256": "37e892404b8feb819d3b28c8243c9de45cad87c87d350d5777425f537a5e9732",
+  "support": [
+    "orders.csv"
+  ]
+}

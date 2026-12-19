@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "valid",
+      "stdin": "2\n",
+      "stdout": "You chose Green Tea, and the price is 25."
+    },
+    {
+      "name": "invalid",
+      "stdin": "5\n",
+      "stdout": "Invalid Input!"
+    }
+  ]
+}

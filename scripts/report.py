@@ -1,0 +1,75 @@
+"""把評分結果簽章後送給 Course-Site（只在 report job 裡跑，這是唯一拿得到 REPORT_SECRET 的地方）。
+
+    python scripts/report.py result.json
+
+簽章：HMAC-SHA256(REPORT_SECRET, f"{timestamp}.{body}")，header x-playground-timestamp／x-playground-signature。
+body 裡的 repo／pr／head_sha／run_url／author 都由 workflow 的事件資料填入（不是 PR 作者能控制的內容）。
+Course-Site 端只收 run_url 在 Coding-Playground-Reena 底下的紀錄。
+"""
+from __future__ import annotations
+
+import hashlib
+import hmac
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+
+def build_body(result: dict, env: dict) -> str:
+    server = env.get("GITHUB_SERVER_URL", "https://github.com")
+    run_url = f"{server}/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GITHUB_RUN_ID']}"
+    body = {
+        "schema": 1,
+        "repo": env["GITHUB_REPOSITORY"],
+        "pr": int(env["PR_NUMBER"]),
+        "head_sha": env["PR_HEAD_SHA"],
+        "author": env["PR_AUTHOR"],          # PR 作者的 GitHub 帳號（事件資料，不是學生填的）
+        "run_url": run_url,
+        "problems": result["problems"],
+    }
+    return json.dumps(body, ensure_ascii=False, separators=(",", ":"))
+
+
+def sign(secret: str, timestamp: str, body: str) -> str:
+    return hmac.new(secret.encode(), f"{timestamp}.{body}".encode(), hashlib.sha256).hexdigest()
+
+
+def post(url: str, secret: str, body: str, *, retries: int = 3, now=time.time) -> int:
+    for attempt in range(retries):
+        ts = str(int(now()))
+        req = urllib.request.Request(url, data=body.encode(), method="POST", headers={
+            "content-type": "application/json", "x-playground-timestamp": ts,
+            "x-playground-signature": sign(secret, ts, body)})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            if e.code < 500:                         # 4xx 重送也沒用（簽章錯、帳號未啟用…）
+                return e.code
+        except (urllib.error.URLError, TimeoutError):
+            pass
+        time.sleep(2 * (attempt + 1))
+    return 0
+
+
+def main(argv=None) -> int:
+    path = Path((argv or sys.argv[1:])[0])
+    result = json.loads(path.read_text(encoding="utf-8"))
+    if not result.get("problems"):
+        print("沒有可回報的題目，略過。")
+        return 0
+    url, secret = os.environ.get("REPORT_URL", ""), os.environ.get("REPORT_SECRET", "")
+    if not url or not secret:
+        print("REPORT_URL／REPORT_SECRET 沒設定，略過回報（Course-Site 尚未接上）。")
+        return 0
+    status = post(url, secret, build_body(result, os.environ))
+    print(f"回報結果 HTTP {status}")
+    return 0 if 200 <= status < 300 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

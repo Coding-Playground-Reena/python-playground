@@ -1,0 +1,15 @@
+{
+  "id": "p-json-customers-stats",
+  "title": "客戶 JSON：統計並寫出 JSON",
+  "topic": "檔案（JSON）",
+  "chapter": "files",
+  "order": 8,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 80"
+  },
+  "starter_sha256": "dec70057ddee3521bfae5572ee9880b466610a8452f0036d620b5b943aadbff1",
+  "support": [
+    "customers.json"
+  ]
+}

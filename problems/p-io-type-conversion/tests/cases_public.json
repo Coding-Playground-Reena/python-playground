@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "26\n36.7\nFalse\n",
+      "stdout": "== Data Type Conversion Result ==\nAge next year: 27\nYour body temperature: 36.7\nAre you sick? False"
+    }
+  ]
+}

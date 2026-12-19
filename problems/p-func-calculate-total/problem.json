@@ -1,0 +1,12 @@
+{
+  "id": "p-func-calculate-total",
+  "title": "購物車結帳與折扣",
+  "topic": "函式（回傳值）",
+  "chapter": "functions",
+  "order": 4,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 64"
+  },
+  "starter_sha256": "a3fd27253414d2249240d1a9539cb3665bcfe6f312b960b6d0ec1a48723d0165"
+}

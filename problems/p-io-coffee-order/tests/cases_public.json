@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "Alice\nLatte\n2\nTrue\n",
+      "stdout": "== Order Detail ==\nCustomer Name: Alice\nCoffee Type: Latte\nAmount: 2\nTake out? True"
+    }
+  ]
+}

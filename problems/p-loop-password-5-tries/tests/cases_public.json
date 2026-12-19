@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "granted-3rd",
+      "stdin": "1234\nabc\nadmin\n",
+      "stdout": "Wrong password, please wait 1 seconds...\nWrong password, please wait 2 seconds...\nAccess granted"
+    },
+    {
+      "name": "denied",
+      "stdin": "pass\n0000\ntest\n9999\nroot\n",
+      "stdout": "Wrong password, please wait 1 seconds...\nWrong password, please wait 2 seconds...\nWrong password, please wait 3 seconds...\nWrong password, please wait 4 seconds...\nWrong password, please wait 5 seconds...\nAccess denied"
+    }
+  ]
+}

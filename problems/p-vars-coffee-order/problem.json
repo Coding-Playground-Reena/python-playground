@@ -1,0 +1,12 @@
+{
+  "id": "p-vars-coffee-order",
+  "title": "咖啡訂單（變數）",
+  "topic": "變數與輸出",
+  "chapter": "variables",
+  "order": 1,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 1"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

@@ -1,0 +1,29 @@
+name: 提交 Git 關卡
+description: 做完一個 Git 關卡後，貼上你的 fork 網址讓老師的系統檢查
+title: "[quest] "
+body:
+  - type: dropdown
+    id: quest
+    attributes:
+      label: 關卡
+      options:
+        - q00
+        - q01
+    validations:
+      required: true
+  - type: input
+    id: fork
+    attributes:
+      label: 你的 fork 網址
+      description: 必須是公開的，而且是你自己的帳號 fork 的
+      placeholder: https://github.com/<你的帳號>/python-playground
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: 你的 branch 名稱
+      description: 你做這關的 branch，要已經 push 到 fork
+      placeholder: feat/q01-yourname
+    validations:
+      required: true

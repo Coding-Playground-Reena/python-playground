@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "5\n20\n50\n10\nbuy\nbuy\nbuy\nbuy\ncancel\n",
+      "stdout": "Invalid coin. Try again.\nBalance: $20\nBalance: $70\nBalance: $80\nCoin input finished. Total: $80\nPurchased one drink. Remaining: $55\nPurchased one drink. Remaining: $30\nPurchased one drink. Remaining: $5\nNot enough money.\nTransaction cancelled. Returning $5"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "p-func-discounted-price",
+  "title": "書店折扣後價格",
+  "topic": "函式（參數與回傳）",
+  "chapter": "functions",
+  "order": 8,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 69"
+  },
+  "starter_sha256": "28aad79acdc5e05adc2e3aab73712f608714f08f61a4ccb22caeea72ef128e20"
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "show-all",
+      "stdin": "1\n",
+      "stdout": "All Reservations:\nAlice - 2 people at 18:30\nBob - 4 people at 19:00\nCharlie - 3 people at 19:00\nDiana - 5 people at 20:00"
+    },
+    {
+      "name": "largest",
+      "stdin": "2\n",
+      "stdout": "Largest reservation:\nDiana - 5 people at 20:00"
+    },
+    {
+      "name": "by-time",
+      "stdin": "3\n19:00\n",
+      "stdout": "Reservations at 19:00:\nBob - 4 people\nCharlie - 3 people"
+    },
+    {
+      "name": "add",
+      "stdin": "4\nDavid, 5, 20:30\n",
+      "stdout": "Final Reservation List: [('Alice', 2, '18:30'), ('Bob', 4, '19:00'), ('Charlie', 3, '19:00'), ('Diana', 5, '20:00'), ('David', 5, '20:30')]"
+    }
+  ]
+}

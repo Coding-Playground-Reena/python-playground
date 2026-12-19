@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "17\n5\n",
+      "stdout": "Each child gets 3 candies.\n2 candies are left over."
+    }
+  ]
+}

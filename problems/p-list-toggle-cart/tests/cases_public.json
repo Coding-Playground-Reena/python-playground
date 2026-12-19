@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "apple\nbanana\napple\nmilk\nbanana\n",
+      "stdout": "Final shopping cart: ['milk']\nTotal 1 product(s)."
+    }
+  ]
+}

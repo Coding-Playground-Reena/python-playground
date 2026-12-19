@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "1111\n0000\n1234\n500\n600\n-20\n500\n0\n",
+      "stdout": "Wrong password, 2 tries left\nWrong password, 1 tries left\nLogin successful\nWithdrawn $500. Remaining balance: $500\nInsufficient funds.\nInvalid amount.\nWithdrawn $500. Remaining balance: $0\nTransaction complete. Remaining balance: $0"
+    },
+    {
+      "name": "locked",
+      "stdin": "1\n2\n3\n",
+      "stdout": "Wrong password, 2 tries left\nWrong password, 1 tries left\nAccount locked"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 while 迴圈",
+      "require": [
+        "While"
+      ],
+      "hint": "題目要求使用 while 迴圈。"
+    },
+    {
+      "name": "使用 continue",
+      "require": [
+        "Continue"
+      ],
+      "hint": "題目要求負數與餘額不足時用 continue。"
+    }
+  ]
+}

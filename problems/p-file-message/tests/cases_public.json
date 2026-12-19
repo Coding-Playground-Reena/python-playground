@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "Hello Python!\n",
+      "stdout": "Your message has been saved.\n--- Reading from file ---\nHello Python!",
+      "check_files": {
+        "message.txt": "Hello Python!"
+      }
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 open() 讀寫檔案",
+      "require_names": [
+        "open"
+      ],
+      "hint": "請用 open() 讀寫檔案。"
+    }
+  ]
+}

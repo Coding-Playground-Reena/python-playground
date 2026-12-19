@@ -1,0 +1,12 @@
+{
+  "id": "p-vars-personal-info",
+  "title": "個人資訊（變數）",
+  "topic": "變數與輸出",
+  "chapter": "variables",
+  "order": 3,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 2"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

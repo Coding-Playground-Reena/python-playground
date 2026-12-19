@@ -1,0 +1,12 @@
+{
+  "id": "p-list-copy-cart",
+  "title": "備份購物車",
+  "topic": "List 複製（alias）",
+  "chapter": "lists",
+  "order": 10,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 47"
+  },
+  "starter_sha256": "f28d9930e4c61b78388faf23bbac8e3676f790555f273b3eef5e1658f1db4ee8"
+}

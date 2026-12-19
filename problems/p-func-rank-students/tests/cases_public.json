@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "compare": "exact",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "Ranked students: [('Bob', 92), ('David', 92), ('Alice', 85), ('Charlie', 78)]"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 def 定義函式",
+      "require": [
+        "FunctionDef"
+      ],
+      "hint": "題目要求自己定義函式。"
+    },
+    {
+      "name": "使用 lambda 與 sorted()",
+      "require": [
+        "Lambda"
+      ],
+      "require_names": [
+        "sorted"
+      ],
+      "hint": "請用 lambda 當 sorted() 的 key。"
+    }
+  ]
+}

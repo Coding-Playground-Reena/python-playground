@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "compare": "exact",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "Branch 1 average score: 3.5\nBranch 2 average score: 4.5\nBranch 3 average score: 3.0\nBest performing branch: Branch 2"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用迴圈或生成式",
+      "require_any": [
+        "For",
+        "ListComp",
+        "GeneratorExp"
+      ],
+      "hint": "請用迴圈處理每一間分店。"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "12345\n",
+      "stdout": "54321"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 while 迴圈",
+      "require": [
+        "While"
+      ],
+      "hint": "題目要求使用 while 迴圈。"
+    },
+    {
+      "name": "不使用字串切片反轉",
+      "forbid": [
+        "Slice"
+      ],
+      "hint": "請用 % 與 // 一位一位處理，不要用 [::-1]。"
+    }
+  ]
+}

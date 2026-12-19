@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "=== My Diary ===\nDay 1: Today I learned Python file write mode.\nDay 2: Today I practiced append mode.",
+      "check_files": {
+        "diary.txt": "=== My Diary ===\nDay 1: Today I learned Python file write mode.\nDay 2: Today I practiced append mode.\n"
+      }
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 open() 讀寫檔案",
+      "require_names": [
+        "open"
+      ],
+      "hint": "請用 open() 讀寫檔案。"
+    }
+  ]
+}

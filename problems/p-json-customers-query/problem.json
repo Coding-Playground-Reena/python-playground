@@ -1,0 +1,15 @@
+{
+  "id": "p-json-customers-query",
+  "title": "客戶 JSON：載入與查詢",
+  "topic": "檔案（JSON）",
+  "chapter": "files",
+  "order": 7,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 79"
+  },
+  "starter_sha256": "a24f91e8982893701d09f90da9026f59161deaf087ad7a4db5edf6f8c8c441b2",
+  "support": [
+    "customers.json"
+  ]
+}

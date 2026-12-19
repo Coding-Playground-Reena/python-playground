@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample-1",
+      "stdin": "12\n20\n18\n14\n",
+      "stdout": "The first number divisible by 7 is 14"
+    },
+    {
+      "name": "sample-2",
+      "stdin": "12\n20\n18\n23\n25\n26\n21\n",
+      "stdout": "The first number divisible by 7 is 21"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 break 提早結束",
+      "require": [
+        "Break"
+      ],
+      "hint": "題目要求找到後馬上停止，請用 break。"
+    }
+  ]
+}

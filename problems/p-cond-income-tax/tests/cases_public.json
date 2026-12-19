@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "750000\n",
+      "stdout": [
+        "Annual Income: 750000 dollars\nApplicable Tax Rate: 12%\nTax Amount: 90000 dollars",
+        "Annual Income: 750000 dollars\nApplicable Tax Rate: 12%\nTax Amount: 90000.0 dollars"
+      ]
+    }
+  ]
+}

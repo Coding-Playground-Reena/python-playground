@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "success",
+      "stdin": "admin\nSecret123\n",
+      "stdout": "Login successful."
+    },
+    {
+      "name": "wrong-password",
+      "stdin": "admin\nsecret123\n",
+      "stdout": "Incorrect password."
+    },
+    {
+      "name": "wrong-user",
+      "stdin": "user\nSecret123\n",
+      "stdout": "Username not found."
+    }
+  ]
+}

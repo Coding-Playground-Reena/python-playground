@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "4\n7\n10\n-5\n0\n13\n8\n3\n6\n9\n",
+      "stdout": "Odd number skipped.\nOdd number skipped.\nOdd number skipped.\nOdd number skipped.\nOdd number skipped.\nTotal of even numbers: 28"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 for 迴圈",
+      "require": [
+        "For"
+      ],
+      "hint": "已知要輸入 10 次，請用 for 迴圈。"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Americano
+Latte
+Cappuccino
+Mocha
+Espresso

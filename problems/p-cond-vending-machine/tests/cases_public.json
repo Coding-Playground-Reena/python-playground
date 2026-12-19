@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "success",
+      "stdin": "B2\n50\n",
+      "stdout": "You selected: Soda\nPrice: 35 dollar\nInserted: 50 dollar\nChange: 15 dollar\nThank you for your purchase!"
+    },
+    {
+      "name": "insufficient",
+      "stdin": "C3\n30\n",
+      "stdout": "You selected: Juice\nPrice: 45 dollar\nInserted: 30 dollar\nInsufficient funds. You need 15 more dollar."
+    },
+    {
+      "name": "invalid-code",
+      "stdin": "D4\n50\n",
+      "stdout": "Invalid drink code. Please try again."
+    }
+  ]
+}

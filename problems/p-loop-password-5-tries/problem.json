@@ -1,0 +1,12 @@
+{
+  "id": "p-loop-password-5-tries",
+  "title": "密碼輸入（五次，遞增等待）",
+  "topic": "迴圈（while-else）",
+  "chapter": "loops",
+  "order": 22,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 37"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

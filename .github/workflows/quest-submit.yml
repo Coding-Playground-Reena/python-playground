@@ -1,0 +1,50 @@
+name: quest-submit
+
+# 學生開 Issue（用範本）貼 fork 網址 → 這裡檢查 → 留言結果。
+# 這支 workflow 在 upstream 的預設分支上跑（issues 事件），學生改不到。
+# Issue 內容是不可信輸入：一律透過環境變數傳給 Python 驗證，絕不直接插進 shell。
+# 只讀對方的 git 歷史，不執行對方的任何程式碼。
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: quest-submit-${{ github.event.issue.user.login }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'Coding-Playground-Reena/python-playground' && startsWith(github.event.issue.title, '[quest]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 檢查
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          UPSTREAM: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          OUT_DIR: ${{ runner.temp }}
+        run: python scripts/quest_submit.py
+      - name: 回覆結果
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+          OUT_DIR: ${{ runner.temp }}
+        run: |
+          gh issue comment "$NUM" --body-file "$OUT_DIR/comment.md"
+          if [ "$(jq -r '.ok' "$OUT_DIR/result.json")" = "true" ]; then
+            quest="$(jq -r '.quest' "$OUT_DIR/result.json")"
+            gh label create "passed:$quest" --color 2da44e --force || true
+            gh issue edit "$NUM" --add-label "passed:$quest"
+            gh issue close "$NUM"
+          fi

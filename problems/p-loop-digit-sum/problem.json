@@ -1,0 +1,12 @@
+{
+  "id": "p-loop-digit-sum",
+  "title": "位數總和",
+  "topic": "迴圈",
+  "chapter": "loops",
+  "order": 10,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 25"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

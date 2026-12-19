@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "compare": "exact",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "I have 2 cats.\nI have 5 birds.\nDo I have a dog? True"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "-2\n6\n3\n4\n50\n1\n0\n",
+      "stdout": "Invalid number of tickets\nYou can only buy up to 4 tickets per transaction\nPurchased 3 tickets\nPrice per ticket: $90\nTotal cost: $270\nRemaining tickets: 47\nPurchased 4 tickets\nPrice per ticket: $85\nTotal cost: $340\nRemaining tickets: 43\nNot enough tickets remaining\nPurchased 1 tickets\nPrice per ticket: $100\nTotal cost: $100\nRemaining tickets: 42\nProgram Finished\nTotal tickets sold: 8\nRemaining tickets: 42\nTotal revenue: $710"
+    }
+  ]
+}

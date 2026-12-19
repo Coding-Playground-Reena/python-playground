@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "  Python!  \n",
+      "stdout": "P\ny\nt\nh\no\nn\n!"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 for 迴圈",
+      "require": [
+        "For"
+      ],
+      "hint": "題目要求用迴圈跑完所有字元。"
+    }
+  ]
+}

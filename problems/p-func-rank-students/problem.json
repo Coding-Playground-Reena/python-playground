@@ -1,0 +1,12 @@
+{
+  "id": "p-func-rank-students",
+  "title": "學生成績排名（lambda）",
+  "topic": "函式與 lambda",
+  "chapter": "functions",
+  "order": 6,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 66–67"
+  },
+  "starter_sha256": "8681072cc91325f428be2a9238ccdbb72145b502df224cea1a4712b3a4c80d92"
+}

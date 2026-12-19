@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "compare": "exact",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "Original scores (tuple): (88, 95, 70, 100, 66, 45, 82)\nSliced scores (index 1 to 4): (95, 70, 100)\nSorted scores (as list): [45, 66, 70, 82, 88, 95, 100]"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用切片與 list()",
+      "require": [
+        "Slice"
+      ],
+      "require_names": [
+        "list"
+      ],
+      "hint": "請用切片取出中間三筆，並用 list() 轉成 list 排序。"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "3\n5\n",
+      "stdout": "result = 50"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用迴圈（不要直接把結果 print 出來）",
+      "require_any": [
+        "For",
+        "While"
+      ],
+      "hint": "題目要求用迴圈來產生內容，不能把每一行直接寫死。"
+    }
+  ]
+}

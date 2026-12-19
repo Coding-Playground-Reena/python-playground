@@ -1,0 +1,12 @@
+{
+  "id": "p-loop-first-multiple-of-3-and-5",
+  "title": "找第一個 3 和 5 的公倍數",
+  "topic": "迴圈",
+  "chapter": "loops",
+  "order": 14,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 29"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

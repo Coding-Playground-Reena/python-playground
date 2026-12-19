@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "apple,banana,apple,orange,banana,banana\n",
+      "stdout": "Order summary:\napple: 2\nbanana: 3\norange: 1"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用字典",
+      "require": [
+        "Dict"
+      ],
+      "hint": "題目要求用 dict（字典）儲存資料。"
+    }
+  ]
+}

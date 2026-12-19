@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "Python is fun!\n",
+      "stdout": "P\n!\nPyt\nfun!\n!nuf si nohtyP"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用切片（[:]）",
+      "require": [
+        "Slice"
+      ],
+      "hint": "題目要求用切片取出字元或片段。"
+    }
+  ]
+}

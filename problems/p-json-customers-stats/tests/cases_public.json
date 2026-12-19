@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "stdout": "=== (1) Load JSON done ===\nLoaded customers: 4\n=== (2) Active customers (id, name) ===\n- C001 | Alice Johnson\n- C003 | Charlie Chen\n- C004 | Dana Wu\n=== (3) Total spent per customer ===\n- C001: 99.49\n- C002: 0.0\n- C003: 163.0\n- C004: 49.99",
+      "check_files": {
+        "active_customers.json": "[{\"id\": \"C001\", \"name\": \"Alice Johnson\"}, {\"id\": \"C003\", \"name\": \"Charlie Chen\"}, {\"id\": \"C004\", \"name\": \"Dana Wu\"}]",
+        "global_stats.json": "{\"total_customers\": 4, \"customers_with_orders\": 3, \"orders_count\": 6, \"average_order_amount_gt0\": 62.5}"
+      },
+      "file_compare": "json"
+    },
+    {
+      "name": "missing-file",
+      "stdin": "",
+      "files": {
+        "customers.json": null
+      },
+      "stdout": "File not found."
+    }
+  ],
+  "support": [
+    "customers.json"
+  ],
+  "source_rules": [
+    {
+      "name": "使用 json 模組寫檔與 try-except",
+      "require": [
+        "Try"
+      ],
+      "require_names": [
+        "json",
+        "dump"
+      ],
+      "hint": "請用 json.dump 寫出 JSON 檔，並用 try-except 處理錯誤。"
+    }
+  ]
+}

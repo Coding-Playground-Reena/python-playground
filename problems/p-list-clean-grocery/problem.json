@@ -1,0 +1,12 @@
+{
+  "id": "p-list-clean-grocery",
+  "title": "整理購物清單",
+  "topic": "List 切片與字串",
+  "chapter": "lists",
+  "order": 1,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 40"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

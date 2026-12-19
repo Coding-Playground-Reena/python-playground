@@ -1,0 +1,15 @@
+{
+  "id": "p-mod-circle-area",
+  "title": "匯入模組：圓面積",
+  "topic": "模組",
+  "chapter": "modules",
+  "order": 1,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 70"
+  },
+  "starter_sha256": "191c9c098a433c6c91c46fc19f00d9001be870f61add8151e85376f03b2f72d3",
+  "support": [
+    "area.py"
+  ]
+}

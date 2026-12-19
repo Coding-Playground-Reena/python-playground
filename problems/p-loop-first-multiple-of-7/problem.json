@@ -1,0 +1,12 @@
+{
+  "id": "p-loop-first-multiple-of-7",
+  "title": "找第一個 7 的倍數",
+  "topic": "迴圈（break）",
+  "chapter": "loops",
+  "order": 12,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 27"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

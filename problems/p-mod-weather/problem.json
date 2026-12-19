@@ -1,0 +1,18 @@
+{
+  "id": "p-mod-weather",
+  "title": "匯入模組：天氣預報",
+  "topic": "模組（套件）",
+  "chapter": "modules",
+  "order": 2,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 71"
+  },
+  "starter_sha256": "4cb9446c7f3510451a16375d24df335b82ac968d0a1196ae4b051670704d3e8b",
+  "support": [
+    "app/__init__.py",
+    "app/forecast.py",
+    "config/__init__.py",
+    "config/settings.py"
+  ]
+}

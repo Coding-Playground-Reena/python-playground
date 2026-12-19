@@ -1,0 +1,12 @@
+{
+  "id": "p-func-default-settings",
+  "title": "預設設定字典",
+  "topic": "函式（回傳 dict）",
+  "chapter": "functions",
+  "order": 3,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 63"
+  },
+  "starter_sha256": "e11fffacc6430fced0f0dfd016a9f1a8bc139af6e97eeee6010bdedd65b04669"
+}

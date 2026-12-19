@@ -1,0 +1,12 @@
+{
+  "id": "p-loop-sum-k-times-next",
+  "title": "累加 k × (k+1)",
+  "topic": "迴圈",
+  "chapter": "loops",
+  "order": 6,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 22（1）"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "p-list-orders-missing",
+  "title": "午餐訂餐統計",
+  "topic": "List 與 None",
+  "chapter": "lists",
+  "order": 11,
+  "source": {
+    "course": "python-programming",
+    "practice": "Practice 48"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

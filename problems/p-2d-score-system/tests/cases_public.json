@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "compare": "ordered",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "4\nEthan 63\n1\n2\n3\n5\n",
+      "stdout": "Ethan - 63 has been added.\nAll students:\nAlice - 85\nBob - 58\nCharlie - 72\nDiana - 91\nEthan - 63\nTop student: Diana with 91 points.\nPassing students:\nAlice - 85\nCharlie - 72\nDiana - 91\nEthan - 63\nProgram Exit."
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 while 迴圈",
+      "require": [
+        "While"
+      ],
+      "hint": "題目要求用 while 迴圈反覆執行。"
+    }
+  ]
+}
