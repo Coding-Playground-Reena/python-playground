@@ -15,6 +15,8 @@
 
 ## 做一題
 
+> 這個 repo 同時放「Python 程式設計」與「Python 物件導向」兩門課的題目，老師會告訴你做哪一邊。物件導向的題目（`p-pyoop-…`）一樣編輯同資料夾的 `solution.py`，只是測試是「用你寫的類別去呼叫」，本機用 `python -m judge.status <題目>` 跑公開測試。
+
 ```bash
 git switch -c feat/p-io-coffee-order      # 一題一個 branch
 # 打開 problems/p-io-coffee-order/README.md 看題目，編輯同資料夾的 solution.py

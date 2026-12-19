@@ -1,0 +1,14 @@
+{
+  "id": "p-pyoop-rectangle",
+  "title": "長方形",
+  "topic": "類別、屬性、方法",
+  "chapter": "classes",
+  "order": 101,
+  "kind": "oop",
+  "track": "oop-python",
+  "source": {
+    "course": "python-oop",
+    "practice": "Sample 101"
+  },
+  "starter_sha256": "6c13e0c09762711fa2bad77a0d202078cc3d6b8c109f0dfdf0763ae317d6607a"
+}

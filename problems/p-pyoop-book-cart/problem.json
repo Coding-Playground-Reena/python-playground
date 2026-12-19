@@ -1,0 +1,14 @@
+{
+  "id": "p-pyoop-book-cart",
+  "title": "線上書店購物車",
+  "topic": "類別、建構元、物件合作",
+  "chapter": "classes",
+  "order": 102,
+  "kind": "oop",
+  "track": "oop-python",
+  "source": {
+    "course": "python-oop",
+    "practice": "Assignment 01"
+  },
+  "starter_sha256": "70fed8e30c08faa59e355799a071581ef29c65c2965debc8d8153ee1ba5bf7d5"
+}

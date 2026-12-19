@@ -1,0 +1,14 @@
+{
+  "id": "p-pyoop-circle",
+  "title": "圓形（封裝）",
+  "topic": "類別變數、封裝、資料驗證",
+  "chapter": "encapsulation",
+  "order": 201,
+  "kind": "oop",
+  "track": "oop-python",
+  "source": {
+    "course": "python-oop",
+    "practice": "Sample 103"
+  },
+  "starter_sha256": "90208f8720fa85ceaf8a7363e7df1168aff28062c5730d48c6ff3427d61e5782"
+}

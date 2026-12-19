@@ -1,0 +1,14 @@
+{
+  "id": "p-pyoop-orders",
+  "title": "線上外送訂餐",
+  "topic": "繼承、覆寫、多型",
+  "chapter": "inheritance",
+  "order": 402,
+  "kind": "oop",
+  "track": "oop-python",
+  "source": {
+    "course": "python-oop",
+    "practice": "Assignment 05（概念）"
+  },
+  "starter_sha256": "eb8ecb1d360ae3ff125b5112428faf8fa90c74a2c53f9bc68f24f70f9d6ac234"
+}
