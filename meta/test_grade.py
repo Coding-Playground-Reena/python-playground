@@ -200,6 +200,8 @@ def test_detect_achievements_lenient():
               {"merged_at": None, "base": {"repo": {"full_name": "stu/python-playground"}}}]
     got = detect(head_ref="feat/p-a", commit_messages=["feat: a", 'Revert "feat: a"\n\nThis reverts commit abc.'], fork_full_name="stu/python-playground", fork_merged_prs=merged)
     assert got == ["q00", "q04", "q06"]
+    tm = [{"merged_at": "t", "labels": [{"name": "teammate-done"}], "base": {"repo": {"full_name": "stu/python-playground"}}}]
+    assert detect(head_ref="f", commit_messages=["x"], fork_full_name="stu/python-playground", fork_merged_prs=tm) == ["q00", "q06", "q01"]
     assert detect(head_ref="main", commit_messages=["x"], fork_full_name="s/p", fork_merged_prs=[]) == []
     # merge 的是對老師 repo 開的 PR（base 不是 fork 自己）不算
     assert detect(head_ref="f", commit_messages=["x"], fork_full_name="s/p", fork_merged_prs=[{"merged_at": "t", "base": {"repo": {"full_name": "o/p"}}}]) == ["q00"]
