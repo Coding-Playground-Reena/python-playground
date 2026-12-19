@@ -4,7 +4,7 @@ name: grade
 # 這個 PR 永遠不會被 merge（見 submission-guard.yml）。
 #
 # 為什麼分三個 job（pull_request_target 會拿到 secrets，而學生的程式要在這裡跑）：
-#   fetch-hidden  有讀取隱藏測資的唯讀 token，不碰學生的任何東西
+#   fetch-hidden  有讀取隱藏測資的唯讀 deploy key，不碰學生的任何東西
 #   run           跑學生的程式。除了解密隱藏測資那一步，沒有任何 secret；學生程式的執行環境只有 PATH
 #   report        有回報用的密鑰，只跑 upstream 的腳本，不跑學生的程式、不 checkout 學生的程式碼
 # 隱藏測資與評分結果在 job 之間用「加密過的 artifact」傳遞（公開 repo 的 artifact 任何登入的人都能下載）。
@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Coding-Playground-Reena/playground-grader
-          token: ${{ secrets.GRADER_READ_TOKEN }}
+          ssh-key: ${{ secrets.GRADER_DEPLOY_KEY }}
           path: grader
           persist-credentials: false
       - name: 打包並加密隱藏測資
