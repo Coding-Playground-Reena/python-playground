@@ -1,0 +1,20 @@
+{
+  "paths": {
+    "data_dir": "data",
+    "out_dir": "out"
+  },
+  "time": {
+    "start": "2020-03-01",
+    "end": "2020-04-30"
+  },
+  "scope": {
+    "countries": [
+      "France",
+      "Germany"
+    ]
+  },
+  "metrics": {
+    "si_days": 4.8,
+    "lag_cfr": 14
+  }
+}

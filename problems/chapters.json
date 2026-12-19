@@ -76,6 +76,12 @@
     "track": "project-python"
   },
   {
+    "id": "covid",
+    "title": "Covid-19 資料分析",
+    "order": 116,
+    "track": "project-python"
+  },
+  {
     "id": "classes",
     "title": "類別與物件",
     "order": 101,
