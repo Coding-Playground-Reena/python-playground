@@ -12,7 +12,6 @@
    ```bash
    git clone git@github.com:<你的帳號>/python-playground.git
    cd python-playground
-   git remote add upstream git@github.com:Coding-Playground-Reena/python-playground.git
    ```
 
 4. **開 branch**（不要直接在 `main` 上改）
