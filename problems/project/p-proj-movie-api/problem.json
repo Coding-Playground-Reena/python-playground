@@ -1,0 +1,14 @@
+{
+  "id": "p-proj-movie-api",
+  "title": "電影清單 API（Flask）",
+  "topic": "Flask、REST、JSON、HTTP 狀態碼",
+  "chapter": "flask-api",
+  "order": 601,
+  "kind": "oop",
+  "track": "project-python",
+  "source": {
+    "course": "python-project",
+    "practice": "Assignment 08"
+  },
+  "starter_sha256": "a3b778be02c1d49bd665192f93a849b5a163e80939081a65f5385f7cbe9abd62"
+}
