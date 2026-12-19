@@ -1,7 +1,7 @@
 name: grade
 
 # 官方評分：學生從 fork 對 upstream 開 PR → 在這裡用 upstream 自己的 judge＋隱藏測資評分 → 簽章回報 Course-Site。
-# 這個 PR 永遠不會被 merge（見 submission-guard.yml）。
+# 這個 PR 永遠不會被 merge（main 的規則集要求核准，學生的 PR 沒有人核准，所以合併按鈕是鎖住的）。
 #
 # 為什麼分三個 job（pull_request_target 會拿到 secrets，而學生的程式要在這裡跑）：
 #   fetch-hidden  有讀取隱藏測資的唯讀 deploy key，不碰學生的任何東西
