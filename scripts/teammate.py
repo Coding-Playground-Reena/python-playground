@@ -32,7 +32,7 @@ def conflict() -> None:
     commit_as("alice", "feat(menu): alice 更新第 3 行的飲料", MENU)
 
 
-SOLUTION_RE = re.compile(r"^problems/(?:basic|oop)/[^/]+/solution\.py$")
+SOLUTION_RE = re.compile(r"^problems/(?:basic|oop|project)/[^/]+/solution\.py$")
 
 
 def _git(*args: str, check: bool = True) -> subprocess.CompletedProcess:

@@ -243,3 +243,13 @@ def test_output_flood_and_big_file_do_not_hang(tmp_path):
     sol = _sol(tmp_path, "open('big.bin', 'wb').write(b'0' * (200 * 2**20))\nprint('done')\n")
     r = run_case(sol, {"timeout": 5}, {"name": "t", "stdin": "", "stdout": "done"})
     assert not r.passed                                  # 超過單檔 20MB 上限會被系統擋下，不會寫滿磁碟
+
+
+def test_csv_num_compare_allows_float_noise_but_not_other_differences():
+    from judge.core import file_matches
+    a = "Year,Temp\n2000,10.1234567\n2001,11\n"
+    assert file_matches("Year,Temp\n2000,10.12345671\n2001,11.0\n", a, "csv_num")
+    assert not file_matches("Year,Temp\n2000,10.2\n2001,11\n", a, "csv_num")
+    assert not file_matches("Year,Temperature\n2000,10.1234567\n2001,11\n", a, "csv_num")      # 標題要一樣
+    assert not file_matches("Year,Temp\n2000,10.1234567\n", a, "csv_num")                          # 列數要一樣
+    assert not file_matches("Year,Temp\n2000,abc\n2001,11\n", a, "csv_num")

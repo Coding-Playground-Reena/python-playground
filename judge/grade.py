@@ -3,7 +3,7 @@
     python -m judge.grade --upstream . --student ../pr --hidden ../hidden --changed changed.txt --out result.json
 
 信任模型：
-- 只有 `problems/<basic|oop>/<id>/solution.py` 會被拿來評分（--changed 列出 PR 改到的檔案，其餘一律只記錄、不採用）。
+- 只有 `problems/<basic|oop|project>/<id>/solution.py` 會被拿來評分（--changed 列出 PR 改到的檔案，其餘一律只記錄、不採用）。
 - 評分用的是 upstream 的題目資料夾與測資；學生的 solution.py 只是被複製進一份暫存副本。
   學生改了 judge/、tests/、輔助檔、workflow 都不影響評分結果。
 - solution.py 必須是一般檔案（不是 symlink）、不超過 100 KB。
@@ -26,7 +26,7 @@ from .oop.core import run_tests as run_oop_tests
 MAX_SOLUTION_BYTES = 100 * 1024
 MAX_REVEAL_CASES = 3
 MAX_REVEAL_TEXT = 1000
-ALLOWED = re.compile(r"^problems/(?:basic|oop)/(p-[a-z0-9]+(?:-[a-z0-9]+)*)/solution\.py$")
+ALLOWED = re.compile(r"^problems/(?:basic|oop|project)/(p-[a-z0-9]+(?:-[a-z0-9]+)*)/solution\.py$")
 
 
 def _clip(s: str) -> str:
@@ -138,8 +138,9 @@ def grade_problem(upstream: Path, pid: str, student_solution: Path, hidden_file:
 
 
 def run(upstream: Path, student: Path, hidden_dir: Path, changed: list[str]) -> dict:
-    metas = {read_problem(p)["id"]: read_problem(p) for p in problem_dirs(upstream)}
-    known = {pid: ("oop" if m.get("kind") == "oop" else "basic") for pid, m in metas.items()}
+    dirs = problem_dirs(upstream)
+    metas = {read_problem(p)["id"]: read_problem(p) for p in dirs}
+    known = {read_problem(p)["id"]: p.parent.name for p in dirs}      # 題目 id → 所在資料夾（basic｜oop｜project）
     ids, rejected = classify(changed, known)
     problems = []
     for pid in ids:

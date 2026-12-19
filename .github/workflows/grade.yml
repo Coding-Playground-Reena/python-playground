@@ -67,6 +67,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 安裝專案開發題用的套件（pandas、numpy；只有這個 job 跑學生的程式）
+        run: pip install pandas numpy
       - name: 這個 PR 改了哪些檔案
         env:
           GH_TOKEN: ${{ github.token }}

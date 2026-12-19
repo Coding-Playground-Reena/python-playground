@@ -1,0 +1,16 @@
+{
+  "id": "p-proj-climate-country",
+  "title": "氣候分析 2：各國年平均",
+  "topic": "pandas、groupby、檔名組合",
+  "chapter": "climate",
+  "order": 2,
+  "source": {
+    "course": "python-project",
+    "practice": "Assignment 01"
+  },
+  "starter_sha256": "7f87b0e3247638085332c975ecd16b108709313062631f6aeca7f80bde59f6e5",
+  "support": [
+    "config.json",
+    "data/GlobalLandTemperaturesByCountry.csv"
+  ]
+}

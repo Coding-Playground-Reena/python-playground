@@ -216,3 +216,12 @@
 |---|---|
 | [圖形面積（抽象類別）](oop/p-pyoop-shapes/README.md) | Sample 112 |
 | [組隊拳擊機排行](oop/p-pyoop-maple-team/README.md) | Assignment 04 |
+
+## 115. 氣候資料分析（Python 專案開發）
+
+| 題目 | 對應課程 |
+|---|---|
+| [氣候分析 1：全球年平均與趨勢](project/p-proj-climate-global/README.md) | Assignment 01 |
+| [氣候分析 2：各國年平均](project/p-proj-climate-country/README.md) | Assignment 01 |
+| [氣候分析 3：城市年平均（合併兩個檔案）](project/p-proj-climate-city/README.md) | Assignment 01 |
+| [氣候分析 4：城市與國家差異、高溫統計、相關係數](project/p-proj-climate-analysis/README.md) | Assignment 01 |

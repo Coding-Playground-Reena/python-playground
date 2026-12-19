@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 30,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "",
+      "check_files": {
+        "out/city_vs_country_diff.csv": "City,Country,n_years_overlap,diff_slope_degC_per_year,mean_diff_degC,std_diff_degC\nParis,France,5,-0.006618181818202682,-0.7065348484848475,0.6219093751568183\nBerlin,Germany,5,0.026842424242429077,0.04240454545454497,0.5627243929427302\n",
+        "out/city_extreme_heat_stats.csv": "City,Country,count_years,count_over_threshold,ratio_over_threshold\nParis,France,5,0,0.0\nBerlin,Germany,5,0,0.0\n",
+        "out/correlation_matrix.csv": ",Global,Country:France,Country:Germany,\"City:Paris,France\",\"City:Berlin,Germany\"\nGlobal,1.0,0.020412435952990544,0.49880771076237296,0.6701412179238055,-0.06372266912809026\nCountry:France,0.020412435952990544,1.0,-0.29792026118221304,-0.04045975894707934,-0.4105063692292288\nCountry:Germany,0.498807710762373,-0.29792026118221304,1.0,-0.05588791914100295,-0.4532099561232169\n\"City:Paris,France\",0.6701412179238055,-0.04045975894707934,-0.055887919141002954,0.9999999999999998,-0.012547804058673088\n\"City:Berlin,Germany\",-0.06372266912809026,-0.4105063692292288,-0.45320995612321685,-0.01254780405867309,0.9999999999999998\n"
+      },
+      "file_compare": {
+        "out/city_vs_country_diff.csv": "csv_num",
+        "out/city_extreme_heat_stats.csv": "csv_num",
+        "out/correlation_matrix.csv": "csv_num"
+      }
+    }
+  ],
+  "support": [
+    "config.json",
+    "data/city_yearly_temperature.csv",
+    "data/country_yearly_France.csv",
+    "data/country_yearly_Germany.csv",
+    "data/global_yearly_temperature.csv"
+  ]
+}

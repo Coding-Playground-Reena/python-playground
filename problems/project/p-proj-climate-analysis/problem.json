@@ -1,0 +1,19 @@
+{
+  "id": "p-proj-climate-analysis",
+  "title": "氣候分析 4：城市與國家差異、高溫統計、相關係數",
+  "topic": "pandas、numpy、merge、corrcoef",
+  "chapter": "climate",
+  "order": 4,
+  "source": {
+    "course": "python-project",
+    "practice": "Assignment 01"
+  },
+  "starter_sha256": "7f87b0e3247638085332c975ecd16b108709313062631f6aeca7f80bde59f6e5",
+  "support": [
+    "config.json",
+    "data/city_yearly_temperature.csv",
+    "data/country_yearly_France.csv",
+    "data/country_yearly_Germany.csv",
+    "data/global_yearly_temperature.csv"
+  ]
+}
