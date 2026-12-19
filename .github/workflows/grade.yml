@@ -115,6 +115,14 @@ jobs:
         env:
           ARTIFACT_KEY: ${{ secrets.ARTIFACT_KEY }}
         run: openssl enc -d -aes-256-cbc -pbkdf2 -pass env:ARTIFACT_KEY -in result.enc -out result.json
+      - name: 偵測成就（只讀 GitHub API 的 metadata；失敗不影響回報）
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: python scripts/detect_achievements.py achievements.json
       - name: 回報 Course-Site
         env:
           REPORT_URL: ${{ secrets.REPORT_URL }}
