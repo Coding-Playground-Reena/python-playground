@@ -18,11 +18,11 @@ def test_there_are_oop_problems():
 @pytest.mark.parametrize("pdir", DIRS, ids=lambda p: p.name)
 def test_files_and_metadata(pdir):
     meta = read_problem(pdir)
-    assert meta["id"] == pdir.name and meta["title"] and meta["chapter"] and meta["track"] == "oop-python"
+    assert meta["id"] == pdir.name and meta["title"] and meta["chapter"] and meta["track"] == ("oop-python" if pdir.parent.name == "oop" else "project-python")
     for f in ["README.md", "solution.py", "tests/public_tests.py"]:
         assert (pdir / f).is_file(), f
     chapters = {c["id"]: c for c in json.loads((ROOT / "problems" / "chapters.json").read_text(encoding="utf-8"))}
-    assert chapters[meta["chapter"]].get("track") == "oop-python"
+    assert chapters[meta["chapter"]].get("track") == meta["track"]
 
 
 @pytest.mark.parametrize("pdir", DIRS, ids=lambda p: p.name)
