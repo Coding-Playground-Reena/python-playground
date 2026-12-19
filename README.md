@@ -19,14 +19,14 @@
 
 ```bash
 git switch -c feat/p-io-coffee-order      # 一題一個 branch
-# 打開 problems/p-io-coffee-order/README.md 看題目，編輯同資料夾的 solution.py
-python -m judge.status p-io-coffee-order  # 本機跑公開測資（或 pytest problems/p-io-coffee-order）
+# 打開 problems/basic/p-io-coffee-order/README.md 看題目，編輯同資料夾的 solution.py
+python -m judge.status p-io-coffee-order  # 本機跑公開測資（或 pytest problems/basic/p-io-coffee-order）
 git commit -am "feat: 完成咖啡訂單"
 git push -u origin feat/p-io-coffee-order  # 推上去，Actions 會跑公開測資
 ```
 
 - 題目依章節分組，見 [題目索引](problems/README.md)；每題都是獨立的，可以從任何一章開始。
-- 題目都在 `problems/<題目id>/`，只改該資料夾裡的 `solution.py`，不要動 `tests/` 和 `judge/`。
+- 題目在 `problems/basic/<題目id>/`（Python 程式設計）與 `problems/oop/<題目id>/`（Python 物件導向），只改該資料夾裡的 `solution.py`，不要動 `tests/` 和 `judge/`。
 - `python -m judge.status` 不加題目 id 會列出全部題目；沒碰過的題目顯示 ⬜，不會算失敗。
 - **公開測資全過 ≠ 完成**：正式評分還有隱藏測資，想想邊界值和不同的輸入。
 
@@ -62,7 +62,8 @@ feat/xxx ──PR──► dev ──PR──► main      （都在你自己的
 ## 目錄
 
 ```
-problems/<id>/        題目、solution.py、公開測資
+problems/basic/<id>/  程式設計題目、solution.py、公開測資
+problems/oop/<id>/    物件導向題目、solution.py、公開測試
 quests/               git 練習關卡
 judge/                評分程式（請勿修改；評分時一律使用 upstream 的版本）
 scripts/teammate.py   隊友模擬器

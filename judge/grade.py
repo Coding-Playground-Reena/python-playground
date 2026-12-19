@@ -3,7 +3,7 @@
     python -m judge.grade --upstream . --student ../pr --hidden ../hidden --changed changed.txt --out result.json
 
 信任模型：
-- 只有 `problems/<id>/solution.py` 會被拿來評分（--changed 列出 PR 改到的檔案，其餘一律只記錄、不採用）。
+- 只有 `problems/<basic|oop>/<id>/solution.py` 會被拿來評分（--changed 列出 PR 改到的檔案，其餘一律只記錄、不採用）。
 - 評分用的是 upstream 的題目資料夾與測資；學生的 solution.py 只是被複製進一份暫存副本。
   學生改了 judge/、tests/、輔助檔、workflow 都不影響評分結果。
 - solution.py 必須是一般檔案（不是 symlink）、不超過 100 KB。
@@ -20,13 +20,13 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .core import CaseResult, evaluate, load_cases, problem_dirs, read_problem
+from .core import CaseResult, evaluate, find_problem, load_cases, problem_dirs, read_problem
 from .oop.core import run_tests as run_oop_tests
 
 MAX_SOLUTION_BYTES = 100 * 1024
 MAX_REVEAL_CASES = 3
 MAX_REVEAL_TEXT = 1000
-ALLOWED = re.compile(r"^problems/(p-[a-z0-9]+(?:-[a-z0-9]+)*)/solution\.py$")
+ALLOWED = re.compile(r"^problems/(?:basic|oop)/(p-[a-z0-9]+(?:-[a-z0-9]+)*)/solution\.py$")
 
 
 def _clip(s: str) -> str:
@@ -34,15 +34,15 @@ def _clip(s: str) -> str:
     return s if len(s) <= MAX_REVEAL_TEXT else s[:MAX_REVEAL_TEXT] + "…（已截斷）"
 
 
-def classify(changed: list[str], known_ids: set[str]) -> tuple[list[str], list[str]]:
-    """把 PR 改到的路徑分成『可評分的題目 id』與『不採用的路徑』。"""
+def classify(changed: list[str], known: dict[str, str]) -> tuple[list[str], list[str]]:
+    """把 PR 改到的路徑分成『可評分的題目 id』與『不採用的路徑』。known＝{題目 id: 所在資料夾 basic｜oop}，路徑的資料夾要對得上。"""
     ids, rejected = [], []
     for raw in changed:
         path = raw.strip().replace("\\", "/")
         if not path:
             continue
         m = ALLOWED.match(path)
-        if m and m.group(1) in known_ids:
+        if m and known.get(m.group(1)) == path.split("/")[1]:
             if m.group(1) not in ids:
                 ids.append(m.group(1))
         else:
@@ -50,9 +50,9 @@ def classify(changed: list[str], known_ids: set[str]) -> tuple[list[str], list[s
     return ids, rejected
 
 
-def read_student_solution(student_root: Path, pid: str) -> tuple[Path | None, str]:
+def read_student_solution(student_root: Path, track: str, pid: str) -> tuple[Path | None, str]:
     root = student_root.resolve()
-    f = root / "problems" / pid / "solution.py"
+    f = root / "problems" / track / pid / "solution.py"
     if f.is_symlink():
         return None, "solution.py 不能是捷徑（symlink）"
     if not f.is_file():
@@ -70,9 +70,8 @@ def _fail_row(scope: str, idx: int | None, r: CaseResult) -> dict:
     return {"scope": scope, "name": r.name if scope != "hidden" else f"hidden-{idx}", "reason": r.reason}
 
 
-def grade_oop_problem(upstream: Path, pid: str, student_solution: Path, hidden_file: Path | None) -> dict:
+def grade_oop_problem(pdir: Path, pid: str, student_solution: Path, hidden_file: Path | None) -> dict:
     """物件導向題（problem.json 的 kind＝oop）：公開／隱藏測試是 Python 測試檔，由 judge.oop 在同一個行程裡 import 學生的類別來跑。"""
-    pdir = upstream / "problems" / pid
     meta = read_problem(pdir)
     tests = [("public", pdir / "tests" / "public_tests.py")]
     if hidden_file and hidden_file.is_file():
@@ -101,10 +100,10 @@ def grade_oop_problem(upstream: Path, pid: str, student_solution: Path, hidden_f
 
 
 def grade_problem(upstream: Path, pid: str, student_solution: Path, hidden_file: Path | None) -> dict:
-    pdir = upstream / "problems" / pid
+    pdir = find_problem(upstream, pid)
     meta = read_problem(pdir)
     if meta.get("kind") == "oop":
-        return grade_oop_problem(upstream, pid, student_solution, hidden_file)
+        return grade_oop_problem(pdir, pid, student_solution, hidden_file)
     public = load_cases(pdir / "tests" / "cases_public.json")
     hidden = load_cases(hidden_file) if hidden_file and hidden_file.is_file() else None
     with tempfile.TemporaryDirectory() as tmp:
@@ -140,11 +139,11 @@ def grade_problem(upstream: Path, pid: str, student_solution: Path, hidden_file:
 
 def run(upstream: Path, student: Path, hidden_dir: Path, changed: list[str]) -> dict:
     metas = {read_problem(p)["id"]: read_problem(p) for p in problem_dirs(upstream)}
-    known = set(metas)
+    known = {pid: ("oop" if m.get("kind") == "oop" else "basic") for pid, m in metas.items()}
     ids, rejected = classify(changed, known)
     problems = []
     for pid in ids:
-        sol, why = read_student_solution(student, pid)
+        sol, why = read_student_solution(student, known[pid], pid)
         if sol is None:
             problems.append({"id": pid, "title": pid, "status": "invalid", "note": why, "public": {"passed": 0, "total": 0},
                              "hidden": {"passed": 0, "total": 0}, "rules": {"passed": 0, "total": 0}, "fails": [], "reveal": []})
