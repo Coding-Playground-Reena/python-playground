@@ -19,7 +19,7 @@ from judge.core import problem_dirs, read_problem  # noqa: E402
 
 def build(root: Path = ROOT) -> str:
     chapters = sorted(json.loads((root / "problems/chapters.json").read_text(encoding="utf-8")), key=lambda c: c["order"])
-    probs = [read_problem(p) for p in problem_dirs(root)]
+    probs = [{**read_problem(p), "_dir": p.parent.name} for p in problem_dirs(root)]
     lines = ["# 題目索引", "",
              "題目依章節分組，**每題都是獨立的**，可以從任何一章開始。老師會依課程進度告訴你要做哪些章節。", ""]
     for ch in chapters:
@@ -29,7 +29,7 @@ def build(root: Path = ROOT) -> str:
         label = "（Python 物件導向）" if ch.get("track") == "oop-python" else ""
         lines += [f"## {ch['order']}. {ch['title']}{label}", "", "| 題目 | 對應課程 |", "|---|---|"]
         for p in items:
-            lines.append(f"| [{p['title']}]({p['id']}/README.md) | {p['source']['practice']} |")
+            lines.append(f"| [{p['title']}]({p['_dir']}/{p['id']}/README.md) | {p['source']['practice']} |")
         lines.append("")
     return "\n".join(lines)
 

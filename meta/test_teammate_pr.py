@@ -7,12 +7,12 @@ import pytest
 
 from meta.gitfx import ROOT, git, sh
 
-SOL = "problems/p-x/solution.py"
+SOL = "problems/basic/p-x/solution.py"
 
 
 def repo(tmp_path, starter):
     r = tmp_path / "fork"
-    (r / "problems/p-x").mkdir(parents=True)
+    (r / "problems/basic/p-x").mkdir(parents=True)
     (r / "scripts").mkdir()
     shutil.copy(ROOT / "scripts/teammate.py", r / "scripts/teammate.py")
     (r / SOL).write_text(starter)
