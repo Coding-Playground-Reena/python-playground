@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "login-2fa",
+      "stdin": "True\n12345\nTrue\n",
+      "stdout": "Login Successful\nPlease complete two-factor authentication."
+    },
+    {
+      "name": "bad-password",
+      "stdin": "True\n12333\nFalse\n",
+      "stdout": "Login Failed"
+    },
+    {
+      "name": "bad-account",
+      "stdin": "False\n12345\nTrue\n",
+      "stdout": "Login Failed"
+    }
+  ]
+}

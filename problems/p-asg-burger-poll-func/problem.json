@@ -1,0 +1,12 @@
+{
+  "id": "p-asg-burger-poll-func",
+  "title": "漢堡店問卷調查（函式版）",
+  "topic": "函式、dict、set、排序",
+  "chapter": "assignments",
+  "order": 14,
+  "source": {
+    "course": "python-programming",
+    "practice": "Assignment 09（follow-up）"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

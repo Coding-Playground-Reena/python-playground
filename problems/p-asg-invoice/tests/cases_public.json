@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "s1",
+      "stdin": "3\nA45854523\nb55421831\nC66549897\n",
+      "stdout": "1000"
+    },
+    {
+      "name": "s2",
+      "stdin": "5\nd87654321\nE39597522\nf13856495\ng83641259\nH54269897\n",
+      "stdout": "2002200"
+    }
+  ]
+}

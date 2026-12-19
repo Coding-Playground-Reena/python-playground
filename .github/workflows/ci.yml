@@ -38,9 +38,12 @@ jobs:
           quest="${quest%%-*}"
           python -m judge.git_check "$quest"
 
-  # 出題者自己的檢查：只在 upstream 跑，不在學生的 fork 跑
+  # 出題者自己的檢查：只在 upstream 跑，而且不對學生的 fork PR 跑
+  # （學生的 PR 本來就會把 solution.py 填上答案，會讓這項「starter 必須維持原樣」的檢查變紅，學生看了會以為自己做錯）
   meta:
-    if: github.repository == 'Coding-Playground-Reena/python-playground'
+    if: >-
+      github.repository == 'Coding-Playground-Reena/python-playground' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

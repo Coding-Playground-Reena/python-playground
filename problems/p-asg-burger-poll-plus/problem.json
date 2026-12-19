@@ -1,0 +1,12 @@
+{
+  "id": "p-asg-burger-poll-plus",
+  "title": "漢堡店問卷調查（推薦與冷門）",
+  "topic": "字串、dict、set、排序",
+  "chapter": "assignments",
+  "order": 15,
+  "source": {
+    "course": "python-programming",
+    "practice": "Assignment 09"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

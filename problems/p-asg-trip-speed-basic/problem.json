@@ -1,0 +1,12 @@
+{
+  "id": "p-asg-trip-speed-basic",
+  "title": "行程速度（基本）",
+  "topic": "輸入輸出、運算",
+  "chapter": "assignments",
+  "order": 3,
+  "source": {
+    "course": "python-programming",
+    "practice": "Assignment 02（無比較版）"
+  },
+  "starter_sha256": "fbca28bbad3052a2b7cda7d36f549da55646a39a3f9ac5ff0a0bddacfbe596fc"
+}

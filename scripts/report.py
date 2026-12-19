@@ -40,7 +40,7 @@ def sign(secret: str, timestamp: str, body: str) -> str:
     return hmac.new(secret.encode(), f"{timestamp}.{body}".encode(), hashlib.sha256).hexdigest()
 
 
-def post(url: str, secret: str, body: str, *, retries: int = 3, now=time.time) -> int:
+def post_full(url: str, secret: str, body: str, *, retries: int = 3, now=time.time) -> tuple[int, str]:
     for attempt in range(retries):
         ts = str(int(now() * 1000))                   # 毫秒（Course-Site 的簽章驗證用毫秒，與 /api/mirror 同一份）
         req = urllib.request.Request(url, data=body.encode(), method="POST", headers={
@@ -48,14 +48,18 @@ def post(url: str, secret: str, body: str, *, retries: int = 3, now=time.time) -
             "x-playground-signature": sign(secret, ts, body)})
         try:
             with urllib.request.urlopen(req, timeout=20) as r:
-                return r.status
+                return r.status, r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
             if e.code < 500:                         # 4xx 重送也沒用（簽章錯、帳號未啟用…）
-                return e.code
+                return e.code, ""
         except (urllib.error.URLError, TimeoutError):
             pass
         time.sleep(2 * (attempt + 1))
-    return 0
+    return 0, ""
+
+
+def post(url: str, secret: str, body: str, *, retries: int = 3, now=time.time) -> int:
+    return post_full(url, secret, body, retries=retries, now=now)[0]
 
 
 def main(argv=None) -> int:
@@ -70,8 +74,16 @@ def main(argv=None) -> int:
     if not url or not secret:
         print("REPORT_URL／REPORT_SECRET 沒設定，略過回報（Course-Site 尚未接上）。")
         return 0
-    status = post(url, secret, build_body(result, os.environ, achievements))
+    status, text = post_full(url, secret, build_body(result, os.environ, achievements))
     print(f"回報結果 HTTP {status}")
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out and 200 <= status < 300:                   # 讓後面的 job 知道「這個作者是已啟用的學生」（accepted>0），沒有對應學生就不呼叫 AI
+        try:
+            accepted = int(json.loads(text).get("accepted", 0))
+        except Exception:
+            accepted = 0
+        with open(out, "a", encoding="utf-8") as f:
+            f.write(f"accepted={accepted}\n")
     return 0 if 200 <= status < 300 else 1
 
 

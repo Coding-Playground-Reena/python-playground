@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample",
+      "stdin": "150.0\n2.0\n80.0\n",
+      "stdout": "Distance traveled: 150.0 km\nTime spent: 2.0 hours\nAverage speed: 75.0 km/h\nIs average speed greater than speed limit? False\nIs average speed equal to speed limit? False\nIs average speed less than speed limit? True"
+    }
+  ]
+}

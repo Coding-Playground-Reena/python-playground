@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "s1",
+      "stdin": "3\nA45854523\nb55421831\nC66549897\n",
+      "stdout": "1000"
+    },
+    {
+      "name": "s3",
+      "stdin": "1\nz39818912\n",
+      "stdout": "10000000"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 list 存放資料",
+      "require": [
+        "List"
+      ],
+      "hint": "請先把資料放進 list（例如 `items = []`）。"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "compare": "tail",
+  "timeout": 3,
+  "cases": [
+    {
+      "name": "sample1",
+      "stdin": "puzzles1\n",
+      "files": {
+        "puzzles1/F5.txt": "F5 F5 0\n0 F5 F5\n0 F5 0\n",
+        "puzzles1/H7.txt": "H7 0 H7\nH7 H7 H7\nH7 0 H7\n"
+      },
+      "check_files": {
+        "puzzles1.txt": "We use 2 pieces of puzzles.\nF5 F5 0 H7 0 H7 0 0\n0 F5 F5 H7 H7 H7 0 0\n0 F5 0 H7 0 H7 0 0\n0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n"
+      },
+      "file_compare": "text"
+    },
+    {
+      "name": "sample2",
+      "stdin": "puzzles2\n",
+      "files": {
+        "puzzles2/F5.txt": "F5 F5 0\n0 F5 F5\n0 F5 0\n",
+        "puzzles2/H7.txt": "H7 0 H7\nH7 H7 H7\nH7 0 H7\n",
+        "puzzles2/N5.txt": "N5 N5 N5 0\n0 0 N5 N5\n",
+        "puzzles2/T4.txt": "T4 T4 T4\n0 T4 0\n"
+      },
+      "check_files": {
+        "puzzles2.txt": "We use 4 pieces of puzzles.\nF5 F5 0 H7 0 H7 0 0\n0 F5 F5 H7 H7 H7 0 0\n0 F5 0 H7 0 H7 0 0\nN5 N5 N5 T4 T4 T4 0 0\n0 0 N5 N5 T4 0 0 0\n0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n"
+      },
+      "file_compare": "text"
+    }
+  ],
+  "source_rules": [
+    {
+      "name": "使用 open() 讀寫檔案",
+      "require_names": [
+        "open"
+      ],
+      "hint": "請用 open() 讀寫檔案。"
+    }
+  ]
+}

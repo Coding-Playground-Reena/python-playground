@@ -1,7 +1,7 @@
 name: grade
 
 # 官方評分：學生從 fork 對 upstream 開 PR → 在這裡用 upstream 自己的 judge＋隱藏測資評分 → 簽章回報 Course-Site。
-# 這個 PR 永遠不會被 merge（見 submission-guard.yml）。
+# 這個 PR 永遠不會被 merge（main 的規則集要求核准，學生的 PR 沒有人核准，所以合併按鈕是鎖住的）。
 #
 # 為什麼分三個 job（pull_request_target 會拿到 secrets，而學生的程式要在這裡跑）：
 #   fetch-hidden  有讀取隱藏測資的唯讀 deploy key，不碰學生的任何東西
@@ -99,6 +99,8 @@ jobs:
   report:
     needs: run
     runs-on: ubuntu-latest
+    outputs:
+      accepted: ${{ steps.report.outputs.accepted }}
     permissions:
       contents: read
     steps:
@@ -124,6 +126,7 @@ jobs:
           PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: python scripts/detect_achievements.py achievements.json
       - name: 回報 Course-Site
+        id: report
         env:
           REPORT_URL: ${{ secrets.REPORT_URL }}
           REPORT_SECRET: ${{ secrets.REPORT_SECRET }}
@@ -131,3 +134,39 @@ jobs:
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: python scripts/report.py result.json
+
+  # AI 助教審查：只在 Course-Site 認得這位作者（已啟用的學生）時才跑——公開 repo 任何人都能開 PR，不能讓陌生人消耗額度。
+  # 這個 job 只有公開的題目說明與學生的 solution.py，拿不到隱藏測資（沒有解密）；失敗不影響評分。
+  review:
+    needs: report
+    if: ${{ needs.report.outputs.accepted != '' && needs.report.outputs.accepted != '0' }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4          # upstream 的 base branch（可信的題目說明與腳本）
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 這個 PR 改了哪些檔案
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --paginate "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --jq '.[].filename' > changed.txt
+      - name: 取回學生的 solution.py（用 API，不 checkout fork 的程式碼）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_solutions.py --repo "${{ github.event.pull_request.head.repo.full_name }}" --sha "${{ github.event.pull_request.head.sha }}" --changed changed.txt --out pr
+      - name: AI 審查
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+        run: python scripts/ai_review.py --changed changed.txt --solutions pr
