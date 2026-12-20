@@ -55,3 +55,19 @@
 只看 git 歷史，不執行你的程式：有 merge commit、兩邊都改過 `menu.txt`、沒有殘留衝突標記、你和 alice 的修改都還在。
 
 > 卡住時：`git merge --abort` 可以回到 merge 之前重來。
+
+## 另一種做法：在 PR 裡勾「請隊友 alice 來搗亂」
+
+不想另外改 `menu.txt` 的話，也可以直接用你做題目的 PR：
+
+1. 在**你自己的 fork 裡**開 PR：base 和 head 都是你的 fork（目標 branch 選 `main` 或 `dev` 都可以，**不需要一定要有 `dev`**）。
+2. PR 說明勾選 **「請隊友 alice 來搗亂」**。
+3. 等 Actions 的 `teammate-pr` 跑完，PR 會出現衝突，並貼上 `teammate-done` 標籤；把目標 branch 併進你的 branch、解完衝突再 merge。
+4. 之後對老師的 repo 開評分 PR，**解決衝突**成就會自動亮起。
+
+沒有觸發時先檢查：
+
+- PR 是不是開在**你自己的 fork**？**對老師的 repo 開的評分 PR 勾了不會觸發**（刻意的，避免動到大家 fork 的來源）。
+- fork 的 Actions 有沒有啟用、有沒有先 **Sync fork**（fork 的目標 branch 上要有 `teammate-pr.yml`）。
+- 這個 PR 有沒有修改某一題的 `solution.py`（alice 要改同一題才能製造衝突；沒有的話她會留言說找不到，改好後編輯一下 PR 說明就會重新觸發）。
+- 一個 PR 只會觸發一次。

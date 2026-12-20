@@ -64,7 +64,7 @@ fork 只是建立當下的快照，老師之後新增或修正的題目不會自
 | 成就 | 怎麼拿到 | 類型 |
 |---|---|---|
 | q00 第一次 push | 在自己的 branch（不是 `main`）commit 並送評分，見 [Quest 00](quests/q00-first-pr/README.md) | 自動 |
-| q06 自己 fork 裡的 PR 流程 | 在你自己的 fork 走 `feat → dev → main` 並 merge，見 [Quest 06](quests/q06-fork-pr/README.md) | 自動 |
+| q06 自己 fork 裡的 PR 流程 | 在你自己的 fork 開 PR 並 merge（至少一個 `feat → main`；想走完整流程可加 `dev`），見 [Quest 06](quests/q06-fork-pr/README.md) | 自動 |
 | q04 Revert | 用 `git revert` 撤銷一個 commit，見 [Quest 04](quests/q04-revert/README.md) | 自動 |
 | q01 解決衝突 | 請隊友模擬器製造衝突並解開，見 [Quest 01](quests/q01-conflict/README.md) | 自動 |
 | q03 Cherry-pick | 選修挑戰，見 [Quest 03](quests/q03-cherry-pick/README.md) | 要開 Issue 提交 |
@@ -72,8 +72,8 @@ fork 只是建立當下的快照，老師之後新增或修正的題目不會自
 
 > **不管從哪一章開始都先做 Quest 00**，把 fork → clone → branch → commit → push 走一遍。
 > 選修挑戰（q03、q05）做完後，到題目 repo 的 **Issues → New issue → 提交 Git 關卡** 貼上 fork 網址與 branch；q00／q01 也可以用同樣方式手動提交，但通常不需要。
-> 在你自己 fork 的 PR 說明勾選「請隊友 alice 來搗亂」，可以練習解衝突。fork 裡的 `progress-sync` 會在 PR merge 後自動通知老師的系統；沒有它也沒關係，下次送評分時會一併更新。
-> 目前 Git 成就只在 **Python 題庫**的評分偵測，Java 題庫的評分不會點亮。
+> 想練習解衝突：在**你自己 fork 裡**開 PR（base 和 head 都是你的 fork，目標 branch 是 `main` 或 `dev` 都可以），PR 說明勾選「請隊友 alice 來搗亂」。對老師的 repo 開的評分 PR 勾了**不會**觸發。條件、步驟見 [Quest 01](quests/q01-conflict/README.md)。fork 裡的 `progress-sync` 會在 PR merge 後自動通知老師的系統；沒有它也沒關係，下次送評分時會一併更新。
+> Java 題庫的評分也會偵測 q00、q04、q06（Python 與 Java 共用同一面成就牆）；q01、q03、q05 的關卡在這個 repo 做。
 
 ## 開發流程（建議）
 
