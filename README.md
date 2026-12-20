@@ -73,7 +73,7 @@ fork 只是建立當下的快照，老師之後新增或修正的題目不會自
 > **不管從哪一章開始都先做 Quest 00**，把 fork → clone → branch → commit → push 走一遍。
 > 選修挑戰（q03、q05）做完後，到題目 repo 的 **Issues → New issue → 提交 Git 關卡** 貼上 fork 網址與 branch；q00／q01 也可以用同樣方式手動提交，但通常不需要。
 > 在你自己 fork 的 PR 說明勾選「請隊友 alice 來搗亂」，可以練習解衝突。fork 裡的 `progress-sync` 會在 PR merge 後自動通知老師的系統；沒有它也沒關係，下次送評分時會一併更新。
-> 目前 Git 成就只在 **Python 題庫**的評分偵測，Java 題庫的評分不會點亮。
+> Java 題庫的評分也會偵測 q00、q04、q06（Python 與 Java 共用同一面成就牆）；q01、q03、q05 的關卡在這個 repo 做。
 
 ## 開發流程（建議）
 
