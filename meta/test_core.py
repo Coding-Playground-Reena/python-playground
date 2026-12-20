@@ -19,7 +19,7 @@ def test_exact():
     assert not matches("a\n", "a\nb", "exact")
 
 
-def test_tail_tolerates_prompt_residue_on_first_line_only():
+def test_tail_tolerates_prompt_residue_on_any_line():
     exp = "== Order ==\nName: Alice"
     assert matches("Name? Type? == Order ==\nName: Alice\n", exp, "tail")   # 提示黏在第一行
     assert matches("請輸入姓名\n== Order ==\nName: Alice\n", exp, "tail")   # 另外印的提示行
@@ -253,3 +253,10 @@ def test_csv_num_compare_allows_float_noise_but_not_other_differences():
     assert not file_matches("Year,Temperature\n2000,10.1234567\n2001,11\n", a, "csv_num")      # 標題要一樣
     assert not file_matches("Year,Temp\n2000,10.1234567\n", a, "csv_num")                          # 列數要一樣
     assert not file_matches("Year,Temp\n2000,abc\n2001,11\n", a, "csv_num")
+
+
+def test_tail_prompt_on_later_lines_and_without_prompt():
+    exp = "Wrong password\nWrong password\nLocked"
+    assert matches("Wrong password\nWrong password\nLocked\n", exp, "tail")                       # 沒有提示詞
+    assert matches("Password: Wrong password\nPassword: Wrong password\nLocked\n", exp, "tail")   # 每輪提示黏在行首
+    assert not matches("Password: Wrong password\nWrong pass\nLocked\n", exp, "tail")             # 內容不對還是擋

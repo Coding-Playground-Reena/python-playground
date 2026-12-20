@@ -28,6 +28,9 @@ Wrong password, please wait 2 seconds...
 Access granted
 ```
 
+> **提示文字**：`input()` 的提示、選單等其他輸出想寫什麼都可以，評分只檢查範例中的那幾行有依序出現。
+> **結果輸出**：那幾行的文字、標點、空格、大小寫要和範例一致。
+
 ## 怎麼測
 
 ```bash
