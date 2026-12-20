@@ -48,7 +48,7 @@
    git push
    ```
 
-7. **看結果**：push 後 Actions 的 `git-quests` 會檢查。也可以在本機跑 `python -m judge.git_check q01`。
+7. **看結果**：在你自己的 fork 把這個 PR（含隊友模擬器的 `teammate-done` 標籤）merge 之後，下次對題目 repo 開評分 PR 時 **解決衝突** 成就會自動亮起；push 後 Actions 的 `git-quests` 也會檢查，本機可以跑 `python -m judge.git_check q01`。
 
 ## 檢查什麼
 

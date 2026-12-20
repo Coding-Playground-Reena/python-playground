@@ -30,7 +30,7 @@
    ```
 
 7. 到你 fork 的 **Actions** 分頁，確認有一筆 `ci` 跑完了（綠燈）。
-8. **提交**：到題目 repo 的 **Issues** → **New issue** → 選「提交 Git 關卡」，關卡選 `q00`，貼上你的 fork 網址與 branch 名稱。
+8. **拿到成就**：之後你照平常對題目 repo 開評分 PR（head 是這個 branch），Portal「練習」分頁的 **第一次 Push** 成就就會自動亮起，不用另外提交。想現在就確認的話，也可以到題目 repo 的 **Issues** → **New issue** → 「提交 Git 關卡」，關卡選 `q00`，貼上 fork 網址與 branch 名稱（選用）。
 
 ## 檢查什麼
 
