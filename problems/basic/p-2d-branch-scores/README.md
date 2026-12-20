@@ -34,6 +34,8 @@ Branch 3 average score: 3.0
 Best performing branch: Branch 2
 ```
 
+> **輸出要完全一致**：這題連提示文字、標點、空格、換行都會逐字比對，請照範例輸出。
+
 ## 寫法要求
 
 - 使用迴圈或生成式

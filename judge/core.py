@@ -18,7 +18,7 @@
 
 為什麼要有 "tail"：input() 的提示文字在「輸入由檔案餵入」時不會換行，會黏在下一行輸出的前面，
 而且初學者常用 print("請輸入…") 另外印提示。所以有輸入的題目只比「最後 N 行」，
-且第一行允許前面多出提示文字（結尾相同即可）。
+且每一行都允許前面多出提示文字（結尾相同即可）；預期輸出本身不含提示文字。
 """
 from __future__ import annotations
 
@@ -68,7 +68,7 @@ def _ends(line: str, exp: str) -> bool:
 def matches(actual: str, expected: str, mode: str) -> bool:
     """
     exact       整份輸出逐行相同
-    tail        只比最後 N 行；第一行前面可以多出提示文字
+    tail        只比最後 N 行；每一行前面都可以多出提示文字（input() 的提示黏在輸出前面）
     ordered     預期的每一行依序出現在輸出裡（中間可以夾提示與其他行），且最後一行要對上
     subsequence 同 ordered，但不要求最後一行（結尾可能多印東西時用）
     """
@@ -82,7 +82,7 @@ def matches(actual: str, expected: str, mode: str) -> bool:
         if len(act) < n:
             return False
         tail = act[-n:]
-        return _ends(tail[0], exp[0]) and tail[1:] == exp[1:]
+        return all(_ends(a, e) for a, e in zip(tail, exp))   # 每一行都容許前面黏著 input() 的提示文字（迴圈裡每輪都會重新提示）
     if mode in ("ordered", "subsequence"):
         i = 0
         for line in act:

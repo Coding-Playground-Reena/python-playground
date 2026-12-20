@@ -20,6 +20,8 @@ Original cart: ['apple', 'banana', 'cherry']
 Updated cart: ['apple', 'cherry', 'donut']
 ```
 
+> **輸出要完全一致**：這題連提示文字、標點、空格、換行都會逐字比對，請照範例輸出。
+
 ## 怎麼測
 
 ```bash

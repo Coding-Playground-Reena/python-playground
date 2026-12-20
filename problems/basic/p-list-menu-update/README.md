@@ -24,6 +24,8 @@ Updated menu: ['Tomato Soup', 'Fried Rice', 'Beef Noodles (Premium)', 'Grilled C
 Updated menu: ['Tomato Soup', 'Fried Rice', 'Beef Noodles (Premium)', 'Grilled Chicken']
 ```
 
+> **輸出要完全一致**：這題連提示文字、標點、空格、換行都會逐字比對，請照範例輸出。
+
 ## 寫法要求
 
 - 使用 append / insert / remove 與 in 檢查

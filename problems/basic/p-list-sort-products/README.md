@@ -33,6 +33,8 @@ Sorted list(3): ['macBook', 'iPhone', 'iMac', 'appleWatch', 'AirPods']
 Sorted list(4): ['AirPods', 'appleWatch', 'iMac', 'iPhone', 'macBook']
 ```
 
+> **輸出要完全一致**：這題連提示文字、標點、空格、換行都會逐字比對，請照範例輸出。
+
 ## 寫法要求
 
 - 使用 sorted() 與 .sort()

@@ -28,6 +28,8 @@ New list: ['apple', 'grape', ' milk', 'egg']
 Cleaned original list: ['apple', 'banana', 'milk', 'egg', 'tofu', 'cheese']
 ```
 
+> **輸出要完全一致**：這題連提示文字、標點、空格、換行都會逐字比對，請照範例輸出。
+
 ## 寫法要求
 
 - 使用切片
