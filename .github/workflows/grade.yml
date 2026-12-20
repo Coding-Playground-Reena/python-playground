@@ -52,8 +52,40 @@ jobs:
           path: hidden.enc
           retention-days: 1
 
+  # 評分前先問 Course-Site：這位學生每一題上次評分時的答案指紋。答案與測資都沒變的題目，下面的 run 就不重跑。
+  # 這個 job 有回報用的密鑰（同 report job），只跑 upstream 的腳本、不碰學生的程式；失敗＝全部重評，不影響評分。
+  known:
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4          # 預設就是 upstream 的 base branch，不是學生的程式
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 取回上次評分的指紋
+        env:
+          REPORT_URL: ${{ secrets.REPORT_URL }}
+          REPORT_SECRET: ${{ secrets.REPORT_SECRET }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: python scripts/fetch_known.py known.json
+      - name: 加密
+        env:
+          ARTIFACT_KEY: ${{ secrets.ARTIFACT_KEY }}
+        run: openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:ARTIFACT_KEY -in known.json -out known.enc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: known-keys
+          path: known.enc
+          retention-days: 1
+
   run:
-    needs: fetch-hidden
+    needs: [fetch-hidden, known]
+    if: ${{ !cancelled() && needs.fetch-hidden.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -89,8 +121,19 @@ jobs:
           mkdir hidden
           openssl enc -d -aes-256-cbc -pbkdf2 -pass env:ARTIFACT_KEY -in hidden.enc | tar xz -C hidden
           rm hidden.enc
+      - name: 取回上次評分的指紋（沒有就全部重評）
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: known-keys
+      - name: 解密指紋
+        env:
+          ARTIFACT_KEY: ${{ secrets.ARTIFACT_KEY }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass env:ARTIFACT_KEY -in known.enc -out known.json 2>/dev/null || echo '{}' > known.json
+          rm -f known.enc
       - name: 評分（沒有任何 secret；不會印出隱藏測資）
-        run: python -m judge.grade --upstream . --student pr --hidden hidden --changed changed.txt --out result.json
+        run: python -m judge.grade --upstream . --student pr --hidden hidden --changed changed.txt --known known.json --out result.json
       - name: 加密結果
         env:
           ARTIFACT_KEY: ${{ secrets.ARTIFACT_KEY }}

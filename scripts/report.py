@@ -19,6 +19,9 @@ import urllib.request
 from pathlib import Path
 
 
+MAX_PER_REPORT = 100
+
+
 def build_body(result: dict, env: dict, achievements: list | None = None) -> str:
     server = env.get("GITHUB_SERVER_URL", "https://github.com")
     run_url = f"{server}/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GITHUB_RUN_ID']}"
@@ -67,23 +70,29 @@ def main(argv=None) -> int:
     result = json.loads(path.read_text(encoding="utf-8"))
     ach_file = Path(os.environ.get("ACHIEVEMENTS_FILE", "achievements.json"))
     achievements = json.loads(ach_file.read_text(encoding="utf-8")) if ach_file.exists() else []
-    if not result.get("problems"):
+    if not result.get("problems") and not achievements:
         print("沒有可回報的題目，略過。")
         return 0
     url, secret = os.environ.get("REPORT_URL", ""), os.environ.get("REPORT_SECRET", "")
     if not url or not secret:
         print("REPORT_URL／REPORT_SECRET 沒設定，略過回報（Course-Site 尚未接上）。")
         return 0
-    status, text = post_full(url, secret, build_body(result, os.environ, achievements))
-    print(f"回報結果 HTTP {status}")
+    problems = result.get("problems", [])
+    chunks = [problems[i:i + MAX_PER_REPORT] for i in range(0, len(problems), MAX_PER_REPORT)] or [[]]   # Course-Site 一次最多收 100 題；成就只跟第一批
+    status, text, accepted_total = 0, "", 0
+    for n, chunk in enumerate(chunks):
+        status, text = post_full(url, secret, build_body({**result, "problems": chunk}, os.environ, achievements if n == 0 else None))
+        if not 200 <= status < 300:
+            break
+        try:
+            accepted_total += int(json.loads(text).get("accepted", 0))
+        except Exception:
+            pass
+    print(f"回報結果 HTTP {status}（{len(chunks)} 批）")
     out = os.environ.get("GITHUB_OUTPUT")
     if out and 200 <= status < 300:                   # 讓後面的 job 知道「這個作者是已啟用的學生」（accepted>0），沒有對應學生就不呼叫 AI
-        try:
-            accepted = int(json.loads(text).get("accepted", 0))
-        except Exception:
-            accepted = 0
         with open(out, "a", encoding="utf-8") as f:
-            f.write(f"accepted={accepted}\n")
+            f.write(f"accepted={accepted_total}\n")
     return 0 if 200 <= status < 300 else 1
 
 

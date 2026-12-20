@@ -229,3 +229,72 @@ def test_classify_requires_the_problem_to_live_in_that_track_folder():
     ids, rej = grade.classify(["problems/basic/p-a/solution.py", "problems/oop/p-oo/solution.py",
                                "problems/oop/p-a/solution.py", "problems/basic/p-oo/solution.py", "problems/p-a/solution.py"], known)
     assert ids == ["p-a", "p-oo"] and len(rej) == 3
+
+
+def _student_with(tmp_path, pid="p-vars-coffee-order", text=None):
+    src = ROOT / "problems" / "basic" / pid / "solution.py"
+    dst = tmp_path / "student" / "problems" / "basic" / pid / "solution.py"
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text(text if text is not None else src.read_text(encoding="utf-8"), encoding="utf-8")
+    return tmp_path / "student", f"problems/basic/{pid}/solution.py"
+
+
+def test_unchanged_solution_is_skipped_and_changed_one_is_regraded(tmp_path):
+    pid = "p-vars-coffee-order"
+    student, changed = _student_with(tmp_path, pid)
+    r1 = grade.run(ROOT, student, tmp_path / "hidden", [changed])
+    key = r1["problems"][0]["solution_key"]
+    assert len(key) == 64 and r1["skipped"] == []
+    r2 = grade.run(ROOT, student, tmp_path / "hidden", [changed], {pid: key})          # 沒變 → 略過，不回報
+    assert r2["problems"] == [] and r2["skipped"] == [pid]
+    (student / changed).write_text("print('changed')\n", encoding="utf-8")               # 答案改了 → 重評
+    r3 = grade.run(ROOT, student, tmp_path / "hidden", [changed], {pid: key})
+    assert [p["id"] for p in r3["problems"]] == [pid] and r3["problems"][0]["solution_key"] != key
+    hid = tmp_path / "hidden" / pid
+    hid.mkdir(parents=True)
+    (hid / "cases_hidden.json").write_text('{"schema":1,"cases":[]}', encoding="utf-8")   # 老師改了隱藏測資 → 指紋變 → 重評
+    r4 = grade.run(ROOT, student, tmp_path / "hidden", [changed], {pid: r3["problems"][0]["solution_key"]})
+    assert [p["id"] for p in r4["problems"]] == [pid]
+
+
+def test_known_file_missing_or_broken_means_grade_everything(tmp_path):
+    student, changed = _student_with(tmp_path)
+    changed_txt, out = tmp_path / "changed.txt", tmp_path / "out.json"
+    changed_txt.write_text(changed + "\n", encoding="utf-8")
+    bad = tmp_path / "known.json"
+    bad.write_text("{not json", encoding="utf-8")
+    for known in (None, bad, tmp_path / "nope.json"):
+        args = ["--upstream", str(ROOT), "--student", str(student), "--hidden", str(tmp_path / "h"), "--changed", str(changed_txt), "--out", str(out)]
+        if known:
+            args += ["--known", str(known)]
+        assert grade.main(args) == 0
+        assert len(json.loads(out.read_text(encoding="utf-8"))["problems"]) == 1
+
+
+def test_fetch_known_returns_empty_on_any_failure_and_filters_junk():
+    import fetch_known
+    env = {"REPORT_URL": "https://x", "REPORT_SECRET": "s" * 40, "GITHUB_REPOSITORY": "o/p", "PR_AUTHOR": "stu"}
+    seen = {}
+
+    def ok(url, secret, body, **k):
+        seen["body"] = json.loads(body)
+        return 200, json.dumps({"ok": True, "keys": {"p-a": "k1", "p-b": 5}})
+    assert fetch_known.fetch(env, post=ok) == {"p-a": "k1"}
+    assert seen["body"] == {"schema": 1, "kind": "known", "repo": "o/p", "author": "stu"}
+    assert fetch_known.fetch(env, post=lambda *a, **k: (500, "")) == {}
+    assert fetch_known.fetch(env, post=lambda *a, **k: (200, "not json")) == {}
+    assert fetch_known.fetch({**env, "REPORT_URL": ""}, post=ok) == {}
+
+
+def test_report_is_sent_in_batches_of_100_with_achievements_only_in_the_first(tmp_path, monkeypatch):
+    sent = []
+    monkeypatch.setattr(report, "post_full", lambda url, secret, body, **k: (sent.append(json.loads(body)) or (200, '{"ok":true,"accepted":%d}' % len(sent[-1]["problems"]))))
+    (tmp_path / "result.json").write_text(json.dumps({"problems": [{"id": f"p-a{i}"} for i in range(250)]}), encoding="utf-8")
+    (tmp_path / "achievements.json").write_text('["q00"]', encoding="utf-8")
+    out = tmp_path / "out.txt"
+    for k, v in {**ENV, "REPORT_URL": "https://x", "REPORT_SECRET": "s" * 40, "ACHIEVEMENTS_FILE": str(tmp_path / "achievements.json"), "GITHUB_OUTPUT": str(out)}.items():
+        monkeypatch.setenv(k, v)
+    assert report.main([str(tmp_path / "result.json")]) == 0
+    assert [len(b["problems"]) for b in sent] == [100, 100, 50]
+    assert sent[0]["achievements"] == ["q00"] and "achievements" not in sent[1]
+    assert "accepted=250" in out.read_text(encoding="utf-8")
