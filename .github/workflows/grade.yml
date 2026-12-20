@@ -151,6 +151,7 @@ jobs:
       accepted: ${{ steps.report.outputs.accepted }}
     permissions:
       contents: read
+      pull-requests: write      # 只用來在對不到學生的 PR 留一則固定說明（見下面的 pr_notice 步驟）
     steps:
       - uses: actions/checkout@v4          # 預設就是 upstream 的 base branch，不是學生的程式
         with:
@@ -182,6 +183,14 @@ jobs:
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: python scripts/report.py result.json
+      - name: 對不到已開通的學生時，在 PR 留言說明（每個 PR 一次；失敗不影響評分）
+        if: ${{ steps.report.outputs.unmatched == '1' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: python scripts/pr_notice.py
 
   # AI 助教審查：只在 Course-Site 認得這位作者（已啟用的學生）時才跑——公開 repo 任何人都能開 PR，不能讓陌生人消耗額度。
   # 這個 job 只有公開的題目說明與學生的 solution.py，拿不到隱藏測資（沒有解密）；失敗不影響評分。

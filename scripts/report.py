@@ -93,6 +93,8 @@ def main(argv=None) -> int:
     if out and 200 <= status < 300:                   # 讓後面的 job 知道「這個作者是已啟用的學生」（accepted>0），沒有對應學生就不呼叫 AI
         with open(out, "a", encoding="utf-8") as f:
             f.write(f"accepted={accepted_total}\n")
+            if problems and accepted_total == 0:      # 有送出題目、但 Course-Site 沒有任何學生對上（帳號沒開通／填錯）→ workflow 會在 PR 留一則說明
+                f.write("unmatched=1\n")
     return 0 if 200 <= status < 300 else 1
 
 
