@@ -15,7 +15,7 @@
 
 ## 做一題
 
-> 這個 repo 同時放「Python 程式設計」與「Python 物件導向」兩門課的題目，老師會告訴你做哪一邊。物件導向的題目（`p-pyoop-…`）一樣編輯同資料夾的 `solution.py`，只是測試是「用你寫的類別去呼叫」，本機用 `python -m judge.status <題目>` 跑公開測試。
+> 這個 repo 放三門課的題目：**Python 程式設計**（`p-…`、`p-asg-…`）、**Python 物件導向**（`p-pyoop-…`）、**Python 專案開發**（`p-proj-…`），老師會告訴你做哪一邊。每題都是編輯同資料夾的 `solution.py`；物件導向的測試是「用你寫的類別去呼叫」，本機一樣用 `python -m judge.status <題目>` 跑公開測試。
 
 ```bash
 git switch -c feat/p-io-coffee-order      # 一題一個 branch
@@ -26,9 +26,29 @@ git push -u origin feat/p-io-coffee-order  # 推上去，Actions 會跑公開測
 ```
 
 - 題目依章節分組，見 [題目索引](problems/README.md)；每題都是獨立的，可以從任何一章開始。
-- 題目在 `problems/basic/<題目id>/`（Python 程式設計）與 `problems/oop/<題目id>/`（Python 物件導向），只改該資料夾裡的 `solution.py`，不要動 `tests/` 和 `judge/`。
+- 題目在 `problems/basic/<題目id>/`（程式設計）、`problems/oop/<題目id>/`（物件導向）與 `problems/project/<題目id>/`（專案開發），只改該資料夾裡的 `solution.py`，不要動 `tests/` 和 `judge/`。
 - `python -m judge.status` 不加題目 id 會列出全部題目；沒碰過的題目顯示 ⬜，不會算失敗。
 - **公開測資全過 ≠ 完成**：正式評分還有隱藏測資，想想邊界值和不同的輸入。
+
+### 輸出怎麼比對
+
+評分時只看輸出，所以格式很重要。每題 README 的提示框會寫明這題用哪一種：
+
+| 類型 | 規則 |
+|---|---|
+| 有輸入的題目（最常見） | `input()` 的提示文字**想寫什麼、有沒有寫都可以**；評分只看輸出的**最後幾行**，結果那幾行的文字、標點、空格、大小寫要和範例一致 |
+| 選單／多輪互動的題目 | 提示與選單想印什麼都可以，範例裡的那幾行要**依序出現**，文字要一致 |
+| 沒有輸入、格式本身是考點的題目 | **逐字完全一致**，連提示、標點、空格、換行都會比對，請照範例輸出 |
+
+> 數字要和前面的文字隔開：預期 `42`，輸出 `答案：42` 可以，`答案42` 不行。
+
+## 送出評分
+
+1. 先在 Portal「設定」申請練習並填上你的 GitHub 帳號，等老師核准（核准前評分結果不會記錄）。
+2. 題目寫好、公開測資本機都過了，`git push` 到你的 fork。
+3. 到**老師的 repo**（upstream）開一個 Pull Request：base 是 `main`，從你的 fork 的 branch 開。**只用來評分，不會被 merge，合併按鈕被鎖住是正常的。**
+4. 幾分鐘內 PR 會出現公開＋隱藏測資的評分結果，Portal 的「練習」分頁會自動更新（15 秒檢查一次，也可以按「🔄 重新整理」）。
+5. 隱藏測資沒過時，可以在 Portal 選擇查看沒過的案例（最多 3 組；老師會知道你看過）。
 
 ## 老師更新了題目怎麼辦？
 
@@ -64,6 +84,7 @@ feat/xxx ──PR──► dev ──PR──► main      （都在你自己的
 ```
 problems/basic/<id>/  程式設計題目、solution.py、公開測資
 problems/oop/<id>/    物件導向題目、solution.py、公開測試
+problems/project/<id>/ 專案開發題目、solution.py、公開測試
 quests/               git 練習關卡
 judge/                評分程式（請勿修改；評分時一律使用 upstream 的版本）
 scripts/teammate.py   隊友模擬器
