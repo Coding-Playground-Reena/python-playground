@@ -44,7 +44,7 @@ git push -u origin feat/p-io-coffee-order  # 推上去，Actions 會跑公開測
 
 ## 送出評分
 
-1. 先在 Portal「設定」申請練習並填上你的 GitHub 帳號，等老師核准（核准前評分結果不會記錄）。
+1. 先在 Portal「設定」申請練習並填上你的 GitHub 帳號，等老師核准（核准前評分結果不會記錄，PR 上會出現一則說明留言）。
 2. 題目寫好、公開測資本機都過了，`git push` 到你的 fork。
 3. 到**老師的 repo**（upstream）開一個 Pull Request：base 是 `main`，從你的 fork 的 branch 開。**只用來評分，不會被 merge，合併按鈕被鎖住是正常的。**
 4. 幾分鐘內 PR 會出現公開＋隱藏測資的評分結果，Portal 的「練習」分頁會自動更新（15 秒檢查一次，也可以按「🔄 重新整理」）。
@@ -94,5 +94,6 @@ problems/project/<id>/ 專案開發題目、solution.py、公開測試
 quests/               git 練習關卡（q00 q01 q03 q04 q05 q06）
 judge/                評分程式（請勿修改；評分時一律使用 upstream 的版本）
 scripts/teammate.py   隊友模擬器
+scripts/build_catalog.py  產生 problems/catalog.json（Portal 讀的題目清單；加題後要重新產生，meta 測試會檢查）
 meta/                 出題者的檢查，學生不用理會
 ```

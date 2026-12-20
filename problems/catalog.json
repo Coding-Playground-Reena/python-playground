@@ -1,0 +1,920 @@
+{
+ "schema": 1,
+ "tracks": {
+  "programming-python": {
+   "title": "Python 程式設計",
+   "repo": "Coding-Playground-Reena/python-playground",
+   "dir": "problems/basic",
+   "chapters": [
+    {
+     "id": "variables",
+     "title": "變數與輸出",
+     "problems": [
+      {
+       "id": "p-vars-coffee-order",
+       "title": "咖啡訂單（變數）",
+       "topic": "變數與輸出",
+       "practice": "Practice 1"
+      },
+      {
+       "id": "p-vars-debug-pets",
+       "title": "Debug：寵物數量報告",
+       "topic": "變數與輸出",
+       "practice": "Practice 1-1"
+      },
+      {
+       "id": "p-vars-personal-info",
+       "title": "個人資訊（變數）",
+       "topic": "變數與輸出",
+       "practice": "Practice 2"
+      }
+     ]
+    },
+    {
+     "id": "io",
+     "title": "輸入與輸出",
+     "problems": [
+      {
+       "id": "p-io-coffee-order",
+       "title": "咖啡訂單（輸入）",
+       "topic": "輸入與輸出",
+       "practice": "Practice 3"
+      },
+      {
+       "id": "p-io-personal-info",
+       "title": "個人資訊（輸入）",
+       "topic": "輸入與輸出",
+       "practice": "Practice 4"
+      },
+      {
+       "id": "p-io-fstring-greeting",
+       "title": "f-string 問候",
+       "topic": "輸入與輸出",
+       "practice": "Practice 5（f-string）"
+      },
+      {
+       "id": "p-io-type-conversion",
+       "title": "型別轉換",
+       "topic": "輸入與輸出",
+       "practice": "Practice 5（型別轉換）"
+      }
+     ]
+    },
+    {
+     "id": "operators",
+     "title": "運算",
+     "problems": [
+      {
+       "id": "p-ops-price-summary",
+       "title": "商品總價與平均",
+       "topic": "運算",
+       "practice": "Practice 6"
+      },
+      {
+       "id": "p-ops-candies",
+       "title": "分糖果",
+       "topic": "運算",
+       "practice": "Practice 7"
+      },
+      {
+       "id": "p-ops-rpg-gold",
+       "title": "RPG 金幣",
+       "topic": "運算（賦值運算子）",
+       "practice": "Practice 8"
+      },
+      {
+       "id": "p-ops-compare",
+       "title": "比較運算",
+       "topic": "運算（比較）",
+       "practice": "Practice 9"
+      }
+     ]
+    },
+    {
+     "id": "conditions",
+     "title": "條件判斷",
+     "problems": [
+      {
+       "id": "p-cond-right-triangle",
+       "title": "直角三角形判斷",
+       "topic": "條件判斷",
+       "practice": "Practice 10"
+      },
+      {
+       "id": "p-cond-grade",
+       "title": "成績等級",
+       "topic": "條件判斷",
+       "practice": "Practice 11"
+      },
+      {
+       "id": "p-cond-drink-menu",
+       "title": "飲料點餐",
+       "topic": "條件判斷",
+       "practice": "Practice 12"
+      },
+      {
+       "id": "p-cond-income-tax",
+       "title": "所得稅計算",
+       "topic": "條件判斷",
+       "practice": "Practice 13"
+      },
+      {
+       "id": "p-cond-hello",
+       "title": "字串比對：hello",
+       "topic": "條件判斷（字串比對）",
+       "practice": "Practice 14"
+      },
+      {
+       "id": "p-cond-hello-ignore-case",
+       "title": "字串比對：hello（不分大小寫）",
+       "topic": "條件判斷（字串比對）",
+       "practice": "Practice 14（follow-up）"
+      },
+      {
+       "id": "p-cond-login",
+       "title": "登入驗證",
+       "topic": "條件判斷（字串比對）",
+       "practice": "Practice 15"
+      },
+      {
+       "id": "p-cond-vending-machine",
+       "title": "智慧販賣機",
+       "topic": "條件判斷",
+       "practice": "Practice 16"
+      },
+      {
+       "id": "p-cond-mobile-discount",
+       "title": "行動支付折扣",
+       "topic": "條件判斷",
+       "practice": "Practice 17"
+      },
+      {
+       "id": "p-cond-positive-ternary",
+       "title": "正整數判斷（三元運算子）",
+       "topic": "條件判斷（三元運算子）",
+       "practice": "Practice 18"
+      },
+      {
+       "id": "p-cond-ticket-price",
+       "title": "遊樂園票價",
+       "topic": "條件判斷",
+       "practice": "Practice 19"
+      }
+     ]
+    },
+    {
+     "id": "loops",
+     "title": "迴圈",
+     "problems": [
+      {
+       "id": "p-loop-count-1-to-5",
+       "title": "印出 1 到 5",
+       "topic": "迴圈",
+       "practice": "Practice 20"
+      },
+      {
+       "id": "p-loop-triangle-digits",
+       "title": "數字三角形（遞增）",
+       "topic": "迴圈",
+       "practice": "Practice 20-1"
+      },
+      {
+       "id": "p-loop-triangle-stars",
+       "title": "星星三角形",
+       "topic": "迴圈",
+       "practice": "Practice 20-2"
+      },
+      {
+       "id": "p-loop-triangle-countdown",
+       "title": "數字三角形（遞減）",
+       "topic": "迴圈",
+       "practice": "Practice 20-3"
+      },
+      {
+       "id": "p-loop-factorial",
+       "title": "階乘 n!",
+       "topic": "迴圈",
+       "practice": "Practice 21"
+      },
+      {
+       "id": "p-loop-sum-k-times-next",
+       "title": "累加 k × (k+1)",
+       "topic": "迴圈",
+       "practice": "Practice 22（1）"
+      },
+      {
+       "id": "p-loop-divide-down",
+       "title": "連續相除 n ÷ (n-1) ÷ … ÷ 1",
+       "topic": "迴圈",
+       "practice": "Practice 22（2）"
+      },
+      {
+       "id": "p-loop-sum-of-squares",
+       "title": "a 到 b 的平方和",
+       "topic": "迴圈",
+       "practice": "Practice 23"
+      },
+      {
+       "id": "p-loop-reverse-number",
+       "title": "反轉數字",
+       "topic": "迴圈（while）",
+       "practice": "Practice 24"
+      },
+      {
+       "id": "p-loop-digit-sum",
+       "title": "位數總和",
+       "topic": "迴圈",
+       "practice": "Practice 25"
+      },
+      {
+       "id": "p-loop-multiplication-table",
+       "title": "九九乘法表",
+       "topic": "迴圈",
+       "practice": "Practice 26"
+      },
+      {
+       "id": "p-loop-first-multiple-of-7",
+       "title": "找第一個 7 的倍數",
+       "topic": "迴圈（break）",
+       "practice": "Practice 27"
+      },
+      {
+       "id": "p-loop-password-3-tries",
+       "title": "密碼輸入（三次機會）",
+       "topic": "迴圈（break）",
+       "practice": "Practice 28"
+      },
+      {
+       "id": "p-loop-first-multiple-of-3-and-5",
+       "title": "找第一個 3 和 5 的公倍數",
+       "topic": "迴圈",
+       "practice": "Practice 29"
+      },
+      {
+       "id": "p-loop-next-prime",
+       "title": "找下一個質數",
+       "topic": "迴圈",
+       "practice": "Practice 30"
+      },
+      {
+       "id": "p-loop-sum-skip-negative",
+       "title": "累加（跳過負數）",
+       "topic": "迴圈（continue）",
+       "practice": "Practice 31"
+      },
+      {
+       "id": "p-loop-average-score",
+       "title": "平均分數",
+       "topic": "迴圈（continue / break）",
+       "practice": "Practice 33"
+      },
+      {
+       "id": "p-loop-even-sum-10-inputs",
+       "title": "十次輸入的偶數總和",
+       "topic": "迴圈（for / continue）",
+       "practice": "Practice 32"
+      },
+      {
+       "id": "p-loop-countdown",
+       "title": "倒數計時",
+       "topic": "迴圈（for）",
+       "practice": "Practice 34"
+      },
+      {
+       "id": "p-loop-sum-1-to-n",
+       "title": "1 到 N 的總和",
+       "topic": "迴圈（for）",
+       "practice": "Practice 35"
+      },
+      {
+       "id": "p-loop-multiplication-table-for",
+       "title": "九九乘法表（for）",
+       "topic": "迴圈（for）",
+       "practice": "Practice 36"
+      },
+      {
+       "id": "p-loop-password-5-tries",
+       "title": "密碼輸入（五次，遞增等待）",
+       "topic": "迴圈（while-else）",
+       "practice": "Practice 37"
+      },
+      {
+       "id": "p-loop-coin-insert",
+       "title": "投幣到 20 元",
+       "topic": "迴圈",
+       "practice": "Practice 38"
+      },
+      {
+       "id": "p-loop-atm",
+       "title": "提款機系統",
+       "topic": "迴圈（while / continue）",
+       "practice": "Practice 37（follow-up）"
+      },
+      {
+       "id": "p-loop-vending-machine",
+       "title": "販賣機（投幣與購買）",
+       "topic": "迴圈（while / continue）",
+       "practice": "Practice 38（follow-up）"
+      },
+      {
+       "id": "p-loop-ticket-booking",
+       "title": "活動訂票系統",
+       "topic": "迴圈（while / continue）",
+       "practice": "Practice（活動訂票系統）"
+      }
+     ]
+    },
+    {
+     "id": "strings",
+     "title": "字串",
+     "problems": [
+      {
+       "id": "p-str-slicing",
+       "title": "字串取字與切片",
+       "topic": "字串",
+       "practice": "Practice 39"
+      },
+      {
+       "id": "p-str-slicing-safe",
+       "title": "字串取字與切片（防呆）",
+       "topic": "字串",
+       "practice": "Practice 39 (follow-up)"
+      },
+      {
+       "id": "p-str-strip-chars",
+       "title": "去除空白並逐字印出",
+       "topic": "字串（for）",
+       "practice": "Practice 39-1"
+      }
+     ]
+    },
+    {
+     "id": "lists",
+     "title": "List 與 Tuple",
+     "problems": [
+      {
+       "id": "p-list-clean-grocery",
+       "title": "整理購物清單",
+       "topic": "List 切片與字串",
+       "practice": "Practice 40"
+      },
+      {
+       "id": "p-list-score-stats",
+       "title": "兩組成績統計",
+       "topic": "List 常用函式",
+       "practice": "Practice 41"
+      },
+      {
+       "id": "p-list-breakfast-order",
+       "title": "早午餐點餐清單",
+       "topic": "List 新增與刪除",
+       "practice": "Practice 42"
+      },
+      {
+       "id": "p-list-breakfast-order-safe",
+       "title": "早午餐點餐清單（防呆）",
+       "topic": "List 新增與刪除",
+       "practice": "Practice 42 (follow-up)"
+      },
+      {
+       "id": "p-list-score-input",
+       "title": "輸入成績並統計",
+       "topic": "List 與迴圈",
+       "practice": "Practice 43"
+      },
+      {
+       "id": "p-list-toggle-cart",
+       "title": "購物車：重複輸入就移除",
+       "topic": "List 新增與刪除",
+       "practice": "Practice 44"
+      },
+      {
+       "id": "p-list-menu-update",
+       "title": "更新餐廳菜單",
+       "topic": "List 新增與刪除",
+       "practice": "Practice 44-1"
+      },
+      {
+       "id": "p-list-sort-products",
+       "title": "商品名稱排序",
+       "topic": "List 排序",
+       "practice": "Practice 45"
+      },
+      {
+       "id": "p-tuple-scores",
+       "title": "Tuple 成績資料",
+       "topic": "Tuple",
+       "practice": "Practice 46"
+      },
+      {
+       "id": "p-list-copy-cart",
+       "title": "備份購物車",
+       "topic": "List 複製（alias）",
+       "practice": "Practice 47"
+      },
+      {
+       "id": "p-list-orders-missing",
+       "title": "午餐訂餐統計",
+       "topic": "List 與 None",
+       "practice": "Practice 48"
+      },
+      {
+       "id": "p-list-orders-missing-enumerate",
+       "title": "午餐訂餐統計（enumerate）",
+       "topic": "enumerate",
+       "practice": "Practice 48 (follow-up)"
+      }
+     ]
+    },
+    {
+     "id": "2d",
+     "title": "二維資料與選單",
+     "problems": [
+      {
+       "id": "p-2d-freezer-min",
+       "title": "冷凍庫最低溫",
+       "topic": "二維 List",
+       "practice": "Practice 49"
+      },
+      {
+       "id": "p-2d-branch-scores",
+       "title": "分店滿意度",
+       "topic": "二維 Tuple／List",
+       "practice": "Practice 50"
+      },
+      {
+       "id": "p-2d-order-status",
+       "title": "飲料店點餐狀態",
+       "topic": "List 修改",
+       "practice": "Practice 51"
+      },
+      {
+       "id": "p-tuple-reservations",
+       "title": "餐廳訂位系統",
+       "topic": "Tuple 與 List",
+       "practice": "Practice 52"
+      },
+      {
+       "id": "p-2d-sort-products",
+       "title": "二維資料排序",
+       "topic": "lambda 排序",
+       "practice": "Practice 53"
+      },
+      {
+       "id": "p-2d-score-system",
+       "title": "學生成績系統",
+       "topic": "Tuple 與 List（選單）",
+       "practice": "Practice 54"
+      }
+     ]
+    },
+    {
+     "id": "dict",
+     "title": "字典",
+     "problems": [
+      {
+       "id": "p-dict-order-add",
+       "title": "點餐字典：新增商品",
+       "topic": "字典",
+       "practice": "Practice 55"
+      },
+      {
+       "id": "p-dict-order-count",
+       "title": "點餐字典：統計次數",
+       "topic": "字典",
+       "practice": "Practice 55 (follow-up)"
+      },
+      {
+       "id": "p-dict-library",
+       "title": "圖書館書籍管理",
+       "topic": "字典",
+       "practice": "Practice 57"
+      },
+      {
+       "id": "p-dict-homework",
+       "title": "作業完成登記系統",
+       "topic": "字典（選單）",
+       "practice": "Practice 56"
+      },
+      {
+       "id": "p-dict-player-scores",
+       "title": "玩家分數管理",
+       "topic": "字典（選單）",
+       "practice": "Practice 58"
+      },
+      {
+       "id": "p-dict-books-format",
+       "title": "書籍管理（字串格式化）",
+       "topic": "字典與字串",
+       "practice": "Practice 59"
+      },
+      {
+       "id": "p-dict-course-system",
+       "title": "學生選課系統",
+       "topic": "字典與 List（選單）",
+       "practice": "Practice 60"
+      }
+     ]
+    },
+    {
+     "id": "functions",
+     "title": "函式",
+     "problems": [
+      {
+       "id": "p-func-add-task",
+       "title": "待辦清單：add_task",
+       "topic": "函式（修改 list）",
+       "practice": "Practice 61"
+      },
+      {
+       "id": "p-func-mutable-immutable",
+       "title": "可變與不可變參數",
+       "topic": "函式（可變／不可變）",
+       "practice": "Practice 62"
+      },
+      {
+       "id": "p-func-default-settings",
+       "title": "預設設定字典",
+       "topic": "函式（回傳 dict）",
+       "practice": "Practice 63"
+      },
+      {
+       "id": "p-func-calculate-total",
+       "title": "購物車結帳與折扣",
+       "topic": "函式（回傳值）",
+       "practice": "Practice 64"
+      },
+      {
+       "id": "p-func-global-login",
+       "title": "登入狀態（全域變數）",
+       "topic": "函式（global）",
+       "practice": "Practice 65"
+      },
+      {
+       "id": "p-func-rank-students",
+       "title": "學生成績排名（lambda）",
+       "topic": "函式與 lambda",
+       "practice": "Practice 66–67"
+      },
+      {
+       "id": "p-func-text-tools",
+       "title": "字串小工具（lambda 字典）",
+       "topic": "lambda 與字典",
+       "practice": "Practice 68"
+      },
+      {
+       "id": "p-func-discounted-price",
+       "title": "書店折扣後價格",
+       "topic": "函式（參數與回傳）",
+       "practice": "Practice 69"
+      }
+     ]
+    },
+    {
+     "id": "modules",
+     "title": "模組",
+     "problems": [
+      {
+       "id": "p-mod-circle-area",
+       "title": "匯入模組：圓面積",
+       "topic": "模組",
+       "practice": "Practice 70"
+      },
+      {
+       "id": "p-mod-weather",
+       "title": "匯入模組：天氣預報",
+       "topic": "模組（套件）",
+       "practice": "Practice 71"
+      }
+     ]
+    },
+    {
+     "id": "exceptions",
+     "title": "例外處理",
+     "problems": [
+      {
+       "id": "p-exc-calculator",
+       "title": "簡易計算機（例外處理）",
+       "topic": "例外處理",
+       "practice": "Practice 72"
+      }
+     ]
+    },
+    {
+     "id": "files",
+     "title": "檔案讀寫",
+     "problems": [
+      {
+       "id": "p-file-message",
+       "title": "留言檔",
+       "topic": "檔案（文字）",
+       "practice": "Practice 74"
+      },
+      {
+       "id": "p-file-diary",
+       "title": "日記系統（寫入、追加、插入）",
+       "topic": "檔案（文字）",
+       "practice": "Practice 75"
+      },
+      {
+       "id": "p-file-note",
+       "title": "記事本",
+       "topic": "檔案（文字）",
+       "practice": "Practice 75-1"
+      },
+      {
+       "id": "p-file-orders-csv",
+       "title": "咖啡廳訂單檔",
+       "topic": "檔案（CSV）與函式",
+       "practice": "Practice 76"
+      },
+      {
+       "id": "p-file-csv-drink-summary",
+       "title": "飲料銷售統計（CSV）",
+       "topic": "檔案（CSV）",
+       "practice": "Practice 77"
+      },
+      {
+       "id": "p-file-csv-book-sales",
+       "title": "書店銷售統計（CSV）",
+       "topic": "檔案（CSV）",
+       "practice": "Practice 78"
+      },
+      {
+       "id": "p-json-customers-query",
+       "title": "客戶 JSON：載入與查詢",
+       "topic": "檔案（JSON）",
+       "practice": "Practice 79"
+      },
+      {
+       "id": "p-json-customers-stats",
+       "title": "客戶 JSON：統計並寫出 JSON",
+       "topic": "檔案（JSON）",
+       "practice": "Practice 80"
+      }
+     ]
+    },
+    {
+     "id": "assignments",
+     "title": "綜合作業",
+     "problems": [
+      {
+       "id": "p-asg-crystal-ball-text",
+       "title": "魔法水晶球（只用字串）",
+       "topic": "輸入輸出、變數",
+       "practice": "Assignment 01"
+      },
+      {
+       "id": "p-asg-crystal-ball",
+       "title": "魔法水晶球（十年後）",
+       "topic": "輸入輸出、型別轉換",
+       "practice": "Assignment 01（follow-up）"
+      },
+      {
+       "id": "p-asg-trip-speed-basic",
+       "title": "行程速度（基本）",
+       "topic": "輸入輸出、運算",
+       "practice": "Assignment 02（無比較版）"
+      },
+      {
+       "id": "p-asg-trip-speed",
+       "title": "行程速度與速限",
+       "topic": "輸入輸出、運算、比較",
+       "practice": "Assignment 02"
+      },
+      {
+       "id": "p-asg-login-basic",
+       "title": "登入系統（基本）",
+       "topic": "條件判斷",
+       "practice": "Assignment 03"
+      },
+      {
+       "id": "p-asg-login",
+       "title": "登入系統（顯示原因）",
+       "topic": "條件判斷",
+       "practice": "Assignment 03（follow-up）"
+      },
+      {
+       "id": "p-asg-contest-register",
+       "title": "比賽報名",
+       "topic": "條件判斷",
+       "practice": "Assignment 04"
+      },
+      {
+       "id": "p-asg-access-code",
+       "title": "安全機關門",
+       "topic": "迴圈、條件判斷",
+       "practice": "Assignment 05"
+      },
+      {
+       "id": "p-asg-invoice",
+       "title": "發票兌獎計算機",
+       "topic": "字串、條件判斷、迴圈",
+       "practice": "Assignment 06"
+      },
+      {
+       "id": "p-asg-invoice-list",
+       "title": "發票兌獎計算機（先存進 list）",
+       "topic": "字串、list、迴圈",
+       "practice": "Assignment 06（follow-up）"
+      },
+      {
+       "id": "p-asg-word-chain",
+       "title": "接龍問題",
+       "topic": "字串、list、迴圈",
+       "practice": "Assignment 07"
+      },
+      {
+       "id": "p-asg-brothers",
+       "title": "後退還是左轉",
+       "topic": "迴圈、字串、list、tuple",
+       "practice": "Assignment 08"
+      },
+      {
+       "id": "p-asg-burger-poll",
+       "title": "漢堡店問卷調查",
+       "topic": "字串、dict、set、排序",
+       "practice": "Assignment 09"
+      },
+      {
+       "id": "p-asg-burger-poll-func",
+       "title": "漢堡店問卷調查（函式版）",
+       "topic": "函式、dict、set、排序",
+       "practice": "Assignment 09（follow-up）"
+      },
+      {
+       "id": "p-asg-burger-poll-plus",
+       "title": "漢堡店問卷調查（推薦與冷門）",
+       "topic": "字串、dict、set、排序",
+       "practice": "Assignment 09"
+      },
+      {
+       "id": "p-asg-puzzle",
+       "title": "拼圖大師",
+       "topic": "檔案讀寫、list",
+       "practice": "Assignment 10"
+      }
+     ]
+    }
+   ]
+  },
+  "oop-python": {
+   "title": "Python 物件導向",
+   "repo": "Coding-Playground-Reena/python-playground",
+   "dir": "problems/oop",
+   "chapters": [
+    {
+     "id": "classes",
+     "title": "類別與物件",
+     "problems": [
+      {
+       "id": "p-pyoop-rectangle",
+       "title": "長方形",
+       "topic": "類別、屬性、方法",
+       "practice": "Sample 101"
+      },
+      {
+       "id": "p-pyoop-book-cart",
+       "title": "線上書店購物車",
+       "topic": "類別、建構元、物件合作",
+       "practice": "Assignment 01"
+      }
+     ]
+    },
+    {
+     "id": "encapsulation",
+     "title": "封裝與傳遞物件",
+     "problems": [
+      {
+       "id": "p-pyoop-circle",
+       "title": "圓形（封裝）",
+       "topic": "類別變數、封裝、資料驗證",
+       "practice": "Sample 103"
+      },
+      {
+       "id": "p-pyoop-box",
+       "title": "盒子（傳遞物件）",
+       "topic": "物件當參數、可變物件",
+       "practice": "Sample 107"
+      }
+     ]
+    },
+    {
+     "id": "classvars",
+     "title": "類別變數與多個類別合作",
+     "problems": [
+      {
+       "id": "p-pyoop-library",
+       "title": "圖書館系統",
+       "topic": "類別變數、多個類別合作",
+       "practice": "Assignment 03"
+      }
+     ]
+    },
+    {
+     "id": "inheritance",
+     "title": "繼承與覆寫",
+     "problems": [
+      {
+       "id": "p-pyoop-coin",
+       "title": "硬幣（繼承圓形）",
+       "topic": "繼承、super()",
+       "practice": "Sample 110"
+      },
+      {
+       "id": "p-pyoop-orders",
+       "title": "線上外送訂餐",
+       "topic": "繼承、覆寫、多型",
+       "practice": "Assignment 05（概念）"
+      }
+     ]
+    },
+    {
+     "id": "polymorphism",
+     "title": "抽象類別與多型",
+     "problems": [
+      {
+       "id": "p-pyoop-shapes",
+       "title": "圖形面積（抽象類別）",
+       "topic": "抽象類別、多型",
+       "practice": "Sample 112"
+      },
+      {
+       "id": "p-pyoop-maple-team",
+       "title": "組隊拳擊機排行",
+       "topic": "繼承、抽象類別、多型、排序",
+       "practice": "Assignment 04"
+      }
+     ]
+    }
+   ]
+  },
+  "project-python": {
+   "title": "Python 專案開發",
+   "repo": "Coding-Playground-Reena/python-playground",
+   "dir": "problems/project",
+   "chapters": [
+    {
+     "id": "climate",
+     "title": "氣候資料分析",
+     "problems": [
+      {
+       "id": "p-proj-climate-global",
+       "title": "氣候分析 1：全球年平均與趨勢",
+       "topic": "pandas、numpy、讀設定檔、寫報表",
+       "practice": "Assignment 01"
+      },
+      {
+       "id": "p-proj-climate-country",
+       "title": "氣候分析 2：各國年平均",
+       "topic": "pandas、groupby、檔名組合",
+       "practice": "Assignment 01"
+      },
+      {
+       "id": "p-proj-climate-city",
+       "title": "氣候分析 3：城市年平均（合併兩個檔案）",
+       "topic": "pandas、concat、篩選",
+       "practice": "Assignment 01"
+      },
+      {
+       "id": "p-proj-climate-analysis",
+       "title": "氣候分析 4：城市與國家差異、高溫統計、相關係數",
+       "topic": "pandas、numpy、merge、corrcoef",
+       "practice": "Assignment 01"
+      }
+     ]
+    },
+    {
+     "id": "covid",
+     "title": "Covid-19 資料分析",
+     "problems": [
+      {
+       "id": "p-proj-covid-metrics",
+       "title": "Covid 分析 1：每日指標",
+       "topic": "pandas、groupby、rolling、log",
+       "practice": "Assignment 02"
+      },
+      {
+       "id": "p-proj-covid-summary",
+       "title": "Covid 分析 2：各國摘要",
+       "topic": "pandas、分位數、idxmax",
+       "practice": "Assignment 02"
+      }
+     ]
+    },
+    {
+     "id": "flask-api",
+     "title": "Flask API",
+     "problems": [
+      {
+       "id": "p-proj-movie-api",
+       "title": "電影清單 API（Flask）",
+       "topic": "Flask、REST、JSON、HTTP 狀態碼",
+       "practice": "Assignment 08"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
