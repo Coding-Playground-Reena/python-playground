@@ -59,8 +59,21 @@ fork 只是建立當下的快照，老師之後新增或修正的題目不會自
 
 ## Git 成就
 
-做題目、在自己的 fork 開 PR 並 merge 的過程中，Portal 的「練習」分頁會自動解鎖 Git 成就（不用額外提交）。
-在你自己 fork 的 PR 說明勾選「請隊友 alice 來搗亂」，可以練習解衝突。fork 裡的 `progress-sync` 會在 PR merge 後自動通知老師的系統；沒有它也沒關係，下次送評分時會一併更新。
+做題目的同時順便練 git，Portal 的「練習」分頁有一面**成就牆**。多數成就是**自動偵測**的：你照平常流程對老師的 repo 開評分 PR 時，系統會看 PR 與你 fork 的歷史（只看 git 的 metadata，不看你的程式碼），自動幫你點亮，**不用另外提交**。
+
+| 成就 | 怎麼拿到 | 類型 |
+|---|---|---|
+| q00 第一次 push | 在自己的 branch（不是 `main`）commit 並送評分，見 [Quest 00](quests/q00-first-pr/README.md) | 自動 |
+| q06 自己 fork 裡的 PR 流程 | 在你自己的 fork 走 `feat → dev → main` 並 merge，見 [Quest 06](quests/q06-fork-pr/README.md) | 自動 |
+| q04 Revert | 用 `git revert` 撤銷一個 commit，見 [Quest 04](quests/q04-revert/README.md) | 自動 |
+| q01 解決衝突 | 請隊友模擬器製造衝突並解開，見 [Quest 01](quests/q01-conflict/README.md) | 自動 |
+| q03 Cherry-pick | 選修挑戰，見 [Quest 03](quests/q03-cherry-pick/README.md) | 要開 Issue 提交 |
+| q05 Squash | 選修挑戰，見 [Quest 05](quests/q05-squash/README.md) | 要開 Issue 提交 |
+
+> **不管從哪一章開始都先做 Quest 00**，把 fork → clone → branch → commit → push 走一遍。
+> 選修挑戰（q03、q05）做完後，到題目 repo 的 **Issues → New issue → 提交 Git 關卡** 貼上 fork 網址與 branch；q00／q01 也可以用同樣方式手動提交，但通常不需要。
+> 在你自己 fork 的 PR 說明勾選「請隊友 alice 來搗亂」，可以練習解衝突。fork 裡的 `progress-sync` 會在 PR merge 後自動通知老師的系統；沒有它也沒關係，下次送評分時會一併更新。
+> 目前 Git 成就只在 **Python 題庫**的評分偵測，Java 題庫的評分不會點亮。
 
 ## 開發流程（建議）
 
@@ -72,20 +85,13 @@ feat/xxx ──PR──► dev ──PR──► main      （都在你自己的
 
 > 對 upstream 開的 PR **只用來評分，不會被 merge**。你的 fork 才是你練習 merge 的地方。
 
-## Git 關卡
-
-| Quest | 內容 |
-|---|---|
-| [q00-first-pr](quests/q00-first-pr/README.md) | 第一次 push：fork → clone → branch → commit → push（**不管從哪一章開始都先做**） |
-| [q01-conflict](quests/q01-conflict/README.md) | 製造並解決一次 merge conflict（用隊友模擬器） |
-
 ## 目錄
 
 ```
 problems/basic/<id>/  程式設計題目、solution.py、公開測資
 problems/oop/<id>/    物件導向題目、solution.py、公開測試
 problems/project/<id>/ 專案開發題目、solution.py、公開測試
-quests/               git 練習關卡
+quests/               git 練習關卡（q00 q01 q03 q04 q05 q06）
 judge/                評分程式（請勿修改；評分時一律使用 upstream 的版本）
 scripts/teammate.py   隊友模擬器
 meta/                 出題者的檢查，學生不用理會
