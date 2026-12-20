@@ -2,7 +2,7 @@
 order_status = [False] * 5
 count = 0
 for i in range(3):
-    index = int(input(f"Please enter the ID of customer {i+1} who ordered (1~5):"))
+    index = int(input())
     if 1 <= index <= 5:
         order_status[index - 1] = True
         count += 1
