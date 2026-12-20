@@ -8,4 +8,4 @@ for i in range(3):
         count += 1
 
 print(f"Final order status: {order_status}")
-print(f"Total customers who ordered: {count}") 
+print(f"Total customers who ordered: {count}")
